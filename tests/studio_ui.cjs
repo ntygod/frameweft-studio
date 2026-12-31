@@ -3613,6 +3613,7 @@ async function draftTest({page,wait,at,hit,shot,click,shots}) {
     if(await page.locator('.canvasProof input').count())await page.locator('.canvasProof input').check()
   }
   const shots = path.resolve(process.env.FRAMEWEFT_UI_SHOTS || dir)
+  require('node:fs').mkdirSync(shots, {recursive:true})
   let dpiSession, capture
   const ratio=Number(process.env.FRAMEWEFT_UI_DPR||0)
   const shot = async key => {

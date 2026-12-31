@@ -58,15 +58,13 @@ try {
     $metadata = cargo @cg metadata --locked --format-version=1 --filter-platform $triple
     if ($LASTEXITCODE) { throw 'cargo metadata failed' }
     $packages = ($metadata | ConvertFrom-Json -AsHashtable).packages
-    if ($cg.Count) {
-        # Cargo names a local registry's cache after a hash of its absolute
-        # path. Remap that last component too, including in panic locations.
-        $sources = $packages | Where-Object source -Like 'registry+*' |
-            ForEach-Object { Split-Path -Parent (Split-Path -Parent $_.manifest_path) } |
-            Sort-Object -Unique
-        foreach ($cache in $sources) { $flags += "--remap-path-prefix=$cache=/cargo/registry/src" }
-        $env:CARGO_ENCODED_RUSTFLAGS = $flags -join [char]31
-    }
+    # crates.io and the source kit use different cache directory names.
+    # Map both to the same path in panic locations. The last match wins.
+    $sources = $packages | Where-Object source -Like 'registry+*' |
+        ForEach-Object { Split-Path -Parent (Split-Path -Parent $_.manifest_path) } |
+        Sort-Object -Unique
+    foreach ($cache in $sources) { $flags += "--remap-path-prefix=$cache=/cargo/registry/src" }
+    $env:CARGO_ENCODED_RUSTFLAGS = $flags -join [char]31
     cargo @cg build --release --locked --bin Frameweft --bin fw
     if ($LASTEXITCODE) { throw 'cargo build failed' }
     # metadata contains local build paths and never goes into the package.

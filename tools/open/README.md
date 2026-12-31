@@ -8,14 +8,26 @@ GitHub 的 **Download ZIP** 是项目源码快照。下文提到的配套源码�
 
 PowerShell 7.4+，Windows x64。先安装或解压 Rust 1.101.0 的 x86_64-pc-windows-gnu 工具链与 [w64devkit 2.12.1](https://github.com/skeeto/w64devkit/releases/tag/v2.12.1)（GCC 16.2、CMake 4.5.1、Ninja 1.13.2），让 cargo、rustc、gcc、windres 在 PATH 可用。需有系统 WebView2 Runtime。命令从应用源码根目录运行。
 
-如果有配套的解压程序，直接执行以下命令即可重建 Rust 应用。脚本按 `tools/open/runtime.sha256` 校验本次发布的九个媒体文件，并复制「海岸手记」「流光」和「机车号」到程序目录。其余[测试工程](../../tests/README.md#源码包里的工程与媒体)保留在源码包中。把下例路径换成实际程序目录。
+如果有配套的解压程序，直接执行以下命令即可重建 Rust 应用。脚本按 `tools/open/runtime.sha256` 校验九个媒体文件，并复制「海岸手记」「流光」和「机车号」到程序目录。其余[测试工程](../../tests/README.md#源码包里的工程与媒体)保留在源码包中。把下例路径换成实际程序目录。
 
 ```powershell
 ./tools/build.ps1 -Portable ../Frameweft-Open
 & ./.ai-work/deep/windows-open/target/release/Frameweft.exe
 ```
 
-使用同一工具链和随包的本地注册表时，可分别用 `Get-FileHash` 对照重建前后的 `Frameweft.exe` 和 `fw.exe`。构建脚本固定 Windows 可执行文件的链接时间戳，并统一依赖缓存中的源码路径，避免换目录解压时把本机路径编号写进错误定位信息。媒体运行库按各自清单核验。
+**核对重建结果。** 在同一份源码、锁文件和工具链下，分别比较两个未签名程序。构建脚本固定链接时间戳，并将 crates.io 和随包注册表的缓存路径映射到同一个目录，避免编译时把不同的目录编号写进错误定位信息。
+
+```powershell
+$rebuilt = '.ai-work/deep/windows-open/target/release'
+foreach ($file in 'Frameweft.exe', 'fw.exe') {
+    $expected = (Get-FileHash "../Frameweft-Open/$file").Hash
+    $actual = (Get-FileHash "$rebuilt/$file").Hash
+    if ($actual -ne $expected) { throw "$file differs ($actual vs $expected)" }
+    Write-Output "$file $actual"
+}
+```
+
+这项比较只覆盖应用程序。媒体库按各自清单核验。上面的 `-Portable` 命令复用已有媒体库，完整重建方法见下文。
 
 **从上游源码重建所有媒体组件**还需 Git for Windows（本次为 2.56.1.windows.2，提供 Bash 与 GNU 用户工具）、64 位 CPython 3.13（本次为 3.13.18，仅运行 Meson 构建 dav1d）、支持 xz 和 zstd 的 Windows tar。无需 pip。下面假定 w64devkit 已解压到相邻目录，Python 在 PATH，Git 来自标准的 cmd 目录。也可显式传入 `-GitRoot` 和 `-Python`。请选择空的、路径短且无空格的 ASCII 编译目录。这个限制只涉及上游编译工具。
 
