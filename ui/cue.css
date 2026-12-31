@@ -1,0 +1,136 @@
+.cuePath {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  overflow: visible;
+  fill: var(--well);
+  stroke: var(--mint);
+  pointer-events: none;
+  filter: drop-shadow(0 1px 1px #000a);
+}
+.cuePath line {
+  stroke: #ffda90;
+}
+.cuePath [data-cue-h] {
+  pointer-events: all;
+  cursor: grab;
+}
+.cuePath [data-cue-h]:hover,
+.cuePath circle {
+  fill: var(--mint);
+  stroke: #102921;
+}
+.cuePath [data-cue-h='left'],
+.cuePath [data-cue-h='right'] {
+  fill: #ffda90;
+  stroke: #372711;
+}
+.clip [data-cue-time] {
+  position: absolute;
+  z-index: 4;
+  width: 8px;
+  height: 8px;
+  bottom: 2px;
+  background: var(--mint);
+  border: 1px solid #113530;
+  transform: translateX(-50%) rotate(45deg);
+  cursor: ew-resize;
+  pointer-events: auto;
+}
+.clip [data-cue-time]:hover {
+  background: #fff;
+  z-index: 6;
+}
+.cueForm,
+.cueForm label {
+  display: grid;
+  gap: 10px;
+}
+.cueForm label {
+  gap: 4px;
+  color: var(--muted);
+}
+.cueForm input {
+  width: 100%;
+}
+#controls .cueField {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  min-width: 0;
+  font-size: 12px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+#controls .cueField input,
+#controls .cueField select,
+.cueDetails select {
+  width: 100%;
+  min-width: 0;
+  text-align: right;
+  color: var(--white);
+  padding: 4px 5px;
+  font-variant-numeric: tabular-nums;
+}
+#controls .cueField select {
+  padding: 4px 0;
+}
+#controls .cueField:only-child input {
+  max-width: 92px;
+  margin-left: auto;
+}
+#controls .cueTiming {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px;
+}
+.cueDetails {
+  padding: 12px 15px;
+  border-bottom: 1px solid var(--line);
+}
+.cueDetails summary {
+  cursor: pointer;
+}
+.cueDetails section {
+  margin-top: 9px;
+  display: grid;
+  gap: 9px;
+}
+.cueWarnings {
+  display: flex;
+  color: #f1c984;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+}
+.cueWarnings button {
+  font-size: 11px;
+  color: inherit;
+  padding: 0 4px;
+  background: #f1c98414;
+  height: 22px;
+}
+.clip:has([data-cue-time]) .name {
+  margin-bottom: 8px;
+  max-width: 100%;
+}
+#controls .cueField input::-webkit-inner-spin-button {
+  display: none;
+}
+#controls .cueField input {
+  font-size: 12px;
+  text-align: right;
+  min-width: 4em;
+}
+#controls section:has(#cueBack),
+#controls section:has(#cuePoint) {
+  gap: 7px;
+  padding-block: 10px;
+}
+#controls #cueOpen {
+  justify-content: flex-start;
+}
+#controls section:has(> #cueOpen) {
+  padding-block: 8px;
+}

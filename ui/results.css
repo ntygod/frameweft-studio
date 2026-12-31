@@ -1,0 +1,636 @@
+/* Output and local inspection share the viewport's usable height. */
+
+#dialog.outputView[open] {
+  --option-width:clamp(330px,26.32vw,462px);
+  --output-pad:clamp(18px,1.65vw,32px);
+  width:100vw;height:100vh;max-width:100vw;max-height:100vh;margin:0;
+  border:0;border-radius:0;background:#101216;color:var(--white);
+  display:grid;grid-template-columns:minmax(0,1fr) var(--option-width);
+  grid-template-rows:clamp(54px,6.3vh,66px) minmax(0,1fr) auto;overflow:hidden;
+}
+#dialog.outputView>.heading {
+  grid-column:1/-1;background:#17191e;border-color:#080a0e;
+  padding:10px 22px 10px 16px;gap:13px;
+}
+.outputView>.heading button {color:var(--text-2);height:34px}
+.outputView>.heading .brand {font-size:17px;margin:0 10px 0 0;font-weight:630}
+.outputView>.heading .brand img {width:39px;height:39px}
+.outputView .heading h2 {
+  position:absolute;left:50%;translate:-50%;display:flex;align-items:center;gap:12px;
+  font-size:15px;font-weight:580;max-width:40%;line-height:1.5;white-space:nowrap;
+}
+.outputView .heading h2 span {font-weight:475;color:var(--secondary)}
+.outputView .heading h2 svg {width:14px;height:14px;color:var(--muted)}
+#outHelp {inset:62px 24px auto auto;width:min(370px,90vw);padding:22px;line-height:1.6;color:var(--white);background:#21242a;border:1px solid var(--line-strong);border-radius:10px;box-shadow:0 20px 50px #05060966}
+#outHelp p {margin:11px 0;color:var(--text-2)}
+#dialog.outputView #form {display:contents;line-height:1.45}
+#dialog.outputView footer {
+  grid-column:2;grid-row:3;display:grid;grid-template-columns:minmax(0,1fr);gap:7px;padding:14px var(--output-pad) 20px;
+  background:var(--bg);border-color:var(--line);border-left:1px solid var(--line);
+}
+#dialog.outputView footer button {height:44px;font-size:14px;width:100%}
+#dialog.outputView footer .primary:disabled {opacity:1;background:#364946;color:#b2cbc4}
+#dialog.outputView footer #exportEst {margin:0;text-align:center;color:var(--secondary);font-size:12px}
+#dialog.outputView #exportEst:empty {display:none}
+.outputStage {
+  display:flex;flex-direction:column;min-height:0;min-width:0;grid-row:2/4;grid-column:1;overflow:hidden;
+  padding:0 clamp(18px,2.56vw,56px) clamp(12px,1.8vh,24px);
+}
+.outputStage .outTop {height:clamp(60px,8.6vh,95px);gap:8px;flex:none}
+.outputStage .outTop b {font-size:18px;font-weight:595}
+.outputStage select {width:auto;max-width:32%;height:34px;font-size:14px;background-color:transparent;border:0;color:var(--text-2);padding-left:2px}
+.outputStage select:hover {background-color:var(--hover)}
+.outputStage select option {background:var(--bg)}
+.outTop svg,.outFocus svg {width:17px;height:17px;color:var(--muted)}
+.outTop>.separator {margin-inline:13px}
+#outMonitor {
+  display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);
+  flex:1;min-height:0;min-width:0;background:#090b0d;overflow:hidden;
+}
+#outMonitor canvas {width:100%;height:100%;min-height:0;min-width:0;object-fit:contain;grid-area:1/1}
+#outMonitor.zoomed {overflow:auto;cursor:grab;touch-action:none}
+#outMonitor.zoomed:active {cursor:grabbing}
+#outMonitor span {place-self:center;grid-area:1/1;color:var(--danger);max-width:80%;overflow-wrap:anywhere}
+.outputStage .outTransport {
+  display:grid;grid-template-columns:1fr auto 1fr;gap:6px;flex:none;height:48px;background:#15171b;
+  margin-top:4px;margin-bottom:14px;padding-inline:18px 10px;
+}
+.outTimes {display:flex;align-items:baseline;gap:10px;font-size:13px;color:var(--secondary)}
+.outTimes time:first-child {color:var(--white)}
+.outTimes small {color:var(--muted)}
+.outButtons {gap:7px}
+.outButtons button {height:34px;width:32px;color:var(--text-2)}
+#outPlay {width:42px;background:var(--surface-2);color:var(--white)}
+#outPlay:hover {background:var(--hover)}
+.outFocus {justify-self:end;gap:7px}
+.outFocus span {display:flex;align-items:center}
+.outFocus select {max-width:none;font-size:13px}
+#outWide[aria-pressed=true] svg {color:var(--mint)}
+#outBounds {margin-top:clamp(12px,2.35vh,28px);color:var(--text-2)}
+#outBounds small {font:500 13px var(--mono);color:inherit;white-space:pre-wrap}
+#outBounds span {display:flex;gap:8px;align-items:center;font-size:13px;color:var(--muted)}
+#outRange {display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
+#dialog.outputView #outRange label {display:flex;align-items:center;gap:10px;font-size:13px;min-width:0}
+#outRange label input[type=number] {flex:1;min-width:0;margin:0}
+#dialog.outputView #form .outputOptions {grid-row:2;grid-column:2;min-height:0;max-height:none;min-width:0;background:var(--bg);border-left:1px solid var(--line);overflow:auto}
+.outputOptions>section {display:flex;flex-direction:column;gap:15px;padding:var(--output-pad);border-bottom:1px solid var(--line)}
+.outputOptions>section:last-child {border:0}
+.outputOptions h3 {font-size:18px;font-weight:615}
+.outputOptions h4,.outputLocation b {font-size:14px;font-weight:570;margin:0}
+#outReset {color:var(--secondary);margin-right:-6px}
+.outputLocation {display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.outputLocation b {margin-top:8px}
+.outputLocation b:nth-of-type(2) {margin-top:12px}
+.outputLocation .row {gap:10px}
+.outputLocation button {height:40px}
+#outName,#outLocation {display:flex;justify-content:flex-start;min-width:0;background:#262930;border:1px solid #ffffff06;padding-inline:11px;color:var(--white);text-align:left;font-size:14px;font-weight:490}
+#outName {display:block}
+#outLocation {flex:1;gap:8px}
+#outLocation svg {flex:none}
+#outPath {flex:1;min-width:0}
+#outName:hover,#outLocation:hover {background:#30343d;border-color:var(--line-strong)}
+#outChoose {flex:none}
+#outIssue,.outputView .blocking,#outCount.blocking {font-size:13px;color:var(--danger)}
+.exportPresets {display:flex;min-height:40px;padding:3px;gap:3px;background:#101216;border-radius:7px}
+.exportPreset {flex:1;font-size:13px;padding:0 4px;color:var(--text-2)}
+.exportPreset.on {color:var(--white);background:#393c45}
+.outputOptions dl {display:grid;grid-template-columns:1fr auto;gap:14px;margin:16px 0 0;font-size:14px}
+.outputOptions dt,.exportAdv summary {color:var(--secondary)}
+.outputOptions dd {margin:0;text-align:right;color:var(--white);font:500 14px var(--mono)}
+.outputOptions dd:first-of-type {font-family:var(--ui)}
+.outputOptions summary {font-size:13px;cursor:pointer}
+.outputOptions details[open] summary {margin-bottom:10px}
+#exportCrf {width:100%;margin-bottom:6px}
+#outCount {font-size:12px;color:var(--warn)}
+#outCount:not(:empty) {padding:3px 7px;border-radius:4px;background:#493525}
+#outCount.blocking {background:#482625}
+#outFindings {display:grid;gap:15px}
+.outRow {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px 12px;min-width:0}
+.outRow:has(.outPoster:not([hidden])) {grid-template-columns:80px minmax(0,1fr) auto}
+.outPoster canvas {width:100%;height:48px;border-radius:5px;display:block;object-fit:cover}
+.outRow>span {display:grid;gap:2px;overflow-wrap:anywhere}
+.outRow b {font-size:13px;font-weight:555}
+.outRow time {font-size:12px;color:var(--text-2)}
+.outRow>small {grid-column:1/-1;font-size:13px;line-height:1.6;color:var(--secondary)}
+.outRow button {height:34px;gap:5px}
+.outRow button svg {width:15px;height:15px}
+.outRow+.outRow {margin-top:10px;padding-top:14px;border-top:1px solid var(--line)}
+.outClear {display:flex;gap:8px;align-items:center;font-size:13px;color:var(--text-2)}
+.outClear svg {color:var(--mint)}
+.outFilename {overflow-wrap:anywhere;font-size:16px}
+#dialog.outputView [hidden],#dialog.outputView.outFocused :is(.outputOptions,footer) {display:none}
+#dialog.outputView.outFocused .outputStage {grid-column:1/-1}
+#dialog.outputView.outFocused .outTop {height:50px}
+#dialog.outputView.outFocused .outputStage {padding:0 20px 12px}
+#dialog.outputView.outFocused .frameStrip {height:74px}
+@media(max-width:1240px), (max-height:760px) {
+  #dialog.outputView[open] {--option-width:clamp(290px,31vw,340px);--output-pad:16px;grid-template-rows:48px minmax(0,1fr) auto}
+  #dialog.outputView .heading {gap:6px;padding:5px 11px}
+  .outputView .heading h2 {left:53%;font-size:14px}
+  .outputStage {padding:0 16px 12px}
+  .outputStage .outTop {height:50px;gap:6px}
+  .outputStage .outTop b {font-size:15px}
+  .outputOptions>section {gap:9px;padding:12px 16px 16px}
+  .outputOptions h3 {font-size:16px}
+  .outputOptions dl {gap:6px;margin-top:6px;font-size:13px}
+  .outputOptions dd {font-size:13px}
+  #dialog.outputView footer {padding:8px 16px 12px;gap:6px}
+  #dialog.outputView footer button {height:38px}
+  .outputLocation {gap:7px}
+  .outputLocation button {height:34px;font-size:13px}
+  #outName,#outLocation {font-size:13px}
+  .outputLocation b:nth-of-type(2) {margin-top:6px}
+  .exportPresets {min-height:34px}
+  .outRow:has(.outPoster:not([hidden])) {grid-template-columns:60px minmax(0,1fr) auto;gap:6px}
+  .outPoster canvas {height:36px}
+  .outputStage .outTransport {height:42px;padding-inline:10px 3px;margin-bottom:9px}
+  .outButtons,.outTimes {gap:4px}
+  .outTimes time {font-size:11px}
+  .outFocus {gap:3px}
+  .outFocus span,.outFocus .separator {display:none}
+  .outButtons button {width:28px;height:30px}
+  #outPlay {width:32px}
+  #outBounds {margin-top:10px}
+  #outBounds :is(small,span) {font-size:11px}
+}
+@media(max-width:990px) {
+  .outputStage .outTransport {grid-template-columns:minmax(100px,1fr) auto minmax(100px,1fr)}
+  .outTimes {flex-direction:column;gap:0;line-height:1.4}
+  .outTimes small {display:none}
+  .outputView .heading h2 {left:55%}
+}
+
+/* Review keeps both rendered pictures on the same time and crop. */
+#dialog.toolWorkspace.reviewDialog[open] {--dock:clamp(306px,20.9vw,364px);--review-media:40px;--review-nav:55px}
+#dialog.toolWorkspace.reviewDialog.reviewPair[open] {--task-seq:clamp(160px,20.6vh,240px)}
+#dialog.toolWorkspace.reviewDialog:has(.needsReview) {--task-action:120px}
+#dialog.toolWorkspace.reviewDialog.reviewFocus[open] {--task-seq:0px;grid-template-columns:minmax(0,1fr)}
+#dialog.reviewFocus :is(.taskRail,.reviewNotes,.taskTape,footer) {display:none}
+#dialog.reviewFocus .reviewBody {grid-column:1}
+.reviewMode {display:flex;gap:6px;align-items:center;height:32px;color:var(--mint);background:var(--mint-soft);padding:0 12px;font-size:14px;border-radius:5px;font-weight:560}
+.reviewMode svg {width:16px;height:16px}
+#taskBadge.reviewWarn {color:var(--warn);background:#4c3826}
+#localReview {display:contents;line-height:1.5;color:var(--white);font-size:14px}
+.reviewBody {position:relative;display:flex;flex-direction:column;grid-column:2;grid-row:2/4;background:#0c0e10;min-width:0;min-height:0}
+.reviewMedia,.reviewNav,.reviewViews,.reviewTime,#reviewLens,#reviewEdges,#reviewSync {display:flex;align-items:center;gap:6px}
+.reviewMedia {padding:0 18px;flex:none;height:var(--review-media);background:#111317}
+.reviewMedia .separator {margin-inline:8px}
+.reviewMedia .ico {width:28px;height:28px}
+.reviewMedia button svg {width:16px;height:16px}
+#reviewOriginal {font-size:13px;color:var(--text-2);height:29px}
+#reviewOriginal[aria-pressed=true] {color:var(--white)}
+#reviewOriginal kbd {font:500 11px var(--mono);color:var(--secondary);padding:2px 5px;border:1px solid var(--line-strong);border-radius:4px;background:#202329}
+.reviewNav {flex:none;height:var(--review-nav);padding:0 18px;gap:8px}
+.reviewNav b {display:flex;gap:8px;align-items:center;white-space:nowrap;font-size:14px;margin-right:14px}
+.reviewNav b svg {width:16px;height:16px}
+.reviewViews {padding:3px;background:#14161b;border-radius:6px;gap:3px;z-index:2}
+.reviewViews button {height:28px;font-size:13px;min-width:68px;padding:0 8px;background:none;color:var(--text-2)}
+.reviewViews button:hover:not(:disabled) {background:var(--hover)}
+.reviewViews [aria-pressed=true] {background:#393c46;color:var(--white)}
+#reviewSync {font-size:13px;color:var(--text-2);white-space:nowrap;margin-left:10px}
+#reviewSync svg {width:15px;height:15px;color:var(--mint)}
+#reviewLens {border-left:1px solid var(--line);gap:1px;padding-left:5px}
+#reviewLens button {font-size:13px;height:28px}
+#reviewZoom {font:500 12px var(--mono);padding-inline:3px}
+#reviewLens button.ico {width:25px}
+#reviewLens svg {width:14px;height:14px}
+.reviewBody select {font-size:13px;height:29px;max-width:114px;width:auto;background-color:transparent;border-color:transparent;padding:0 4px;color:var(--text-2)}
+.reviewFull .reviewNav {position:absolute;z-index:3;top:calc(var(--review-media) + 27px);left:50%;transform:translateX(-50%);height:auto;padding:0;gap:0}
+.reviewFull .reviewNav>:not(.reviewViews),.reviewFull :is(#reviewSync,#reviewLens) {display:none}
+.reviewFull .reviewViews button {min-width:74px}
+.reviewFull .reviewViews button[data-view=pair] {padding-inline:11px}
+.reviewNav #reviewSync[hidden] {display:none}
+.reviewViews button:focus-visible {position:relative;z-index:1}
+@media (prefers-reduced-motion:no-preference) {
+  .reviewViews button {transition:background-color 130ms ease,color 100ms ease}
+}
+.reviewFull .reviewViews {padding:5px;background:#101216;box-shadow:0 4px 14px #0a0a0b28}
+.reviewFull .reviewViews [data-view=erase] {display:none}
+.reviewFull .reviewViews [data-view=erase]:is(:focus,[aria-pressed=true]) {display:flex}
+.reviewStage {position:relative;flex:1;display:grid;grid-auto-rows:minmax(0,1fr);grid-template-columns:minmax(0,1fr);min-width:0;min-height:0;gap:7px;padding:3px 18px 24px}
+.reviewStage:focus-visible {outline:2px solid var(--mint);outline-offset:-2px}
+.reviewFull .reviewStage {padding:10px 12px}
+.reviewStage figure {position:relative;display:grid;place-items:center;overflow:hidden;min-height:0;min-width:0;margin:0;border-radius:4px;touch-action:none;grid-template:100%/100%}
+.reviewPicture {position:relative;flex:none;user-select:none;cursor:grab}
+.reviewFull .reviewPicture {cursor:zoom-in}
+.reviewPicture:active {cursor:grabbing}
+.reviewMarking .reviewPicture {cursor:crosshair}
+.reviewStage canvas {width:100%;height:100%;display:block}
+.reviewStage figcaption {
+  position:absolute;top:13px;left:14px;z-index:1;display:flex;align-items:center;gap:7px;
+  padding:6px 10px;border-radius:4px;background:#0f1217e8;border:1px solid #ffffff24;
+  box-shadow:0 3px 9px #0003;pointer-events:none;font-size:13px;font-weight:560
+}
+.reviewStage figcaption svg {width:15px;height:15px}
+#reviewB figcaption svg {color:var(--mint)}
+.reviewFull .reviewStage figure figcaption {display:none}
+.reviewArea {position:absolute;pointer-events:none;border:1.5px solid var(--mint);box-shadow:0 0 0 1px #133936b8}
+.reviewArea i {position:absolute;width:10px;height:10px;background:#f4fff9;border:1px solid #29977f;border-radius:50%;box-shadow:0 1px 4px #1239}
+.reviewArea i:nth-child(1) {left:-6px;top:-6px}
+.reviewArea i:nth-child(2) {right:-6px;top:-6px}
+.reviewArea i:nth-child(3) {right:-6px;bottom:-6px}
+.reviewArea i:nth-child(4) {left:-6px;bottom:-6px}
+.reviewArea button {
+  position:absolute;bottom:calc(100% + 13px);left:9%;background:#23262cf5;border:1px solid #ffffff2b;box-shadow:0 4px 15px #0004;
+  height:34px;gap:9px;padding-inline:13px;pointer-events:auto;font-size:13px;white-space:nowrap
+}
+.reviewArea button:hover {background:#363a41}
+.reviewArea button svg {width:16px;height:16px;color:var(--mint)}
+.reviewArea button svg:last-child {color:var(--muted)}
+.reviewArea.below button {top:calc(100% + 13px);bottom:auto}
+.reviewArea.alignRight button {left:auto;right:10%}
+.reviewPin {
+  --radius:clamp(56px,7.25vw,144px);position:absolute;transform:translate(-50%,-50%);pointer-events:none;
+  border:2px solid #ffca82;border-radius:50%;width:var(--radius);height:var(--radius);box-shadow:0 1px 3px #1a120caa
+}
+#reviewA .reviewPin {border-color:#ffe3b8;border-style:dashed}
+#reviewB .reviewPin:after {content:'1';position:absolute;top:-19%;right:-9%;width:25px;line-height:25px;text-align:center;background:#ffca82;color:#291605;font-weight:650;border-radius:50%}
+#localReview[aria-busy=true] .reviewStage {cursor:progress}
+#localReview[aria-busy=true] :is(.reviewArea,.reviewPin) {visibility:hidden}
+#reviewError,#reviewPinTip {
+  position:absolute;z-index:2;left:50%;bottom:18px;transform:translateX(-50%);
+  border-radius:5px;background:#191c23eb;border:1px solid var(--line-strong);padding:9px 13px;
+  color:var(--warn);min-width:210px;text-align:center;pointer-events:none
+}
+#reviewPinTip {color:var(--text-2)}
+.reviewTime {display:grid;grid-template-columns:1fr auto 1fr;height:var(--task-transport);align-items:center;padding-inline:var(--task-pad);background:#14161a;flex:none}
+.reviewTime .taskClock {gap:8px}
+.reviewTime #reviewPlay {background:var(--surface-2);color:var(--white);width:38px}
+.reviewTime #reviewPlay[aria-pressed=true] {color:var(--mint)}
+.reviewTime .taskView {gap:3px}
+.reviewTime .taskView button {font-size:13px;padding:0 7px;height:29px}
+#reviewDetail {width:28px}
+#reviewDetail svg {width:16px;height:16px}
+#reviewEdges {gap:3px}
+#reviewEdges button {font-size:13px;color:var(--text-2);height:27px}
+#reviewEdges [aria-pressed=true] {color:var(--mint);background:var(--mint-soft)}
+#reviewTape .draftTrack span {overflow:hidden}
+#reviewTape .draftTrack b {font-size:13px;font-weight:560}
+#reviewTape .draftTrack span>i {display:flex;align-items:center;color:var(--warn)}
+#reviewTape .draftTrack span.approved>i {color:var(--mint)}
+#reviewTape .draftTrack i svg {width:15px;height:15px}
+.reviewNotes {container:review-notes / size;min-width:0;min-height:0;overflow:auto;overscroll-behavior:contain;grid-column:3;grid-row:2;background:var(--pane);border-left:1px solid #08090b;scroll-padding-top:54px}
+.reviewNotes .taskSectionHead {position:sticky;top:0;z-index:3;background:var(--pane);border-bottom:1px solid var(--line)}
+.reviewNotes .taskSectionHead small {font:500 13px var(--mono);color:var(--secondary);white-space:nowrap}
+.reviewNotes section {padding:16px var(--task-pad);display:flex;flex-direction:column;gap:11px;border-bottom:1px solid var(--line)}
+.reviewNotes h3,.reviewNotes b {font-size:14px;font-weight:580;margin:0}
+.reviewNotes small {font-size:12px;color:var(--muted);line-height:1.45}
+.reviewNotes .between {min-width:0;gap:8px}
+.reviewNotes .between small {flex:none}
+.reviewNotes .between .ico {width:25px;height:25px;color:var(--secondary)}
+.reviewNotes .between svg {width:15px;height:15px}
+.reviewWords {font-size:16px;font-weight:555}
+.reviewWords small {font-size:13px;font-weight:440}
+.reviewWords>small {border-top:1px solid var(--line);padding-top:14px}
+.reviewWords>b {font-size:16px;line-height:42px;padding-inline:11px;background:#101317;border-radius:5px;border:1px solid var(--line-strong)}
+.reviewInfo {font-size:13px;color:var(--secondary)}
+.reviewInfo .between>span {display:flex;gap:6px;align-items:center;white-space:nowrap}
+.reviewInfo b {color:var(--text-2);font-weight:525}
+.reviewInfo time {font:500 12px var(--mono);color:var(--white)}
+.reviewInfo em {font-style:normal;color:var(--muted)}
+#reviewType {gap:7px}
+.reviewSample {display:block;text-align:center;font-size:clamp(19px,1.6vw,28px);text-overflow:ellipsis;overflow:hidden;white-space:nowrap;line-height:65px;border-radius:6px;background:#0f1014;color:var(--white);padding:0 10px}
+#reviewHere {gap:8px}
+#reviewHere .row {gap:2px}
+#reviewHere h3 {font-size:14px}
+#reviewHeadline {display:flex;align-items:center;gap:8px;min-width:0}
+#reviewHeadline svg {flex:none;width:16px;height:16px;color:var(--warn)}
+#reviewHeadline [data-number] {font:600 12px var(--mono);line-height:21px;text-align:center;border-radius:50%;min-width:21px;background:#ffca82;color:#291605}
+#reviewHeadline .cut {font-size:14px}
+#reviewLocation {text-wrap:pretty;overflow-wrap:anywhere}
+.reviewFocusName {display:flex;align-items:center;min-width:0;gap:8px}
+.reviewMainName {display:none}
+@media(min-width:1061px) and (min-height:681px) {
+  .reviewFull #reviewHeadline.hasTarget .reviewFocusName {display:none}
+  .reviewFull #reviewHeadline.hasTarget .reviewMainName {display:inline}
+}
+.reviewDialog .reviewNotes #reviewPointNote {min-height:60px}
+#reviewAt {height:50px;text-align:left;padding:0 1px;gap:12px;background:none;justify-content:flex-start}
+#reviewAt canvas {width:76px;height:48px;border-radius:4px;object-fit:cover;flex:none}
+#reviewAt div:not(.spacer) {display:grid;gap:4px}
+#reviewAt svg {width:17px;height:17px;flex:none;color:var(--warn)}
+#reviewAt time,.reviewStop time {font:500 12px var(--mono);color:var(--secondary)}
+#reviewAt:hover b {color:var(--mint)}
+#reviewLocation {font-size:13px;line-height:1.58;color:var(--text-2)}
+#reviewMarker {display:grid;gap:6px}
+#reviewFlag {font-size:12px;height:27px;gap:5px;color:var(--secondary)}
+#reviewFlag[aria-pressed=true] {color:var(--warn)}
+#reviewPointForm {display:grid;gap:7px}
+#reviewPointForm input,#reviewPointForm textarea {font-size:13px;resize:vertical;height:auto;line-height:1.5}
+#reviewPointForm .row {gap:4px}
+#reviewPointForm button {height:28px;padding-inline:8px;font-size:13px}
+#reviewNavigator {gap:10px}
+#reviewWide {font-size:12px;color:var(--secondary);height:25px;gap:7px}
+#reviewMap {position:relative;overflow:hidden;border-radius:5px}
+#reviewMap canvas {display:block;width:100%;height:auto}
+#reviewMap i {position:absolute;border:1.5px solid #e5f5ff;box-shadow:0 0 0 500px #0e101695,0 0 0 1px #1b1e2399;pointer-events:none}
+.reviewDialog:not(.reviewFull) :is(#reviewType,#reviewAt,.reviewWords>small,.reviewWords .cut:not(b),.reviewWords .between small) {display:none}
+.reviewDialog:not(.reviewFull) .reviewWords {position:relative;display:block;padding-bottom:0;border:0}
+.reviewDialog:not(.reviewFull) .reviewWords .between {position:absolute;right:var(--task-pad);top:16px}
+.reviewDialog:not(.reviewFull) .reviewWords b {display:block;line-height:25px;background:none;border:none;padding:0;margin-right:32px}
+#reviewScan {height:27px;font-size:12px;color:var(--secondary)}
+#reviewStops,#reviewOutside,#reviewFlags {display:grid;gap:6px}
+#reviewStops:empty,#reviewFlags:empty {display:none}
+.reviewNotes .reviewStop {
+  display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;
+  text-align:left;align-items:center;height:auto;padding:10px;border:1px solid transparent;
+  background:#252830;border-radius:6px;white-space:normal
+}
+.reviewStop b {font-size:13px}
+.reviewStop span {grid-column:1/-1;color:var(--secondary);font-size:12px;line-height:1.5}
+.reviewStop[aria-pressed=true] {border-color:var(--mint);background:#233936}
+.reviewStop.accepted b:before {content:'✓ ';color:var(--mint)}
+#reviewFlags button {white-space:normal;height:auto;min-height:31px;line-height:1.4;text-align:left;justify-content:flex-start}
+#form #reviewRepair label {display:flex;align-items:center;margin:0;gap:10px;color:var(--text-2);font-size:13px}
+#reviewReference {margin:0;min-width:0;flex:1}
+#reviewFadeRow input {margin:0}
+#reviewTry {min-height:35px}
+#localReview .reviewActions,#reviewSteps {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+#reviewSteps {display:none}
+#localReview .reviewActions button,#reviewSteps button {padding:0 6px;font-size:13px;min-height:34px;background:var(--surface-2)}
+#localReview .reviewActions button:first-child {grid-column:1/-1}
+#dialog.toolWorkspace.reviewDialog footer.needsReview {display:grid;grid-template-columns:1fr 1.36fr;gap:10px 9px;align-content:center}
+#reviewGate {grid-column:1/-1;display:flex;align-items:center;gap:6px;justify-content:space-between}
+#reviewGate label {display:flex;align-items:center;gap:8px;font-size:13px;font-weight:550;margin:0;white-space:nowrap;cursor:pointer}
+#reviewGate input {margin:0;width:16px;height:16px}
+#reviewGate label:has(:disabled) {cursor:default;color:var(--muted)}
+#dialog.toolWorkspace #reviewGate button {flex:none;color:var(--secondary);height:28px;font-size:12px;padding-inline:4px}
+#dialog.toolWorkspace #reviewGate button:hover {color:var(--mint)}
+@media(max-width:1250px),(max-height:780px){
+  #dialog.toolWorkspace.reviewDialog[open] {--dock:296px;--review-media:40px;--review-nav:43px}
+  #dialog.toolWorkspace.reviewDialog.reviewPair[open] {--task-seq:clamp(130px,20vh,165px)}
+  #dialog.toolWorkspace.reviewDialog:has(.needsReview) {--task-action:102px}
+  .reviewMedia {padding:0 12px}
+  .reviewNav {padding-inline:10px;gap:5px}
+  .reviewNav b,#reviewSync {display:none}
+  .reviewViews {padding:2px;gap:2px}
+  .reviewViews button {min-width:55px;font-size:12px;padding-inline:5px;height:26px}
+  .reviewStage {padding:2px 10px 10px;gap:6px}
+  .reviewNotes section {padding:13px var(--task-pad);gap:8px}
+  .reviewNotes .taskSectionHead {height:45px}
+  .reviewNotes {scroll-padding-top:48px}
+  .reviewNotes .reviewWords>small,#reviewType {display:none}
+  .reviewWords>b {line-height:32px;font-size:15px}
+  #reviewHere {gap:7px}
+  #reviewSteps {display:grid}
+  #reviewNavigator {gap:6px}
+  #reviewMap {max-width:200px}
+  .reviewBody select {font-size:12px;max-width:95px}
+  .reviewStage figcaption {font-size:12px;top:6px;left:7px;padding:4px 6px}
+  .reviewStage figcaption svg {width:13px;height:13px}
+  .reviewTime .taskClock {gap:5px}
+  #reviewEdges button {font-size:12px;padding:0 6px}
+}
+@media (max-width:1060px),(max-height:680px) {
+  #dialog.toolWorkspace.reviewDialog[open],#dialog.toolWorkspace.reviewDialog.reviewPair[open] {--dock:264px;--task-seq:136px;--review-media:42px;--review-nav:34px}
+  #dialog.toolWorkspace.reviewDialog:has(.needsReview) {--task-action:105px}
+  .reviewMedia {height:var(--review-media);gap:3px}
+  .reviewMedia .separator,.reviewMedia #reviewOriginal,.reviewMedia .taskMedia small,.reviewMedia .taskMedia svg {display:none}
+  .reviewFull .reviewNav {top:6px}
+  .reviewFull .reviewViews {padding:2px;box-shadow:none;background:none}
+  .reviewFull .reviewViews button {width:64px;min-width:0}
+  .reviewFull .reviewStage {padding:5px 12px 7px}
+  .reviewFull .reviewArea button {display:none}
+  .reviewFull .reviewMedia .taskMedia {max-width:min(29%,calc(50% - 146px))}
+  .reviewFull .reviewViews button[data-view=pair] {padding-inline:5px}
+  .reviewStage figcaption {font-size:11px;top:3px;left:4px}
+  .reviewTime .taskClock time:not(:first-child),.reviewTime .taskClock small,#reviewRate {display:none}
+  .reviewTime .taskPlay :is(#reviewStart,#reviewEnd) {display:none}
+  .reviewTime .taskPlay {gap:4px}
+  .reviewTime #reviewPlay {width:32px}
+  .reviewNotes section {padding:12px 16px;gap:8px}
+  .reviewNotes .reviewWords {position:relative;display:block;padding-bottom:0;border:0}
+  .reviewWords .between {position:absolute;right:14px;top:9px}
+  .reviewWords .between small,.reviewWords>small {display:none}
+  .reviewWords>div.cut {font-size:13px;color:var(--secondary);margin-right:29px}
+  .reviewWords>b {display:block;background:none;border:none;margin-top:4px;line-height:25px;padding:0}
+  #reviewHere {gap:10px}
+  #reviewLocation {font-size:12px}
+  .reviewInfo .reviewFamily,#reviewAt {display:none}
+  #reviewHere {padding-block:15px}
+  .reviewWords>div.cut {line-height:22px}
+  .reviewInfo time {font-size:11px}
+  .reviewInfo .between {gap:5px}
+  .reviewNotes .between .ico {height:23px}
+  #reviewMap {max-width:170px}
+  #reviewTape .tapeHeader {padding-inline:12px;gap:7px}
+  #reviewTape .tapeHeader .separator {margin:0}
+  #reviewTape .tapeHeader span {font-size:11px}
+  #reviewTape .draftTrack b {font-size:12px}
+  #reviewSteps button {min-height:33px}
+  #reviewSteps button svg {width:15px;height:15px}
+  #reviewGate label {font-size:12px;gap:6px}
+  #dialog.toolWorkspace.reviewDialog footer.needsReview {gap:10px 7px}
+}
+@media(max-width:840px),(max-height:570px){
+  #dialog.toolWorkspace.reviewDialog[open],#dialog.toolWorkspace.reviewDialog.reviewPair[open] {--task-seq:107px;--dock:248px;--task-nav:39px}
+  .reviewMedia .taskMedia {max-width:85px}
+  #reviewLens {gap:0;padding:0}
+  .reviewViews button {padding:0 4px;min-width:0}
+  .reviewFull .reviewViews button {width:auto;padding-inline:7px}
+  #reviewTape {--tape-height:0px;--text-track:34px}
+  #reviewTape .tapeHeader {display:none}
+  #reviewSequenceTime,#reviewSync {display:none}
+  .reviewBody select {max-width:78px;padding-inline:1px}
+}
+
+#dialog.batchView { width:min(640px,92vw); }
+#dialog.batchView #form { gap:12px; }
+.batchIntro,.batchItem { display:flex; align-items:center; gap:16px; justify-content:space-between; }
+.batchView :is(#batchRows,#batchFiles) { max-height:46vh; overflow:auto; border-block:1px solid var(--line); }
+.batchView .batchItem { padding:11px 8px; align-items:start; overflow-wrap:anywhere; }
+.batchView .batchItem + .batchItem { border-top:1px solid var(--line); }
+.batchView .batchItem:has(input:checked) { background:color-mix(in srgb,var(--mint) 6%,transparent); }
+#dialog.batchView .batchItem label { display:flex; gap:10px; align-items:center; margin:0; cursor:pointer; }
+#dialog.batchView .batchItem input { margin:0; width:16px; height:16px; flex:none; }
+.batchItem>:first-child { flex:2; }
+.batchItem>:last-child { flex:3; }
+.batchView .batchItem small,.batchIntro small { display:block; line-height:1.5; margin-top:3px; }
+.batchView .batchChecks { font-size:13px; color:var(--muted); }
+.batchView summary { color:var(--warn); cursor:pointer; }
+#dialog.batchView .blocking,#dialog.batchView .blocking summary { color:var(--danger); }
+#batchInfo { line-height:1.55; margin:0; font-size:13px; }
+#dialog.batchView footer button { min-height:36px; }
+
+#dialog.outputDone {width:min(500px,90vw)}
+#dialog.outputDone #form {padding:22px;gap:10px}
+#dialog.outputDone .note {padding:0;border:0;background:none;font-size:14px;line-height:1.5}
+#dialog.outputDone .row {margin-bottom:8px}
+#dialog.outputDone #outFile {min-width:0;flex:1}
+.movieTools {display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.movieTools button {height:38px}
+.movieTools span {grid-column:1/-1;color:var(--danger)}
+.movieTools span:empty {display:none}
+
+
+/* Source-space preview. Only one proposed repair may accompany a text draft. */
+#reviewFix {display:grid;gap:9px;margin-top:6px}
+#reviewFix .row {gap:8px}
+#reviewFix .row button {height:36px;padding-inline:6px;font-size:13px;flex:1;gap:7px}
+#reviewFix .row button svg {width:16px;height:16px;flex:none}
+#reviewFix .row button+button {border:1px solid var(--line-strong);background:transparent}
+#reviewFix .row button+button:enabled:hover {background:var(--hover)}
+#reviewFix #reviewRestore {color:var(--warn);font-size:12px;flex:none}
+#reviewFixSummary small {color:var(--mint)}
+#reviewFixProblem {color:var(--warn)}
+#dialog.toolWorkspace.reviewDialog footer .primary:disabled {background:#272a31;opacity:1;color:#a4a9b6}
+#dialog.toolWorkspace.reviewDialog footer .primary:disabled:hover {cursor:not-allowed}
+#reviewFixSheet[open] {
+  --fix-side:clamp(260px,22vw,326px);padding:0;border-radius:12px;border:1px solid var(--line-strong);
+  color:var(--white);background:var(--pane);box-shadow:0 14px 75px #000a;overflow:hidden;
+  width:min(1420px,95vw);height:min(84vh,calc((95vw - var(--fix-side))*0.5625 + 98px));
+  min-height:min(490px,94vh);max-height:94vh;max-width:98vw;display:grid;
+  grid-template-columns:minmax(0,1fr) var(--fix-side);grid-template-rows:54px minmax(0,1fr) 72px;
+  gap:0;line-height:1.5;font-size:14px
+}
+#reviewFixSheet::backdrop {background:#07090dba}
+.fixHeading {display:flex;gap:9px;align-items:center;padding:0 13px 0 20px;grid-column:1/-1;border-bottom:1px solid var(--line)}
+.fixHeading>svg {color:var(--mint);width:17px}
+.fixHeading b {font-weight:600;white-space:nowrap}
+.fixHeading span {color:var(--secondary);font-size:13px;margin-left:14px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#fixSpace {position:relative;grid-row:2/4;grid-column:1;display:grid;grid-template:100%/100%;place-items:center;overflow:hidden;background:#0c0e11}
+#fixPaper {position:relative;touch-action:none;user-select:none;overflow:hidden}
+#fixPaper canvas {display:block;width:100%;height:100%}
+#fixBox {position:absolute;border:1.5px solid var(--mint);box-shadow:0 0 0 200vmax #0a0c1144,0 0 0 1px #0a0c1188;cursor:move}
+#fixBox:focus-visible {outline:1px dashed #f1fff9;outline-offset:4px}
+#fixBox i {position:absolute;display:grid;place-items:center;width:30px;height:30px;left:-15px;top:-15px;cursor:nwse-resize}
+#fixBox i:nth-child(even) {left:auto;right:-15px}
+#fixBox i:nth-child(n+3) {top:auto;bottom:-15px}
+#fixBox i:nth-child(2),#fixBox i:nth-child(3) {cursor:nesw-resize}
+#fixBox i:before {content:'';width:10px;height:10px;border-radius:50%;background:#f6fff9;border:1.5px solid #28aa89;box-shadow:0 1px 3px #071c19aa}
+#fixBox i:hover:before,#fixBox i:active:before {width:13px;height:13px}
+#fixTime {position:absolute;top:12px;left:13px;pointer-events:none;border-radius:5px;padding:6px 9px;background:#080b10dc;color:#f4f5f7;font:500 13px var(--mono)}
+#fixWait {font-size:14px;color:var(--secondary)}
+#reviewFixSheet aside {display:flex;flex-direction:column;min-height:0;overflow:auto;grid-column:2;grid-row:2}
+#reviewFixSheet aside>:is(div,section){display:grid;gap:15px;padding:20px;border-bottom:1px solid var(--line);font-size:13px;color:var(--secondary)}
+#reviewFixSheet aside .fixIntro {gap:7px}
+#reviewFixSheet .fixIntro span {display:flex;align-items:center;gap:7px}
+#reviewFixSheet .fixIntro svg {width:15px;height:15px}
+#reviewFixSheet aside b {font-size:14px;font-weight:580;color:var(--white)}
+#reviewFixSheet .fixIntro b {font-size:16px}
+#reviewFixSheet label {margin:0}
+#reviewFixSheet .fixDimensions {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+#reviewFixSheet .fixDimensions label {position:relative;display:grid;gap:3px}
+#reviewFixSheet .fixDimensions small {position:absolute;bottom:8px;right:9px;color:var(--secondary)}
+#reviewFixSheet input[type=number] {width:100%;min-width:0;height:34px;font:500 13px var(--mono);color:var(--white);padding:0 19px 0 8px}
+#reviewFixSheet #fixFrame {width:94px;padding-right:4px}
+#fixReset {color:var(--mint);font-size:12px}
+#fixScrub {min-width:0;flex:1}
+#fixApprove {display:flex;gap:7px;align-items:center;font-size:13px;color:var(--white)}
+#fixApprove:has(:disabled) {color:var(--muted)}
+#fixApprove input {flex:none;margin:0;width:16px;height:16px}
+#reviewFixSheet aside #fixReason {color:var(--warn);border:0;line-height:1.6}
+.fixSides,.fixFooter {display:flex;gap:8px}
+.fixSides button {padding:0 5px;flex:1;height:32px;font-size:12px}
+.fixFooter {grid-column:2;grid-row:3;align-items:center;padding-inline:17px;border-top:1px solid var(--line)}
+.fixFooter button {flex:1;min-width:0;height:38px;font-size:14px}
+.fixFooter #fixCancel {border:1px solid var(--line-strong)}
+.fixFooter .primary {flex:1.5}
+@media(max-width:1130px),(max-height:740px){
+  #reviewFixSheet[open] {grid-template-rows:46px minmax(0,1fr) 60px}
+  #reviewFixSheet aside>:is(div,section) {padding:14px 16px;gap:10px}
+  #fixTime {top:9px;left:10px;font-size:12px}
+  #reviewFix .row button {font-size:12px;gap:4px;height:33px}
+  .fixFooter button {height:35px;font-size:13px}
+}
+@media(max-width:850px) {
+  #reviewFixSheet[open] {--fix-side:235px}
+  #reviewFixSheet aside>:is(div,section) {padding-inline:10px}
+  .fixFooter {padding-inline:13px}
+}
+
+/* A saved repair remains inspectable after closing the project. */
+/* Size the review summary to the space above the decision bar. Its height
+   changes with the timeline, frame comparison and the number of actions. */
+@container review-notes (height < 598px) {
+  .reviewNotes :is(.reviewWords,.reviewInfo,#reviewType,#reviewHere) {padding-block:10px;gap:8px}
+  .reviewWords>small {padding-top:8px}
+  .reviewNotes .reviewSample {line-height:54px}
+}
+@container review-notes (height < 514px) {
+  .reviewNotes #reviewType {display:none}
+  .reviewNotes #reviewNavigator {padding-block:10px;gap:6px}
+  .reviewNotes #reviewMap {max-width:212px}
+}
+@container review-notes (height < 431px) {
+  .reviewWords>small {display:none}
+  .reviewNotes #reviewMap {max-width:165px}
+  .reviewNotes .reviewInfo .reviewFamily {display:none}
+  .reviewNotes :is(.reviewInfo,#reviewHere) {padding-block:8px}
+}
+@container review-notes (height < 350px) {
+  .reviewNotes #reviewAt {display:none}
+  .reviewNotes #reviewNavigator {padding-block:6px}
+  .reviewNotes #reviewMap {max-width:154px}
+  .reviewNotes #reviewLocation {line-height:1.45}
+}
+#reviewNeighbors {padding:0;border:none;min-width:0;margin:4px 0 0;scroll-margin-bottom:8px}
+#reviewNeighbors summary {
+  display:flex;align-items:center;gap:8px;padding:0 10px;min-height:36px;font-weight:540;
+  color:var(--white);font-size:13px;line-height:1.4;cursor:pointer;background:#282b32;border-radius:5px
+}
+#reviewNeighbors summary::-webkit-details-marker {display:none}
+#reviewNeighbors summary svg {width:15px;height:15px;color:var(--text-2)}
+#reviewNeighbors summary:hover {background:#333640}
+#reviewNeighbors[open] summary {color:var(--mint);background:var(--mint-soft)}
+#reviewNeighbors[open] summary svg:last-child {rotate:90deg}
+#reviewNeighbors .reviewNeighborBody {display:grid;gap:10px;padding:10px 1px 3px}
+#reviewNeighbors .between b {font-size:13px}
+#reviewNeighbors .nearFields {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+#form #reviewNeighbors .nearFields label {display:grid;gap:4px;margin:0;font-size:12px;color:var(--secondary)}
+#reviewNeighbors input {height:32px;min-width:0;width:100%;margin:0;font:500 13px var(--mono);padding:1px 6px}
+#reviewNeighbors .row {gap:6px}
+#reviewNeighbors .row button {flex:1;height:35px;padding:0 5px;font-size:13px}
+#nearSaved {display:grid;gap:5px;max-height:100px;overflow:auto}
+#nearSaved button {height:29px;justify-content:flex-start;background:#24262c}
+#nearAt,#nearSaved button {color:var(--mint);font-size:12px}
+#nearWarning {font-size:12px;line-height:1.55;color:var(--warn);overflow-wrap:anywhere}
+#nearTrace {display:grid;gap:4px;font-size:13px;line-height:1.45;color:var(--secondary)}
+#nearTrace>div {display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:baseline}
+#nearTrace b {font-weight:500;text-align:right;color:var(--text-2);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#nearTrace .warning,#nearTrace .warning b {color:var(--warn)}
+#nearRemove {border:1px solid var(--line-strong)}
+#nearRemove:is(:enabled):hover {background:#472e2b;color:#ffc5b9}
+#reviewNeighbors #nearHint {color:var(--secondary)}
+@media(max-width:1070px),(max-height:690px){
+  #reviewNeighbors .reviewNeighborBody {gap:6px}
+  #reviewNeighbors summary {min-height:32px}
+  #reviewNeighbors .nearFields {gap:5px}
+  #reviewNeighbors input {height:29px}
+  #reviewNeighbors .row button {height:31px}
+}
+
+
+/* Keep the scope and the way back together, even when stepping past a cut. */
+#localReview[data-trial] .reviewNotes {
+  display:flex;flex-direction:column;overflow-anchor:none
+}
+#localReview[data-trial] .reviewNotes>* {flex:none}
+#localReview[data-trial] :is(.reviewWords,.reviewInfo,#reviewType,.reviewActions,#reviewMarker) {display:none}
+#localReview[data-trial] #reviewNavigator {order:2}
+#localReview[data-trial] #reviewReport {order:3}
+#localReview[data-trial] #reviewTrial {border-bottom:0;padding-bottom:0;gap:9px}
+#trialRanges {font:500 13px var(--mono);color:var(--mint);overflow-wrap:anywhere}
+#trialDetail {line-height:1.55;font-size:13px;color:var(--text-2)}
+#trialDetail.warning {color:var(--warn)}
+#localReview[data-trial=neighbors] #reviewHere {padding-top:6px}
+#localReview[data-trial=neighbors] #reviewHere>:not(#reviewNeighbors),
+#localReview[data-trial=neighbors] #reviewNeighbors summary,
+#localReview[data-trial=neighbors] #reviewNeighbors .reviewNeighborBody>:not(#nearTrace,#nearActions),
+#localReview[data-trial=ink] #reviewHere,
+#localReview[data-trial=ink] #reviewRepair>:not(#reviewBound,#reviewTry) {display:none}
+#localReview[data-trial=neighbors] #reviewNeighbors .reviewNeighborBody {padding:0;gap:12px}
+#localReview[data-trial] #reviewCount {color:var(--mint);font:500 13px var(--ui,sans-serif)}
+#localReview[data-trial=ink] #reviewRepair {padding-top:8px}
+#reviewTape .trialBand {
+  position:absolute;top:0;bottom:0;min-width:1px;pointer-events:none;
+  border-block:2px solid var(--mint);background:#70e4c525
+}
+
+
+#reviewNeighbors #nearClean button {border:1px solid var(--line-strong);height:30px}
+#reviewNeighbors #nearClean #nearForget {flex:0 0 30px}
+#reviewNeighbors #nearClean #nearStill {color:var(--text-2)}
+#reviewNeighbors #nearClean #nearStill:hover {color:var(--mint);border-color:var(--mint)}
+#reviewNeighbors #nearSaved button {white-space:normal;height:auto;min-height:29px;text-align:left}
+

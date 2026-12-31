@@ -1,0 +1,379 @@
+#plateBoard {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) minmax(222px,27%);
+  gap: 20px;
+  height: min(480px, max(335px, 87vh - 165px));
+}
+#plateBoard .plateView,
+#plateBoard .plateSetup {
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  flex-direction: column;
+  gap: 11px;
+}
+#plateBoard .plateSetup {
+  padding: 6px 0 8px 18px;
+  border-left: 1px solid var(--line);
+  overflow: auto;
+  gap: 15px;
+}
+#plateBoard .plateSetup small {
+  line-height: 1.55;
+}
+#plateBoard .plateSetup label {
+  margin: 0;
+}
+#plateBoard .bpStage canvas {
+  cursor: default;
+}
+#plateSeek, #plateBoard #refInset {
+  min-width: 0;
+  flex: 1;
+}
+#plateBoard button {
+  white-space: nowrap;
+}
+#plateBoard [data-plate].on {
+  color: var(--mint);
+  background: #27463f;
+}
+#plateClock {
+  font-variant-numeric: tabular-nums;
+}
+#dialog.large:has(#blueprint, #matrix) {
+  width: min(1210px, 95vw);
+}
+#blueprint,
+#matrix {
+  display: grid;
+  grid-template-columns: minmax(225px, 25%) minmax(0, 1fr);
+  gap: 17px;
+  height: min(688px, calc(90vh - 160px));
+}
+#blueprint .bpSide,
+.bpRight,
+.vSide {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 0;
+}
+#bpList {
+  overflow: auto;
+  padding-right: 6px;
+}
+.bpChapter {
+  display: flex;
+  justify-content: space-between;
+  padding: 9px 6px 5px;
+  color: #bec5cf;
+  font-size: 12px;
+  border-top: 1px solid var(--line);
+  margin-top: 8px;
+}
+.bpChapter span {
+  color: #939da7;
+  font-variant-numeric: tabular-nums;
+}
+.bpItem {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  padding: 0 8px;
+  border-radius: 6px;
+}
+.bpItem button,
+#vGrid td button[data-jump] {
+  height: auto;
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  text-align: left;
+  padding: 6px;
+  gap: 2px;
+}
+.bpItem strong,
+#vGrid td b {
+  font-size: 13px;
+  font-weight: 500;
+  max-width: 100%;
+}
+.bpItem.picked {
+  background: #2a4741;
+}
+.bpItem.picked strong,
+.bpItem.picked small,
+#vGrid .picked input {
+  color: var(--mint);
+}
+#dialog .bpUse {
+  cursor: pointer;
+  white-space: nowrap;
+  color: var(--mint);
+  margin-right: 5px;
+}
+.bpNumber {
+  display: inline-block;
+  text-align: center;
+  min-width: 17px;
+  font: 600 11px/17px "Segoe UI", sans-serif;
+  background: #f1f5fa;
+  color: #10171b;
+  border-radius: 3px;
+  margin-right: 6px;
+}
+.picked .bpNumber {
+  background: var(--mint);
+}
+#dialog :is(.bpItem, .bpUse, #matrix) input[type='checkbox'] {
+  appearance: auto;
+  width: 15px;
+  height: 15px;
+  accent-color: var(--mint);
+  flex: none;
+}
+.bpStage {
+  background: #101215;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 98px;
+  flex: 1;
+  border-radius: 7px;
+  overflow: hidden;
+}
+.bpStage canvas {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  cursor: crosshair;
+}
+#vTime,
+#bpTime {
+  flex: 1;
+  min-width: 80px;
+}
+#bpNum,
+#vNow {
+  font-variant-numeric: tabular-nums;
+  min-width: 54px;
+}
+.bpLine {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 10px;
+}
+.bpLine.lower {
+  grid-template-columns: 1fr 1fr;
+  margin-top: 6px;
+}
+.bpLine.matchFields {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) minmax(114px, .65fr);
+}
+.bpLine.matchFields label {min-width:0}
+#controls .replaceLinked {
+  display:flex;
+  align-items:center;
+  gap:6px;
+  margin-block:8px;
+  color:var(--white);
+}
+#controls #replaceLinked {
+  width:14px;
+  height:14px;
+  margin:0;
+  accent-color:var(--mint);
+}
+#bpEdit :is(input, select) {
+  width: 100%;
+}
+#matrix {
+  grid-template-columns: minmax(0, 1.55fr) minmax(280px, 1fr);
+  height: min(498px, calc(85vh - 202px));
+}
+#matrix .vRows {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  gap: 10px;
+}
+#vGrid {
+  --first-col: 146px;
+  flex: 1;
+  overflow: auto;
+  scroll-padding-inline-start: var(--first-col);
+}
+#form #vGrid td[data-version], #form #vGrid td:has([data-apply]) {
+  position: static;
+  text-align: left;
+  background: transparent;
+}
+#form #vGrid td.picked {
+  background: #23332f;
+}
+#vGrid {
+  background: #191c20;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+#vGrid table {
+  min-width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+#vGrid :is(td, th) {
+  vertical-align: middle;
+  border-bottom: 1px solid #30343b;
+}
+#vGrid th {
+  position: sticky;
+  top: 0;
+  background: #252930;
+  z-index: 1;
+}
+#vGrid tr :first-child:is(td, th) {
+  position: sticky;
+  left: 0;
+  min-width: var(--first-col);
+  max-width: var(--first-col);
+  background: #202329;
+  z-index: 2;
+  padding-left: 10px;
+}
+#vGrid tr th:first-child {
+  z-index: 3;
+}
+#vGrid .picked {
+  background: #23332f;
+}
+#vGrid :is(textarea, select) {
+  min-width: 169px;
+  width: 100%;
+  height: 34px;
+  resize: vertical;
+}
+#vGrid table input[data-k='name'] {
+  min-width: 80px;
+  width: calc(100% - 34px);
+}
+#vGrid table input[type='color'] {
+  min-width: 50px;
+  width: 100%;
+}
+#matrix .vSide {
+  justify-content: start;
+}
+@media (max-width: 1240px) {
+  #vGrid { --first-col: 126px }
+  #form #vGrid :is(textarea, select) { min-width: 128px; width: 100% }
+  #form #vGrid table input[data-k='name'] { width: calc(100% - 34px) }
+}
+#matrix .vSide .bpStage {
+  flex: 1;
+  min-height: 80px;
+}
+#matrix .vSide canvas {
+  cursor: default;
+}
+#matrix .hint {
+  white-space: normal;
+  line-height: 1.55;
+}
+#vWhich {
+  color: var(--mint);
+}
+@media (max-height: 760px) {
+  .bpRight {
+    gap: 6px;
+  }
+  #bpList button {
+    padding: 4px;
+  }
+  #blueprint {
+    height: calc(92vh - 167px);
+  }
+}
+#vGrid tbody td {
+  scroll-margin-top: 50px;
+}
+#vGrid tbody tr:hover td:not(.picked) {
+  background: #242a32;
+}
+#vGrid td button[data-jump] {
+  width: 100%;
+}
+#vGrid {
+  scroll-padding-top: 48px;
+}
+#blueprint.comparing :is(.bpUse, #bpBox, #bpEdit) {
+  display: none;
+}
+#blueprint.comparing canvas {
+  cursor: default;
+}
+#blueprint.preparing :is(.bpSide, #bpEdit, .bpUse, #bpBox) {
+  pointer-events: none;
+  opacity: .64;
+}
+#bpBefore[aria-pressed="true"],
+#bpTry {
+  color: var(--mint);
+  background: #233e39;
+}
+#bpTip { min-width: 0; }
+#blueprint .bpKeep { gap:6px; justify-content:space-between }
+#bpList .bpItem:has(input:disabled) strong { color:#ffc88e }
+#bpList .bpItem:has(input:disabled) small { opacity:.76 }
+#blueprint .bpSide { gap:7px }
+#blueprint .bpSide > .row { flex:none }
+#form #bpMode { width: 112px; height: 29px; flex: none; font-size: 12px; }
+#form #bpGap { flex: none; display: flex; align-items: center; gap: 4px; }
+#form #bpGap[hidden], #blueprint.comparing :is(#bpMode,#bpGap,#bpRevert) { display: none; }
+#form #bpUntil { width: 74px; height: 29px; }
+#blueprint .bpUse, #blueprint #bpBox, #blueprint #bpRevert { flex-shrink: 0; }
+#blueprint:has(#bpMode) .bpRight > .row { gap: 6px; }
+#bpList .bpChapter {
+  font-weight: 600;
+}
+.bpTwo {
+  display: grid;
+  grid-template-columns: minmax(80px, 1fr) minmax(80px, 0.6fr);
+  gap: 7px;
+}
+.bpLine label {
+  min-width: 0;
+}
+dialog:has(#groupSettings) { width: min(540px,90vw); }
+dialog[open]:has(#groupSettings) { display:grid; grid-template-rows:auto minmax(0,1fr) auto; overflow:hidden; }
+dialog:has(#groupSettings) #form { overflow:auto; min-height:0; }
+#groupSettings input:disabled { opacity:.48; }
+@media(max-height:765px) and (min-width:890px){
+  dialog:has(#groupSettings) { width:min(816px,92vw); }
+  #form #groupSettings { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px 18px; }
+  #groupSettings .gpList,#gpSource,#gpInfo,#groupSettings [role=alert] { grid-column:1/-1; }
+  #groupSettings #gpFlow:not([hidden]) { display:contents; }
+}
+#groupSettings, #gpFlow { display: grid; gap: 12px; }
+#groupSettings .gpTriple, .gpList > div { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 10px; }
+#groupSettings .pair, #groupSettings label { margin: 0; min-width: 0; }
+#groupSettings select, #groupSettings input[type=number] { width:100%; }
+#groupSettings .gpCheck { display: flex; gap: 5px; align-items: center; }
+#groupSettings .gpCheck input { margin: 0; }
+.gpList { overflow: auto; max-height: 15vh; padding: 5px 10px; background: #171b20; border-radius: 6px; }
+.gpList > div { grid-template-columns: minmax(0,1fr) 92px 95px; align-items: center; padding: 5px 0; font-size: 13px; }
+.gpList > div + div { border-top: 1px solid var(--line); }
+.gpList small:last-child { text-align: right; color: var(--mint); }
+#groupSettings [role=alert], #obReview #obWarning { color:#ffca85; }
+#obReview #obWarning { text-align: left; overflow: hidden; text-overflow: ellipsis; justify-self: start; max-width:100%; }
+@media(max-height:710px){
+  dialog:has(#groupSettings) #form { padding-block: 10px; }
+  #groupSettings, #gpFlow { gap: 7px; }
+  .gpList { max-height: 68px; }
+}

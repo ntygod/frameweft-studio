@@ -1,0 +1,187 @@
+{
+  "prague": {
+    "source": "https://commons.wikimedia.org/wiki/File:Pr%C5%AFvod_tramvaj%C3%AD_2015%2C_tramvaj_6149_a_6102.webm",
+    "sha256": "871d3495e597c390231530345a65af56be5d24ad47a0d57553f570ee72f86404",
+    "range": [46, 77],
+    "roi": [1120, 420, 405, 151],
+    "word": "TRAM"
+  },
+  "tram": {
+    "source": "https://commons.wikimedia.org/wiki/File:Tram_7_in_Amsterdam.webm",
+    "sha256": "1b9e387b119f7575896841a008fb2d510ec3b76346ca7156333127d698f9514b",
+    "range": [319, 361],
+    "roi": [887, 406, 430, 145],
+    "word": "CITY"
+  },
+  "bus": {
+    "source": "https://media.xiph.org/video/derf/",
+    "sha256": "08f557aade483465fca3ad9f5ce9a5b6aad7e833c871ec969b5b8fbb0a791c87",
+    "range": [26, 57],
+    "roi": [60, 74, 215, 65],
+    "word": "BUS"
+  },
+  "highway": {
+    "source": "https://media.xiph.org/video/derf/",
+    "sha256": "567f103d914bf5f802f33a219f90bb33abec912b4fa3394a35678c3719a0a89b",
+    "bytes": 15207936,
+    "range": [56, 88],
+    "roi": [125, 158, 216, 85],
+    "word": "EXIT"
+  },
+  "london": {
+    "source": "https://commons.wikimedia.org/wiki/File:London_Bus_pulls_in.webm",
+    "sha256": "e2230fbd421a04a0f831f48fe6360220c5098a095e7b86ba3f398510ae408a09",
+    "range": [420, 459],
+    "roi": [197, 197, 287, 101],
+    "word": "STOP"
+  },
+  "coastguard": {
+    "source": "https://media.xiph.org/video/derf/",
+    "sha256": "ae4052051ee9d77236ced5b231239dec97831c66faea3d7b70694e222ce00c43",
+    "range": [32, 77],
+    "roi": [42, 68, 216, 88],
+    "word": "BOAT"
+  },
+  "flower": {
+    "source": "https://media.xiph.org/video/derf/y4m/flower_cif.y4m",
+    "sha256": "26c7934b77186836a39db113e8011e841bd593e37295efb98a38915b24aa2b8e",
+    "range": [190, 234],
+    "roi": [73, 68, 228, 86],
+    "word": "HOME", "replacement": "PARK"
+  },
+  "foreman": {
+    "source": "https://media.xiph.org/video/derf/y4m/foreman_cif.y4m",
+    "sha256": "b0e3c35eff9fe1da91521a02eb9f0e3ef4bc5aec341ecef1567cd87f1711267b",
+    "range": [219, 263],
+    "roi": [66, 83, 227, 82],
+    "word": "SITE", "replacement": "ROAD"
+  },
+  "football": {
+    "source": "https://media.xiph.org/video/derf/y4m/football_cif.y4m",
+    "sha256": "941d255821a877a4ed476cbeb8b9a2c0c6f72cfab86927afb5e355eb46a99956",
+    "range": [66, 110],
+    "roi": [63, 77, 238, 88],
+    "word": "PLAY"
+  },
+  "mobile": {
+    "source": "https://media.xiph.org/video/derf/y4m/mobile_cif.y4m",
+    "sha256": "8b32924ea00ef3bd52f7ddafd3ceb55d2bb331610b59957c5c3cc9628f9e0d90",
+    "range": [97, 141],
+    "roi": [72, 97, 224, 86],
+    "word": "DAYS"
+  },
+  "bangalore": {
+    "source": "https://commons.wikimedia.org/wiki/File:Bangalore_20220814_154815.webm",
+    "sha256": "aefe85da6cf800b989f975231e37b9148c4ad19d4d466630a0dff1be79adb79d",
+    "range": [244, 298],
+    "roi": [1254, 365, 344, 120],
+    "word": "AUTO"
+  },
+  "ottawa": {
+    "source": "https://commons.wikimedia.org/wiki/File:Stadler_FLIRT_train_C13_on_the_Trillium_Line.webm",
+    "sha256": "b4d6f00d33796ce9edd9b6229071edb01bd056448fe73e029490caaf1d03f7dc",
+    "range": [94, 146],
+    "roi": [490, 196, 335, 134],
+    "word": "METRO",
+    "replacement": "NORTH"
+  },
+  "oulu": {
+    "source": "https://commons.wikimedia.org/wiki/File:Passenger_train_Oulu_railway_station_20230328.webm",
+    "sha256": "b6c558f1e64d335b0c52b1a1fd5d9ee1df20fd991800b1fefdeb4e4510e4fe91",
+    "range": [954, 1014],
+    "roi": [730, 339, 370, 130],
+    "word": "OULU"
+  },
+  "dawlish": {
+    "source": "https://commons.wikimedia.org/wiki/File:First_Great_Western_43004_in_Dawlish_2015.webm",
+    "sha256": "075917b4657f9b63707bb0ae7d3eae9e4f511705251dadfe77057e58e7fa4476",
+    "range": [48, 98],
+    "rate": "25",
+    "roi": [1060, 340, 354, 123],
+    "word": "RAIL",
+    "replacement": "WEST"
+  },
+  "mumbai": {
+    "source": "https://commons.wikimedia.org/wiki/File:Street_in_Mumbai_%28video%29_01.webm",
+    "sha256": "c684ef366d2e771ffcf7fbe414688c14596e33917b569d39a499d87e7c1ab599",
+    "range": [361, 410],
+    "rate": "30000/1001",
+    "roi": [427, 313, 230, 82],
+    "ink": "f1f4f8",
+    "word": "CITY"
+  },
+  "reverseclock": {
+    "source": "https://commons.wikimedia.org/wiki/File:ReverseClock.webm",
+    "sha256": "07542779b9871ec71fe6091c8f71eb73021ffa2590f2715103ba97ba11262352",
+    "range": [441, 491],
+    "rate": "25",
+    "roi": [534, 530, 406, 147],
+    "ink": "f1f4f8",
+    "word": "LATE",
+    "replacement": "SOON"
+  },
+  "pioneer": {
+    "source": "https://commons.wikimedia.org/wiki/File:Pioneer_odometer_replica_video.webm",
+    "sha256": "96b2d0512057bb0d2b27d1bb29812ba1e30be373d158374ec7a60f4bee2badeb",
+    "range": [38, 88],
+    "rate": "30000/1001",
+    "roi": [191, 360, 359, 126],
+    "ink": "f1f4f8",
+    "word": "SPIN",
+    "replacement": "MOVE"
+  },
+  "foehrich": {
+    "source": "https://commons.wikimedia.org/wiki/File:STB_Stuttgart_F%C3%B6hrich_U6_Line_Entering_Station_VIDEO.webm",
+    "sha256": "956a49e2f2de521a50cd14ac63e321ec088fd66083de459235cd1eb20b9925e5",
+    "range": [209, 259],
+    "rate": "30",
+    "roi": [659, 362, 439, 135],
+    "ink": "f1f4f8",
+    "word": "RAIL",
+    "replacement": "WEST"
+  },
+  "carving": {
+    "source": "https://commons.wikimedia.org/wiki/File:Full_wood_curving_process-.webm",
+    "sha256": "706ac94ad8850da9c324d0ee8f96bc4a6d781e99fc3fc9a1130df4fb690342bc",
+    "range": [4773, 4794],
+    "frame": 4783,
+    "rate": "29",
+    "quad": [[82, 348], [655, 345], [655, 523], [82, 526]],
+    "word": "WORKS"
+  },
+  "sawmill": {
+    "source": "https://commons.wikimedia.org/wiki/File:Dunham_Massey_sawmill_1.webm",
+    "sha256": "dcf11c5945a896b469edbe22e221813f490e2f8d7994a2521b5b7403611c7cd2",
+    "range": [65, 84],
+    "frame": 74,
+    "rate": "30",
+    "quad": [[910, 6], [1129, 51], [1126, 138], [904, 70]],
+    "word": "WORKS"
+  },
+  "logseat": {
+    "source": "https://commons.wikimedia.org/wiki/File:Video_of_making_of_log_furniture_cutting_a_bar_stool_from_a_log.webm",
+    "sha256": "b056afe62454d10947d51c7cda2b49963f0cd4720545372c444a593e6ce908be",
+    "range": [2902, 2921],
+    "frame": 2911,
+    "rate": "25",
+    "quad": [[1067, 657], [1049, 797], [1018, 793], [1034, 654]],
+    "word": "WORKS"
+  },
+  "sanding": {
+    "source": "https://commons.wikimedia.org/wiki/File:2012_-_Hand-Sanding_A_Carved_Wood_Pole.webm",
+    "sha256": "91ff7f356df8429595b2adfe2c6511ba60de931b9a673a15401e0802dcdea258",
+    "range": [2687, 2711],
+    "frame": 2699,
+    "rate": "30000/1001",
+    "quad": [[350, 513], [954, 383], [992, 559], [388, 689]],
+    "word": "CARVE"
+  },
+  "lathe": {
+    "source": "https://commons.wikimedia.org/wiki/File:Lathe_in_Finland.webm",
+    "sha256": "49c1aeb39b3786b0de734dbe73768eb5e482447d49cb8f6648c220007ffb8473",
+    "range": [161, 181],
+    "frame": 176,
+    "quad": [[166, 907], [722, 826], [722, 986], [166, 1067]],
+    "word": "WORKS"
+  }
+}

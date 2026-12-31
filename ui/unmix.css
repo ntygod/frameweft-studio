@@ -1,0 +1,86 @@
+.markChoice {
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 12px 14px;
+  height: auto;
+  white-space: normal;
+  line-height: 1.6;
+  background: var(--well);
+  text-align: left;
+  gap: 5px;
+}
+.markChoice span { display:flex;align-items:center;gap:7px;color:var(--mint);font-weight:600 }
+.markChoice small { font-size:12px;color:#bbc4cd;white-space:normal }
+#dialog.large:has(.markDesk) { width:min(1010px,94vw) }
+.markDesk { display:grid;grid-template-columns:minmax(0,1fr) 252px;gap:22px }
+.markDesk section,.markDesk aside { display:flex;flex-direction:column;gap:12px;min-width:0 }
+.markDesk aside { padding:16px 18px;border:1px solid #33363d;overflow:visible }
+.markDesk aside>strong:not(:first-child) { margin-top:10px }
+.markDesk small { color:#abb5c0;line-height:1.65;white-space:normal;font-size:12px }
+.markHeader { display:flex;align-items:center;justify-content:space-between;gap:8px }
+.markSpec { color:var(--mint);font-size:13px }
+.markStage {
+  background:#0c0d10;
+  display:grid;
+  place-items:center;
+  height:clamp(190px,39vh,420px);
+  overflow:hidden;
+  border-radius:6px;
+}
+.markStage canvas { display:block;max-width:100%;max-height:100%;width:100%;height:100%;object-fit:contain;min-width:0;min-height:0 }
+.markGrid { background-image:repeating-conic-gradient(#414550 0 25%,#343741 0 50%);background-size:20px 20px }
+.markSeek,.markPalette,.markTabs { display:flex;align-items:center;gap:8px }
+.markDesk [hidden] {display:none}
+#mkContrast:not([hidden]) { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:3px; width:100%; height:100%; min-height:0; }
+#mkContrast figure { display:grid; grid-template-rows:minmax(0,1fr) auto; margin:0; min-height:0; }
+#mkContrast figcaption { text-align:center; color:var(--muted); padding:6px; font-size:12px; }
+#mkContrast figure:first-child canvas { background:black; }
+#mkContrast figure:last-child canvas { background:white; }
+.markSeek input { flex:1;min-width:40px }
+.markSeek output { min-width:60px;text-align:right;color:#c8d0d8 }
+.markPalette { min-height:32px;gap:10px }
+.markPalette span { color:#b8c3d0;font-size:12px;margin-right:4px }
+.markPalette button,.markPalette input[type=color] {
+  display:block;
+  width:26px;
+  min-width:0;
+  height:26px;
+  padding:0;
+  border:1px solid #ffffff42;
+  border-radius:5px;
+  cursor:pointer;
+}
+.markPalette button[aria-pressed=true] { outline:2px solid var(--mint);outline-offset:2px }
+.markPalette button.markGrid { background-size:12px 12px }
+.markTabs button { font-size:12px;background:transparent;color:#b4bcc8;border:1px solid transparent }
+.markTabs button:hover,.markRisk:hover,.markChoice:hover { background-color:var(--hover) }
+.markTabs button[aria-pressed=true] { color:var(--mint);background-color:#78e5c216;border-color:#78e5c238 }
+.markRisk { display:flex;align-items:center;justify-content:flex-start;gap:7px;background:transparent;height:25px;font-size:12px;padding:0 4px }
+.markRisk b { margin-left:auto;font-weight:500 }
+.markRisk i { width:9px;height:9px;background:#ff9b33;border-radius:2px }
+.markRisk.dense i { background:#bb94fa }
+.markRisk.local i { background:#41c4e2 }
+#meStage { position:relative;touch-action:none;cursor:crosshair;user-select:none }
+#meStage canvas { position:absolute;max-width:none;max-height:none;pointer-events:none }
+#meStage i { position:absolute;transform:translate(-50%,-50%);border:1px solid #ffca8f;box-shadow:0 0 0 1px #12151a;border-radius:50%;pointer-events:none }
+#meStage i.restore { border-color:var(--mint) }
+#mkEdges aside label { display:grid;grid-template-columns:1fr auto;gap:5px }
+#mkEdges aside input { grid-column:1/-1;width:100%;margin:0 }
+#mkEdges output { color:#d2d8e1;font-size:12px;font-variant-numeric:tabular-nums }
+#mkEdges .markTabs button { min-width:28px }
+#meZoom { min-width:42px;text-align:center }
+#meHint { color:#b5bec9;font-size:12px;min-height:20px;line-height:1.65 }
+#mkHint,#mkIssue { line-height:1.65;font-size:12px;color:#b5bec9 }
+#mkIssue:not(:empty) { color:#ffca8f }
+#mkIssue:empty { display:none }
+.markPair { display:grid;grid-template-columns:1fr 1fr;gap:8px 10px }
+.markPair label {min-width:0}
+.markPair input[readonly] {color:var(--muted)}
+@media(max-height:690px),(max-width:960px) {
+  .markDesk {grid-template-columns:minmax(0,1fr) 220px;gap:14px}
+  .markDesk .markTabs {gap:2px}
+  .markDesk aside {gap:8px;padding:12px}
+  .markDesk .markStage {height:clamp(170px,35vh,260px)}
+  #dialog.large:has(.markDesk) #form {padding:14px 16px}
+  .markDesk aside>strong:not(:first-child) {margin-top:3px}
+}

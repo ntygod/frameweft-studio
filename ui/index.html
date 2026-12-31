@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Frameweft</title>
+    <link rel="stylesheet" href="/app.css" />
+    <link rel="icon" href="/mark.png" />
+    <script defer src="/app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div id="file" class="row">
+        <button class="brand" data-do="file" aria-label="Frameweft 文件菜单" aria-haspopup="menu" title="文件、导入与工程设置">
+          <img alt="" src="/mark.png" /><span>Frameweft</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg>
+        </button>
+      </div>
+      <div class="separator"></div>
+      <div id="history" class="row"></div>
+      <button id="project" data-do="rename" title="工程名称与画幅"></button>
+      <div class="spacer"></div>
+      <div class="row" id="delivery"></div>
+    </header>
+    <section id="studio">
+      <nav id="rail" aria-label="工作区工具"></nav>
+      <aside id="library">
+        <div id="tabs" class="bar"></div>
+        <div id="assets" class="scroll"></div>
+      </aside>
+      <main>
+        <div class="bar" id="tools"></div>
+        <div id="viewer">
+          <div id="screen">
+            <canvas id="canvas"></canvas>
+            <div id="wordHover" hidden></div>
+            <div id="handles"></div>
+            <div id="aArea" hidden></div>
+          </div>
+          <div id="nearby" role="group" aria-label="所选文字" hidden></div>
+          <button id="scopePick" hidden></button>
+          <output id="moveReadout" hidden></output>
+          <div id="empty"></div>
+          <div id="missingMedia" hidden></div>
+          <div id="instruction"></div>
+          <span id="seekHint" hidden></span>
+          <span id="aPreviewTag" hidden></span><span id="aFrameHint" hidden>在画面拖动，只分享框内图像</span>
+        </div>
+        <div class="bar" id="transport"></div>
+      </main>
+      <aside id="assistant" hidden></aside>
+      <aside id="inspector">
+        <div id="info" class="bar"></div>
+        <div id="controls" class="scroll"></div>
+      </aside>
+    </section>
+    <div id="resize"></div>
+    <section id="sequence">
+      <div class="bar" id="edits"></div>
+      <div id="timeline" tabindex="0"><div id="sheet"></div></div>
+    </section>
+    <div id="menu" hidden></div>
+    <div id="targetStatus" class="announce" role="status" aria-atomic="true"></div>
+    <div id="toast" hidden role="status"></div>
+    <div id="drop">松开以导入媒体或打开工程</div>
+    <dialog id="aiSettings" aria-label="助手连接"></dialog>
+    <dialog id="dialog"></dialog>
+    <dialog id="review" aria-label="审阅修改"></dialog>
+  </body>
+</html>

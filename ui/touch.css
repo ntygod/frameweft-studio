@@ -1,0 +1,248 @@
+#dialog.large:has(.tp) {
+  width: min(1580px, 97vw);
+  max-height: 96vh;
+}
+#dialog:has(.tp) :is(.heading, footer) {
+  padding: 10px 17px;
+}
+#dialog:has(.tp) #form {
+  padding: 8px 15px 10px;
+}
+.tp {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 224px;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  height: min(926px, calc(95vh - 135px));
+  column-gap: 14px;
+  row-gap: 9px;
+  position: relative;
+}
+.tp-tools,
+.tp-time,
+.tp-row,
+.tp-tools > div,
+#form .tp label,
+.tp-layer,
+.tp-task {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+.tp-tools > div {
+  gap: 2px;
+}
+.tp-tools select {
+  width: auto;
+  max-width: 116px;
+}
+.tp button.small {
+  padding: 0 9px;
+  height: 28px;
+}
+.tp .ico.small {
+  padding: 0;
+  width: 28px;
+}
+.tp :is(input:not([type='range']), select) {
+  min-width: 0;
+  height: 28px;
+}
+.tp input[type='range'] {
+  min-width: 0;
+  padding: 0;
+  flex: 1;
+}
+.tp-stage {
+  position: relative;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: 6px;
+  background: #0f1114;
+}
+#tpCanvas {
+  height: 100%;
+  width: 100%;
+  touch-action: none;
+  outline: none;
+}
+.tp-tip,
+#tpZoom {
+  position: absolute;
+  pointer-events: none;
+  bottom: 10px;
+  color: #e9edef;
+  border-radius: 5px;
+  padding: 4px 8px;
+  background: #13161acd;
+  font-size: 11px;
+  line-height: 1.45;
+}
+.tp-tip {
+  left: 10px;
+  max-width: calc(100% - 90px);
+}
+#tpZoom {
+  right: 10px;
+  color: #d7dde1;
+}
+#tpClock {
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  min-width: 118px;
+  text-align: right;
+}
+.tp-side {
+  grid-row: 1/4;
+  grid-column: 2;
+  min-height: 0;
+  line-height: 1.5;
+  overflow: auto;
+  padding: 0 3px 0 12px;
+  border-left: 1px solid #3d4148;
+  font-size: 12px;
+  scrollbar-width: thin;
+}
+.tp-row,
+#form .tp label {
+  margin: 4px 0;
+  min-width: 0;
+}
+#form .tp label {
+  flex-direction: row;
+  font-size: 12px;
+  justify-content: space-between;
+}
+.tp :is(label select, .tp-row select) {
+  flex: 1;
+}
+#form .tp label:has(input[type='checkbox']) {
+  justify-content: flex-start;
+}
+.tp-row label {
+  flex: auto;
+}
+#form .tp input[type='checkbox'] {
+  height: 14px;
+  width: 14px;
+  accent-color: #66e3c3;
+}
+#form .tp input[type='number'] {
+  width: 64px;
+  padding: 3px 5px;
+  flex: 1;
+  font-size: 12px;
+}
+#form .tp select {
+  font-size: 12px;
+  padding: 3px 6px;
+}
+.tp-range output {
+  font-variant-numeric: tabular-nums;
+  width: 46px;
+  text-align: right;
+  font-size: 11px;
+}
+#tpList {
+  background: #17191e;
+  border-radius: 5px;
+  margin: 6px 0 3px;
+  padding: 3px;
+  max-height: 135px;
+  overflow: auto;
+}
+#tpList > small {
+  display: block;
+  padding: 9px;
+  white-space: normal;
+  line-height: 1.6;
+}
+.tp-layer {
+  border-radius: 4px;
+  gap: 0;
+}
+.tp-layer button {
+  background: none !important;
+}
+.tp-layer button[data-id] {
+  flex: 1;
+  text-align: left;
+  display: flex;
+  justify-content: space-between;
+  gap: 3px;
+  padding: 0 6px 0 0;
+}
+.tp-layer small {
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+}
+.tp-layer:hover {
+  background: #2c3239;
+}
+.tp-layer.active {
+  background: #23443f;
+}
+.tp-layer.active button,
+.tp-layer.active small {
+  color: #96edd6;
+}
+.tp-side button.small {
+  flex: 1;
+  min-width: 0;
+  padding: 0 5px;
+  font-size: 12px;
+}
+.tp-side button.ico.small {
+  flex: none;
+  padding: 0;
+  width: 23px;
+}
+.tp-side :is(#tpTrack, #tpLive, #tpOnce, #tpAll, #tpTrace) {
+  flex: none;
+  padding: 0 8px;
+}
+#tpProps:not(:empty),
+#tpArea {
+  margin-top: 10px;
+  border-top: 1px solid #383b43;
+  padding-top: 6px;
+}
+#tpTask:not([hidden]) {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  inset: 0;
+  background: #14171cbb;
+  color: #f2f5f7;
+}
+.tp-help {
+  color: #a3a9b3;
+  margin-top: 8px;
+  font-size: 11px;
+  line-height: 1.65;
+  white-space: normal;
+}
+.tp [hidden] {
+  display: none !important;
+}
+.tp .tp-warn,
+.tp .tp-error {
+  color: #ffd08e;
+}
+@media (max-width: 980px) {
+  .tp {
+    grid-template-columns: minmax(0, 1fr) 207px;
+    column-gap: 8px;
+  }
+  .tp-tools {
+    gap: 3px;
+  }
+  .tp-tools button.small {
+    padding: 0 5px;
+  }
+  .tp-side {
+    padding-left: 6px;
+  }
+}

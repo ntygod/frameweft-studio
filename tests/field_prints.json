@@ -1,0 +1,274 @@
+{
+  "train": {
+    "glyphWindows": [[22, 35], [35, 48]],
+    "boardWidth": 62,
+    "manual": true,
+    "checkRest": true,
+    "source": "sample/机车号/train.mp4",
+    "sha256": "56715392a7c1e5c3b0c6c5fdae0e16ff185ab73e396b0719b37ab7d8dd5399b2",
+    "frame": 45,
+    "range": [15, 70],
+    "quad": [[0.471875, 0.4759259259259259], [0.5364583333333334, 0.47962962962962963], [0.5333333333333333, 0.5296296296296297], [0.46875, 0.524074074074074]],
+    "words": ["31042", "31842", "31852"]
+  },
+  "wag": {
+    "glyphWindows": [[22, 35], [35, 48]],
+    "boardWidth": 62,
+    "checkRest": true,
+    "source": "https://commons.wikimedia.org/wiki/File:A_WAG-9_changing_track_at_Dum_Dum_Junction.webm",
+    "sha256": "138a6b27880755acf14b817e12f8c2bd473a2be35a4e4fbee22a5eef0e763916",
+    "frame": 210,
+    "range": [180, 235],
+    "quad": [[0.4734375, 0.43796296296296294], [0.5057291666666667, 0.4398148148148148], [0.5041666666666667, 0.4648148148148148], [0.471875, 0.462037037037037]],
+    "words": ["31042", "31842", "31852"]
+  },
+  "rush": {
+    "glyphWindows": [[35, 64], [94, 128]],
+    "boardWidth": 128,
+    "source": "https://commons.wikimedia.org/wiki/File:Video_Codec_Test_rush_hour_1080p25.y4m.webm",
+    "sha256": "bb587147edb58630b0025b1e86cc2bdfe85fc7caf1f2c8f179e4226749963e76",
+    "frame": 150,
+    "range": [100, 201],
+    "quad": [[0.884548544883728, 0.7852204442024231], [0.9513484835624695, 0.7861723899841309], [0.9518063068389893, 0.8370373845100403], [0.8849875926971436, 0.8340137004852295]],
+    "words": ["1602", "1802", "1807"]
+  },
+  "meiji": {
+    "glyphWindows": [[0, 10.5], [10.5, 22]],
+    "boardWidth": 22,
+    "source": "https://commons.wikimedia.org/wiki/File:Traffic_on_Meiji-dori_in_Jingumae,_Shibuya,_Tokyo.webm",
+    "sha256": "27cd430a805bc65f7f0d18cc820dc0f68f70a4d70e9201d871172fc94a9c9391",
+    "frame": 60,
+    "range": [15, 115],
+    "quad": [[0.6756944444444445, 0.287962962962963], [0.6909722222222222, 0.287962962962963], [0.6909722222222222, 0.3074074074074074], [0.6756944444444445, 0.3074074074074074]],
+    "words": ["60", "90", "95"]
+  },
+  "tractor": {
+    "glyphWindows": [[29, 45], [18, 29]],
+    "boardWidth": 45,
+    "source": "https://commons.wikimedia.org/wiki/File:Video_Codec_Test_tractor_1080p25.y4m.webm",
+    "sha256": "9aaec0608d7c3128c20061b92f04911c20c4cc85c90d0bb5816b188f65e582d6",
+    "frame": 143,
+    "range": [120, 165],
+    "quad": [[0.19296875596046448, 0.5004629492759705], [0.21380208432674408, 0.5004629492759705], [0.21380208432674408, 0.512499988079071], [0.19296875596046448, 0.512499988079071]],
+    "words": ["816", "818", "828"]
+  },
+  "shibuya": {
+    "wholeWord": true,
+    "source": "https://commons.wikimedia.org/wiki/File:Shibuya_crossing_time-lapse_2019-01-05.webm",
+    "sha256": "dfbf1637bbe87dcefacdcde7e9f9585b4e7f24d0588be70e4d76c64e1f87762b",
+    "frame": 210,
+    "range": [180, 241],
+    "quad": [[0.2947916666666667, 0.5037037037037037], [0.3338541666666667, 0.5037037037037037], [0.3338541666666667, 0.5203703703703704], [0.2947916666666667, 0.5203703703703704]],
+    "words": ["COFFEE", "DINING", "CAFE"]
+  },
+  "station": {
+    "source": "https://commons.wikimedia.org/wiki/File:Video_Codec_Test_station2_1080p25.y4m.webm",
+    "sha256": "f8cf717d8ffa3a1645c462c040754e108d0d4e683f1e82a1c9a9140d00f66be3",
+    "frame": 66,
+    "range": [50, 81],
+    "quad": [[0.37447916666666664, 0.8055555555555556], [0.38125, 0.8055555555555556], [0.38125, 0.8314814814814815], [0.37447916666666664, 0.8314814814814815]],
+    "words": ["B", "R", "P"]
+  },
+  "steam": {
+    "source": "https://commons.wikimedia.org/wiki/File:Dampflokomotive_010509-8.webm",
+    "sha256": "406b199f8f14e484a2e46b2b9c5ff633cf45b4d23c4afdef6c91f61f382dd9ed",
+    "manual": true,
+    "frame": 118,
+    "range": [107, 130],
+    "quad": [[0.3859375, 0.4027777777777778], [0.41796875, 0.4013888888888889], [0.41796875, 0.43333333333333335], [0.3859375, 0.43472222222222223]],
+    "words": ["0509", "0809", "0806"]
+  },
+  "tram": {
+    "glyphWindows": [[26.5, 39], [39, 55]],
+    "boardWidth": 55,
+    "source": "https://commons.wikimedia.org/wiki/File:Tram_7_in_Amsterdam.webm",
+    "sha256": "1b9e387b119f7575896841a008fb2d510ec3b76346ca7156333127d698f9514b",
+    "manual": true,
+    "frame": 352,
+    "range": [341, 363],
+    "quad": [[0.25677083333333334, 0.6472222222222223], [0.28489583333333335, 0.637962962962963], [0.28489583333333335, 0.6657407407407407], [0.25677083333333334, 0.6768518518518518]],
+    "words": ["2043", "2083", "2085"]
+  },
+  "cab": {
+    "glyphWindows": [[58, 116], [0, 58]],
+    "boardWidth": 116,
+    "source": "https://commons.wikimedia.org/wiki/File:Steam_Engine_Pulling_into_Virginia_City_Station.webm",
+    "sha256": "796ba07c8d79e25a366080e16b8785ac77a112e3e35fdce75a33002ac4e11cdd",
+    "frame": 672,
+    "range": [649, 697],
+    "quad": [[0.4536458333, 0.3638888889], [0.5140625, 0.362037037], [0.5140625, 0.4287037037], [0.4536458333, 0.4305555556]],
+    "words": ["29", "22", "92"]
+  },
+  "dome": {
+    "glyphWindows": [[37, 74], [0, 37]],
+    "boardWidth": 74,
+    "source": "https://commons.wikimedia.org/wiki/File:Steam_Engine_Pulling_into_Virginia_City_Station.webm",
+    "sha256": "796ba07c8d79e25a366080e16b8785ac77a112e3e35fdce75a33002ac4e11cdd",
+    "frame": 480,
+    "range": [461, 501],
+    "quad": [[0.5015625, 0.0824074074], [0.5401041667, 0.0824074074], [0.5401041667, 0.1222222222], [0.5015625, 0.1222222222]],
+    "words": ["29", "22", "92"]
+  },
+  "mala": {
+    "glyphWindows": [[66.5, 79], [56.5, 67.5]],
+    "boardWidth": 79,
+    "source": "https://commons.wikimedia.org/wiki/File:Mala_Morava_Steam_locomotive_2024-07-27.webm",
+    "sha256": "bb55f0f4fe4b0b9afa29bb1e6f7135139cd3ec091ab81dc59cef1e428ec9edac",
+    "frame": 121,
+    "range": [104, 132],
+    "quad": [[0.2770833333, 0.2916666667], [0.3182291667, 0.287962963], [0.3182291667, 0.3166666667], [0.2770833333, 0.3203703704]],
+    "words": ["9302158", "9302153", "9302193"]
+  },
+  "museum": {
+    "wholeWord": true,
+    "boardWidth": 354,
+    "prefixEnd": 200,
+    "source": "https://commons.wikimedia.org/wiki/File:DRG_01202_on_a_turntable_at_Eisenbahnmuseum.webm",
+    "sha256": "98a12417175880585b7b578d9d1867b6d5e4f9efdd72daddb930fbdb68c0a815",
+    "frame": 6,
+    "range": [0, 240],
+    "quad": [[0.1026041667, 0.112037037], [0.2869791667, 0.1055555556], [0.2869791667, 0.1398148148], [0.1026041667, 0.1462962963]],
+    "words": ["EISENBAHNMUSEUM", "RAILWAY MUSEUM", "RAIL MUSEUM"]
+  },
+  "yellow": {
+    "expectedPartial": [[63, 67]],
+    "glyphWindows": [[59, 91], [89, 119]],
+    "boardWidth": 119,
+    "source": "https://commons.wikimedia.org/wiki/File:Strassenbahn_in_Berlin_-_Villamos_-_trams-_street_car_-_light_rail_-_VBB_-_Tramway.webm",
+    "sha256": "6f93cbd84c3d292379b7b4d1f2b3d83174402d59ea07a2b76081d105b33dd3ba",
+    "frame": 17,
+    "range": [0, 67],
+    "quad": [[0.4083333333, 0.9342592593], [0.4703125, 0.9305555556], [0.4703125, 0.9759259259], [0.4083333333, 0.9796296296]],
+    "words": ["9055", "9085", "9080"]
+  },
+  "nine": {
+    "glyphWindows": [[40.5, 56], [27, 42]],
+    "boardWidth": 56,
+    "source": "https://commons.wikimedia.org/wiki/File:Strassenbahn_in_Berlin_-_Villamos_-_trams-_street_car_-_light_rail_-_VBB_-_Tramway.webm",
+    "sha256": "6f93cbd84c3d292379b7b4d1f2b3d83174402d59ea07a2b76081d105b33dd3ba",
+    "frame": 2311,
+    "range": [2296, 2340],
+    "quad": [[0.4223958333, 0.712962963], [0.4515625, 0.7083333333], [0.4515625, 0.7324074074], [0.4223958333, 0.737037037]],
+    "words": ["9060", "9069", "9089"]
+  },
+  "eight": {
+    "glyphWindows": [[35, 50], [25, 36.5]],
+    "boardWidth": 50,
+    "source": "https://commons.wikimedia.org/wiki/File:Strassenbahn_in_Berlin_-_Villamos_-_trams-_street_car_-_light_rail_-_VBB_-_Tramway.webm",
+    "sha256": "6f93cbd84c3d292379b7b4d1f2b3d83174402d59ea07a2b76081d105b33dd3ba",
+    "frame": 3190,
+    "range": [3173, 3215],
+    "quad": [[0.2807291667, 0.7175925926], [0.3067708333, 0.7175925926], [0.3067708333, 0.7398148148], [0.2807291667, 0.7398148148]],
+    "words": ["8017", "8018", "8098"]
+  },
+  "price": {
+    "glyphWindows": [[20, 42], [20, 42]],
+    "boardWidth": 42,
+    "source": "https://commons.wikimedia.org/wiki/File:Reclamation_Street_market,_Hong_Kong_-_新填地街,_香港_2013.webm",
+    "sha256": "1de90652fa9b3a15f066d2695d45d1217d97beded048dd3261c95c960bc0f788",
+    "frame": 1867,
+    "range": [1861, 1877],
+    "quad": [[0.08125, 0.3972222222], [0.1140625, 0.3847222222], [0.1171875, 0.4333333333], [0.084375, 0.4486111111]],
+    "words": ["22", "29", "27"]
+  },
+  "sign": {
+    "glyphWindows": [[0, 21], [39, 61]],
+    "boardWidth": 80,
+    "source": "https://commons.wikimedia.org/wiki/File:Reclamation_Street_market,_Hong_Kong_-_新填地街,_香港_2013.webm",
+    "sha256": "1de90652fa9b3a15f066d2695d45d1217d97beded048dd3261c95c960bc0f788",
+    "frame": 1145,
+    "range": [1138, 1175],
+    "quad": [[0.52109375, 0.1916666667], [0.58359375, 0.1944444444], [0.58359375, 0.2194444444], [0.52109375, 0.2166666667]],
+    "words": ["九記肉食", "八記肉食", "八記熟食"]
+  },
+  "platform": {
+    "glyphWindows": [[12, 24], [0, 12]],
+    "boardWidth": 24,
+    "checkRest": true,
+    "source": "https://commons.wikimedia.org/wiki/File:Split-flap_display_at_German_train_station.webm",
+    "sha256": "507377a007db680c94680faf01db2432d0412216b4922499e11b37b65b9c0bca",
+    "frame": 185,
+    "range": [166, 215],
+    "quad": [[0.715625, 0.30625], [0.753125, 0.2916666666666667], [0.753125, 0.3333333333333333], [0.715625, 0.34791666666666665]],
+    "words": ["26", "28", "38"]
+  },
+  "depart": {
+    "wholeWord": true,
+    "source": "https://commons.wikimedia.org/wiki/File:Split-flap_display_at_German_train_station.webm",
+    "sha256": "507377a007db680c94680faf01db2432d0412216b4922499e11b37b65b9c0bca",
+    "frame": 185,
+    "range": [166, 215],
+    "quad": [[0.6546875, 0.17083333333333334], [0.7703125, 0.12083333333333333], [0.7703125, 0.17916666666666667], [0.6546875, 0.22916666666666666]],
+    "words": ["Depart", "Arrive", "到达"]
+  },
+  "abfahrt": {
+    "wholeWord": true,
+    "source": "https://commons.wikimedia.org/wiki/File:Split-flap_display_at_German_train_station.webm",
+    "sha256": "507377a007db680c94680faf01db2432d0412216b4922499e11b37b65b9c0bca",
+    "frame": 185,
+    "range": [166, 215],
+    "quad": [[0.378125, 0.275], [0.5765625, 0.1875], [0.5765625, 0.26666666666666666], [0.378125, 0.3541666666666667]],
+    "words": ["Abfahrt", "Ankunft", "到达"]
+  },
+  "fuel": {
+    "wholeWord": true,
+    "source": "https://commons.wikimedia.org/wiki/File:Filling_Up_Gas_Tank.webm",
+    "sha256": "2a1e265d07b7fccbc8e5ccce2b213ae4e1a0561ab32662afdff3b9f1f56707c3",
+    "frame": 695,
+    "range": [640, 768],
+    "quad": [[0.15260416666666668, 0.20578703703703705], [0.22473958333333333, 0.2137037037037037], [0.22229166666666667, 0.24097222222222223], [0.15015625000000002, 0.23305555555555554]],
+    "words": ["UNLEADED", "无铅汽油", "限用无铅汽油"]
+  },
+  "stopwatch": {
+    "manual": true,
+    "wholeWord": true,
+    "source": "https://commons.wikimedia.org/wiki/File:Short_video_of_stopwatch_lying_on_table.webm",
+    "sha256": "37ee6b366d9d77179bd33ed51714487b25686fb6e56fa66c3f4cd4f6abafa787",
+    "frame": 3,
+    "range": [0, 43],
+    "quad": [[0.4129770992366412, 0.2835820895522388], [0.499618320610687, 0.39552238805970147], [0.47404580152671755, 0.43283582089552236], [0.38778625954198476, 0.3208955223880597]],
+    "words": ["hanhart", "计时", "手动计时"]
+  },
+  "stopwatch_scale": {
+    "manual": true,
+    "wholeWord": true,
+    "source": "https://commons.wikimedia.org/wiki/File:Short_video_of_stopwatch_lying_on_table.webm",
+    "sha256": "37ee6b366d9d77179bd33ed51714487b25686fb6e56fa66c3f4cd4f6abafa787",
+    "frame": 3,
+    "range": [0, 43],
+    "quad": [[0.36717557251908395, 0.36847014925373134], [0.4125954198473282, 0.4291044776119403], [0.4022900763358779, 0.44776119402985076], [0.3564885496183206, 0.3880597014925373]],
+    "words": ["1/10 SEC", "0.1 秒", "十分之一秒"]
+  },
+  "meter": {
+    "manual": true,
+    "source": "https://commons.wikimedia.org/wiki/File:Digital_Electricity_Meter_for_TSSPDCL.webm",
+    "sha256": "e55ee944c181e7370501bc6713d0c13f973e09a8dd2c15a5c4002b9e329a693e",
+    "frame": 715,
+    "range": [620, 800],
+    "quad": [[0.44114583333333335, 0.26481481481481484], [0.5447916666666667, 0.2574074074074074], [0.5421875, 0.36666666666666664], [0.43854166666666666, 0.37407407407407406]],
+    "words": ["APF", "APE", "ACE"],
+    "boardWidth": 3,
+    "glyphWindows": [[2, 3], [1, 2]]
+  },
+  "foehrich": {
+    "manual": true,
+    "source": "https://commons.wikimedia.org/wiki/File:STB_Stuttgart_F%C3%B6hrich_U6_Line_Entering_Station_VIDEO.webm",
+    "sha256": "956a49e2f2de521a50cd14ac63e321ec088fd66083de459235cd1eb20b9925e5",
+    "frame": 221,
+    "range": [208, 237],
+    "quad": [[0.3026041666666667, 0.3194444444444444], [0.32760416666666664, 0.32222222222222224], [0.32708333333333334, 0.3537037037037037], [0.3020833333333333, 0.3509259259259259]],
+    "words": ["U6", "U8", "U9"],
+    "boardWidth": 10,
+    "glyphWindows": [[4, 10], [4, 10]]
+  },
+  "city-wide": {
+    "manual": true,
+    "source": "https://commons.wikimedia.org/wiki/File:STB_Stuttgart_F%C3%B6hrich_U6_Line_Entering_Station_VIDEO.webm",
+    "sha256": "956a49e2f2de521a50cd14ac63e321ec088fd66083de459235cd1eb20b9925e5",
+    "frame": 221,
+    "range": [208, 237],
+    "quad": [[0.3307291666666667, 0.31574074074074077], [0.40677083333333336, 0.32314814814814813], [0.40677083333333336, 0.3675925925925926], [0.3307291666666667, 0.36018518518518516]],
+    "words": ["Gerlingen", "Stuttgart", "斯图加特"],
+    "wholeWord": true
+  }
+}

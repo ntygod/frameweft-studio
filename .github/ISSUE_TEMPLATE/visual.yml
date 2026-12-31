@@ -1,0 +1,52 @@
+name: 画面与跟踪 · Visual regression
+description: 漏改、误改、残影、闪烁或目标漂移 · Show where the edit first goes wrong
+labels: [bug, "visual quality"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        欢迎用中文或英文描述。只用能公开的画面。即使没有视频，帧号和操作步骤也有帮助。
+        Use public examples or a description. Never attach private footage, full project data, credentials or personal paths.
+        [机车号 · Train](https://github.com/ntygod/frameweft-studio/tree/main/sample/机车号) · [流光 · Signs](https://github.com/ntygod/frameweft-studio/tree/main/sample/流光)
+  - type: input
+    id: build
+    attributes:
+      label: 构建和环境 · Build and environment
+      placeholder: Commit, Windows version, GPU, source size and frame rate
+    validations:
+      required: true
+  - type: dropdown
+    id: surface
+    attributes:
+      label: 在哪里看到问题 · Where do you see it?
+      multiple: true
+      options:
+        - 拖动预览 / Scrubbing
+        - 停下后的画面 / Paused preview
+        - 导出文件 / Export
+        - 重开或第二次修改 / Reopen or second edit
+        - 脚本与核对 / CLI or audit
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 素材与操作 · Sample and steps
+      placeholder: |
+        sample/机车号/31842.fw
+        1. At frame 45, select digit four.
+        2. Replace 4 with 5, then apply.
+    validations:
+      required: true
+  - type: input
+    id: first
+    attributes:
+      label: 首次出现问题的帧或时间 · First affected frame or time
+      description: 帧号从 0 开始。不确定时可填大致区间。 Approximate ranges are fine.
+  - type: textarea
+    id: comparison
+    attributes:
+      label: 哪些该变，哪些要保留，实际发生了什么 · Expected and observed changes
+      placeholder: 第四位应变成 5，第三位应保留上一稿的 8。请描述哪里发生了偏差。
+    validations:
+      required: true

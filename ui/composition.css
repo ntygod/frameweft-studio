@@ -1,0 +1,186 @@
+.typesetting :is(#tools, #info, #controls, #handles, #instruction, #aArea) {
+  display: none !important;
+}
+.typesetting :is(#library, #transport) {
+  opacity: 0.56;
+}
+.typesetting #inspector {
+  display: flex !important;
+}
+#tyBar {
+  gap: 6px;
+  flex-shrink: 0;
+}
+#tyBar b {
+  padding: 0 5px;
+  color: var(--mint);
+  white-space: nowrap;
+}
+#tyBar button {
+  flex-shrink: 0;
+}
+#tyBar #tySave {
+  padding-inline: 17px;
+}
+#tyBar .tyTip {
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 12px;
+  margin-left: 7px;
+}
+#tyLayer {
+  position: absolute;
+  inset: 0;
+  cursor: text;
+  touch-action: none;
+  user-select: none;
+}
+#tyLayer svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+#tyLayer polygon {
+  fill: rgb(70 155 255 / 0.4);
+}
+#tyLayer path {
+  stroke: #111b;
+  stroke-width: 3.5;
+  vector-effect: non-scaling-stroke;
+  fill: none;
+}
+#tyLayer path + path {
+  stroke-width: 1.7;
+  stroke: #bcffed;
+}
+#tyInput {
+  position: absolute;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border: none;
+  outline: none;
+  box-shadow: none;
+  min-width: 0;
+  min-height: 0;
+  width: 2px;
+  height: 20px;
+  opacity: 0.001;
+  resize: none;
+  overflow: hidden;
+  pointer-events: none;
+  white-space: pre;
+}
+#tyLayer.tyComposing #tyInput {
+  opacity: 1;
+  width: min(220px, 32vw);
+  height: 30px;
+  background: #1b2228;
+  color: var(--white);
+  padding: 4px 6px;
+  border: 1px solid var(--mint);
+}
+#tySide {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 0 14px 14px;
+  line-height: 1.5;
+}
+#tySide header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 42px;
+}
+#tySide header b {
+  font-size: 14px;
+}
+#tySide span,
+#tyMeasure,
+#tySide label {
+  font-size: 12px;
+  color: #b4bbc7;
+}
+#tySide #tyFit {
+  color: var(--mint);
+}
+#tySide textarea {
+  box-sizing: border-box;
+  resize: vertical;
+  height: 76px;
+  min-height: 50px;
+  line-height: 1.45;
+  white-space: pre-wrap;
+}
+#tySide :is(input, textarea, select) {
+  width: 100%;
+  min-width: 0;
+}
+#tySide :is(input, select) {
+  height: 30px;
+}
+#tySide input[type='color'] {
+  padding: 2px;
+  cursor: pointer;
+}
+#tySide .tyLine {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 10px 0 7px;
+}
+#tySide .tyBasic {
+  display: grid;
+  grid-template-columns: minmax(60px, 1fr) 32px 32px minmax(54px, 1fr);
+  margin-top: 6px;
+}
+#tySide .tyBasic button {
+  font-size: 15px;
+  font-weight: 650;
+  font-family: Segoe UI;
+  height: 30px;
+}
+#tySide .tyGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px 10px;
+}
+#tySide label {
+  display: block;
+  margin: 6px 0;
+}
+#tySide label :is(input, select) {
+  display: block;
+  margin-top: 4px;
+  color: var(--white);
+}
+#tySide summary {
+  color: #ccd1da;
+  cursor: pointer;
+  padding: 5px 0;
+  font-size: 12px;
+}
+#tySide hr {
+  border: 0;
+  margin: 11px 0 14px;
+  border-top: 1px solid var(--line);
+}
+#tyMeasure {
+  margin-top: 8px;
+  font-variant-numeric: tabular-nums;
+}
+#tyAlert {
+  font-size: 12px;
+  color: #f3c893;
+  margin-top: 5px;
+}
+#typeHere {
+  margin-top: 4px;
+  color: var(--mint);
+}

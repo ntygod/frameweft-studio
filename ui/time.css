@@ -1,0 +1,209 @@
+.tmStack {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+.tmStack label[hidden] {
+  display: none !important;
+}
+.tmStack small,
+.tmTools span {
+  color: var(--muted);
+  font-size: 12px;
+}
+.tmPair,
+.tmKnobs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.tmKnobs {
+  grid-template-columns: 1fr 1fr 1fr 1fr 1.2fr;
+}
+#form .tmStack label > *:not([type='checkbox']) {
+  width: 100%;
+  height: 31px;
+  min-width: 0;
+  background: var(--well);
+  border: 1px solid #373d46;
+  border-radius: 5px;
+  padding: 4px 7px;
+}
+#form .tmStack label > *:focus {
+  border-color: var(--mint);
+}
+.tmStack input[type='checkbox'] {
+  vertical-align: middle;
+  accent-color: var(--mint);
+  margin-right: 4px;
+}
+.tmSummary,
+.tmTools {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+.tmSummary b {
+  min-width: 0;
+  max-width: 44%;
+}
+.tmSummary span,
+.tmSummary i {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.tmSummary strong,
+#tmRangeTime,
+.tmTools b {
+  color: var(--mint);
+  font-variant-numeric: tabular-nums;
+}
+#tmRangeTime:empty {
+  display: none;
+}
+.tmStack .tmTools label {
+  display: flex !important;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+#form .tmTools input[type='number'] {
+  width: 75px !important;
+  height: 26px !important;
+  margin: 0 !important;
+}
+.tmVelocity {
+  color: #b2c9ff;
+}
+#tmInsertLabel {
+  display: inline !important;
+  border: none !important;
+  padding: 0 !important;
+  background: none !important;
+}
+.tmStack button.small {
+  border: 1px solid var(--line);
+  background: #292e36;
+  min-height: 25px;
+  border-radius: 5px;
+  padding: 2px 9px;
+}
+.tmStack button.small:hover {
+  background: #373d45;
+}
+.tmTracks {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+#tmPlot {
+  background: #12161b;
+  border-radius: 7px;
+  overflow: hidden;
+  position: relative;
+}
+#tmPlot svg {
+  stroke: none;
+  stroke-width: 0;
+  fill: none;
+  display: block;
+  width: 100%;
+  height: clamp(122px, 21vh, 192px);
+  touch-action: none;
+  user-select: none;
+  cursor: crosshair;
+}
+#tmPlot svg text {
+  fill: #a5b2bd;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+#tmPlot [data-pin] {
+  cursor: grab;
+}
+#tmPlot [data-pin]:hover circle:last-child {
+  stroke: white;
+}
+#tmRead {
+  background: #14191cee;
+  color: #dbebe7;
+  position: absolute;
+  left: 46px;
+  top: 6px;
+  border-radius: 5px;
+  padding: 3px 7px;
+  pointer-events: none;
+  font-variant-numeric: tabular-nums;
+}
+.tmFollow {
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+}
+.tmQuote {
+  font-size: 15px;
+  color: #e2f5ed;
+  max-height: 6em;
+  overflow: auto;
+}
+#tmImpact {
+  font-size: 12px;
+  color: #bac3cf;
+  min-height: 47px;
+  background: #15181d;
+  padding: 7px 12px;
+  border-radius: 6px;
+  overflow-wrap: anywhere;
+}
+#tmImpact strong {
+  color: #cbebdf;
+}
+#tmImpact .cut {
+  color: #9da3ae;
+}
+.tmWarn {
+  color: #f6bd71;
+}
+.clip .name .tmBadge {
+  font-size: 10px;
+  background: #143a3c;
+  color: #a6f4d8;
+  padding: 1px 4px;
+  line-height: 1.35;
+  border-radius: 3px;
+  flex: none;
+}
+.tmGroup {
+  width: 8px;
+  height: 8px;
+  border: 2px solid #9fded5;
+  border-radius: 2px;
+  transform: rotate(45deg);
+  flex: none;
+}
+.clip.tmChosen {
+  outline: 2px solid #78e5c2;
+  outline-offset: -2px;
+  z-index: 1;
+}
+#menu {
+  max-height: 85vh;
+  overflow: auto;
+}
+@media (max-height: 730px) {
+  .tmDesk {
+    gap: 8px;
+  }
+  #dialog:has(.tmDesk) #form {
+    padding: 11px 17px;
+  }
+  #dialog:has(.tmDesk) .heading,
+  #dialog:has(.tmDesk) footer {
+    padding: 10px 16px;
+  }
+}
+@media (max-width: 1100px) {
+  #edits .tmRare {
+    display: none;
+  }
+}

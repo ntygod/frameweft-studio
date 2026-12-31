@@ -1,0 +1,507 @@
+/* Review is modal so the visible reference can't change underneath a choice. */
+#review[open] {
+  width: min(1536px, 96vw);
+  height: min(1090px, 95vh);
+  max-height: calc(100vh - 16px);
+  background: var(--bg);
+  display: grid;
+  grid-template-rows: auto auto 25px minmax(144px, 1.49fr) 45px minmax(170px, 1fr) auto;
+  overflow: hidden;
+  isolation: isolate;
+}
+#review::backdrop {
+  background: #040609c4;
+}
+#review .rv-heading,
+.rv-nav-head,
+.rv-transport,
+.rv-intent,
+.rv-entry,
+.rv-switch {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+#review .rv-heading {
+  padding: 11px 16px 10px 21px;
+  background: #202329;
+  border-bottom: 1px solid var(--line);
+}
+.rv-heading > svg,
+.rv-heading .chip {
+  color: var(--mint);
+}
+#review .rv-heading h2 {
+  font-size: 16px;
+  white-space: nowrap;
+  margin: 0;
+}
+.rv-project {
+  color: #adb6c0;
+  border-left: 1px solid #414650;
+  padding-left: 14px;
+  margin-left: 4px;
+}
+.rv-switch {
+  background: #121418;
+  border-radius: 6px;
+  gap: 0;
+  padding: 3px;
+}
+.rv-switch button {
+  font-size: 12px;
+  height: 26px;
+  padding: 0 14px;
+}
+.rv-switch button.on {
+  background: #26463f;
+  color: #a7f6da;
+}
+.rv-intent {
+  padding: 9px 22px;
+  gap: 15px;
+  background: var(--bg);
+  color: #d9e0e8;
+}
+.rv-intent b,
+.rv-intent span {
+  font-size: 13px;
+}
+.rv-intent b {
+  color: #9aa6b5;
+  font-weight: 500;
+  white-space: nowrap;
+  align-self: flex-start;
+}
+.rv-intent span {
+  overflow-wrap: anywhere;
+  max-height: 3em;
+  overflow: auto;
+  user-select: text;
+}
+.rv-stage {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: minmax(0, 1fr);
+  background: #090b0f;
+  position: relative;
+  gap: 2px;
+  --wipe: 50%;
+}
+.rv-stage > div {
+  position: relative;
+  min-width: 0;
+  background: #0d0f13;
+}
+.rv-stage canvas {
+  height: 100%;
+  width: 100%;
+  display: block;
+  object-fit: contain;
+}
+.rv-stage span {
+  position: absolute;
+  top: 12px;
+  left: 14px;
+  background: #0e151de0;
+  padding: 4px 11px;
+  border-radius: 5px;
+  font-size: 12px;
+  font-weight: 600;
+  pointer-events: none;
+}
+.rv-stage #rvCandidate {
+  left: auto;
+  right: 14px;
+  color: #98f2cf;
+}
+#rvLoading {
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #0b0e14e0;
+  color: #eee;
+  padding: 3px 10px;
+  font-size: 12px;
+  font-style: normal;
+  border-radius: 4px;
+}
+#rvStage.wipe {
+  display: block;
+}
+#rvStage.wipe > div:nth-child(-n + 2) {
+  position: absolute;
+  inset: 0;
+}
+#rvStage.wipe > div:nth-child(2) {
+  clip-path: inset(0 0 0 var(--wipe));
+}
+#rvSplit,
+#rvDivider {
+  display: none;
+}
+#rvStage.wipe #rvSplit {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: ew-resize;
+  opacity: 0;
+  margin: 0;
+  z-index: 3;
+}
+#rvStage.wipe #rvDivider {
+  display: block;
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--wipe);
+  width: 2px;
+  background: #f2ffff;
+  box-shadow: 0 0 4px #0009;
+  pointer-events: none;
+}
+#rvDivider:before {
+  content: '‹  ›';
+  position: absolute;
+  top: 50%;
+  background: var(--mint);
+  color: #033d36;
+  border-radius: 50%;
+  box-shadow: 0 0 8px #0007;
+  line-height: 30px;
+  text-align: center;
+  font-size: 18px;
+  font-weight: bold;
+  width: 30px;
+  transform: translate(-50%, -50%);
+}
+#rvSplit:focus-visible + #rvDivider:before {
+  outline: 2px solid white;
+}
+#review .rv-transport {
+  gap: 7px;
+  padding: 4px 16px;
+  background: var(--pane);
+  border-bottom: 1px solid #363941;
+}
+#rvBack,
+#rvNext {
+  width: 29px;
+}
+#review #rvFrame {
+  width: 64px;
+  height: 26px;
+  text-align: center;
+  font: 13px Consolas;
+  color: var(--mint);
+  padding: 2px;
+  border: 1px solid #343842;
+  background: #111419;
+}
+#rvCounter {
+  font: 12px Consolas;
+  color: #dbe3ea;
+}
+.rv-seek {
+  position: relative;
+  flex: 1;
+  margin: 0 10px;
+  display: flex;
+  align-items: center;
+}
+#rvTime {
+  position: relative;
+  z-index: 2;
+  height: 20px;
+  width: 100%;
+  appearance: none;
+  background: transparent;
+  cursor: ew-resize;
+  border: none;
+  margin: 0;
+  padding: 0;
+}
+#rvMarks {
+  position: absolute;
+  inset: calc(50% - 2px) 6px auto;
+  height: 4px;
+  background: #444954;
+}
+#rvMarks i {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  min-width: 2px;
+  background: #64c7a8;
+}
+#rvTime::-webkit-slider-runnable-track {
+  background: transparent;
+  height: 4px;
+}
+#rvTime::-webkit-slider-thumb {
+  appearance: none;
+  box-shadow: 0 1px 4px #0009;
+  width: 12px;
+  height: 16px;
+  border-radius: 3px;
+  background: #fff;
+  margin-top: -6px;
+}
+#rvBody {
+  background: var(--bg);
+  display: grid;
+  grid-template-columns: minmax(348px, 34%) minmax(0, 1fr);
+  min-height: 0;
+}
+#rvDetails,
+#rvNav {
+  min-height: 0;
+  display: grid;
+  grid-template-rows: 37px minmax(0, 1fr);
+}
+#rvNav {
+  border-right: 1px solid #373a42;
+}
+.rv-nav-head,
+.rv-headrow {
+  background: #202329;
+  padding: 0 19px;
+  border-bottom: 1px solid #32353e;
+  color: #c5cbd5;
+  font-size: 12px;
+}
+.rv-nav-head label {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  cursor: pointer;
+}
+#review input[type='checkbox'] {
+  width: 15px;
+  height: 15px;
+  accent-color: var(--mint);
+  margin: 0;
+  cursor: pointer;
+}
+#rvList,
+#rvFields {
+  overflow: auto;
+  min-height: 0;
+}
+.rv-entry {
+  padding: 0 8px 0 17px;
+  border-left: 2px solid transparent;
+  gap: 4px;
+}
+.rv-entry:hover {
+  background: var(--hover);
+}
+.rv-entry.active {
+  background: #213935;
+  border-left-color: var(--mint);
+}
+.rv-entry button {
+  flex: 1;
+  display: flex;
+  gap: 10px;
+  justify-content: flex-start;
+  height: 43px;
+  min-width: 0;
+  padding: 3px 10px;
+  font-weight: 400;
+  text-align: left;
+}
+.rv-entry button:hover {
+  background: transparent;
+}
+.rv-entry button small {
+  margin-left: auto;
+  color: #a6b0bc;
+  font-size: 12px;
+  white-space: nowrap;
+}
+.rv-kind {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  flex-shrink: 0;
+  min-width: 57px;
+  color: #bbc5d1;
+}
+.rv-entry.active .rv-kind,
+.rv-entry.active small {
+  color: var(--mint);
+}
+.rv-entry.excluded button {
+  opacity: 0.6;
+}
+.rv-headrow,
+.rv-field {
+  display: grid;
+  grid-template-columns: minmax(90px, 19%) minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 14px;
+  padding: 0 20px;
+}
+.rv-headrow b,
+.rv-field b {
+  font-weight: 400;
+  color: #afb9c5;
+}
+.rv-headrow span:last-child {
+  color: var(--mint);
+}
+.rv-field {
+  min-height: 41px;
+  padding-block: 9px;
+  border-bottom: 1px solid #282b32;
+  overflow-wrap: anywhere;
+  user-select: text;
+  align-items: baseline;
+}
+.rv-field > div {
+  white-space: pre-wrap;
+}
+.rv-field > div:last-child {
+  color: #97efcf;
+}
+.rv-field .dim {
+  color: #9ca5b3;
+}
+.rv-color {
+  vertical-align: -1px;
+  display: inline-block;
+  background: #fff;
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  border: 1px solid #fff3;
+  margin-right: 8px;
+}
+.rv-linked {
+  padding: 7px 20px;
+  color: #aab3be;
+  background: #20242a;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+#review footer {
+  background: #1f2228;
+  gap: 12px;
+  padding: 12px 20px;
+}
+#rvHint {
+  color: #aeb9c6;
+  font-size: 12px;
+  overflow: auto;
+  max-height: 3em;
+  overflow-wrap: anywhere;
+}
+#rvHint.error {
+  color: #ffb299;
+}
+#rvApply {
+  min-width: 118px;
+}
+@media (max-height: 750px), (max-width: 1060px) {
+  #review[open] {
+    width: 97vw;
+    height: 96vh;
+    grid-template-rows: auto auto 21px minmax(133px, 1.3fr) 38px minmax(156px, 1fr) auto;
+  }
+  #review .rv-heading,
+  #review footer {
+    padding: 7px 14px;
+  }
+  .rv-intent {
+    padding: 6px 15px;
+  }
+  .rv-entry button {
+    height: 33px;
+    gap: 5px;
+    padding: 2px 6px;
+  }
+  .rv-field {
+    min-height: 32px;
+    padding-block: 5px;
+  }
+  #rvBody {
+    grid-template-columns: 340px minmax(0, 1fr);
+  }
+  #rvNav,
+  #rvDetails {
+    grid-template-rows: 31px minmax(0, 1fr);
+  }
+  .rv-stage span {
+    top: 7px;
+    left: 7px;
+    font-size: 11px;
+    padding: 2px 8px;
+  }
+  .rv-stage #rvCandidate {
+    right: 7px;
+  }
+}
+#rvNames {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #111419;
+  padding: 0 20px;
+  color: #c5cbd6;
+  font-size: 12px;
+}
+#rvNames span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+#rvCandidate {
+  color: var(--mint);
+}
+#rvNames span:before {
+  content: '';
+  height: 6px;
+  width: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+#review:has(.delta) #rvNames > span:first-child {
+  color: #ffc372;
+}
+#rvStage.delta > div:first-child {
+  display: none;
+}
+#rvStage.delta {
+  grid-template-columns: 1fr;
+}
+#rvOnly {
+  font-size: 12px;
+  padding: 0 6px;
+  height: 25px;
+}
+#review .rv-nav-head {
+  gap: 5px;
+  padding-right: 12px;
+}
+#review .rv-project {
+  min-width: 40px;
+}
+.rv-switch {
+  flex-shrink: 0;
+}
+@media (max-height: 750px), (max-width: 1060px) {
+  .rv-switch button {
+    padding: 0 10px;
+  }
+  .rv-nav-head label {
+    gap: 7px;
+  }
+  #rvNames {
+    font-size: 11px;
+    padding-inline: 13px;
+  }
+}

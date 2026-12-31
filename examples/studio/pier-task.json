@@ -1,0 +1,132 @@
+{
+  "schema": "frameweft.workflow/2",
+  "requirements": {
+    "version": 1,
+    "base": "663a8beeb9d44231",
+    "source": "list",
+    "scope": [
+      0,
+      96
+    ],
+    "intent": "把第二块招牌的晚风码头改成星河渡口。左上图形换成帆船，保留首尾两块招牌。",
+    "targets": [
+      {
+        "id": "663a8bedbfb60eb",
+        "scope": "appearance",
+        "range": [
+          32,
+          64
+        ],
+        "before": {
+          "text": "晚风码头"
+        },
+        "values": {
+          "text": "星河渡口"
+        }
+      },
+      {
+        "id": "663a8beeb88a1230",
+        "scope": "appearance",
+        "range": [
+          12,
+          84
+        ],
+        "before": {
+          "replacement": ""
+        },
+        "values": {
+          "replacement": "663a8becfa9e34"
+        }
+      }
+    ],
+    "preserve": [
+      "663a8bed8018129",
+      "663a8bee647e1196"
+    ],
+    "exclude": [],
+    "uncertain": [],
+    "checks": [
+      {
+        "frame": 0,
+        "expect": "same"
+      },
+      {
+        "frame": 11,
+        "expect": "same"
+      },
+      {
+        "frame": 12,
+        "expect": "changed"
+      },
+      {
+        "frame": 16,
+        "expect": "changed"
+      },
+      {
+        "frame": 31,
+        "expect": "changed"
+      },
+      {
+        "frame": 32,
+        "expect": "changed"
+      },
+      {
+        "frame": 48,
+        "expect": "changed"
+      },
+      {
+        "frame": 63,
+        "expect": "changed"
+      },
+      {
+        "frame": 64,
+        "expect": "changed"
+      },
+      {
+        "frame": 80,
+        "expect": "changed"
+      },
+      {
+        "frame": 83,
+        "expect": "changed"
+      },
+      {
+        "frame": 84,
+        "expect": "same"
+      },
+      {
+        "frame": 95,
+        "expect": "same"
+      }
+    ],
+    "foreground": [
+      {
+        "id": "663a8bed8018129",
+        "range": [
+          0,
+          32
+        ],
+        "area": [
+          0.54,
+          0.39,
+          0.46,
+          0.6
+        ]
+      },
+      {
+        "id": "663a8bee647e1196",
+        "range": [
+          64,
+          96
+        ],
+        "area": [
+          0.54,
+          0.39,
+          0.46,
+          0.6
+        ]
+      }
+    ]
+  },
+  "budget": 24
+}

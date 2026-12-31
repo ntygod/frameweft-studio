@@ -1,0 +1,236 @@
+/* Inspector shares the existing viewport and timeline. */
+#info .grEnter {
+  height: 26px;
+  padding: 0 8px;
+  gap: 4px;
+  font-size: 12px;
+}
+.grPanel {
+  --gap: 14px;
+  container-type: inline-size;
+}
+.grPanel section {
+  padding: 12px var(--gap);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  border-bottom: 1px solid var(--line);
+}
+.grPanel section h3 {
+  margin-bottom: 3px;
+}
+.grPanel small {
+  color: var(--muted);
+  white-space: normal;
+  font-size: 12px;
+  line-height: 1.55;
+}
+#controls .grPanel [data-gr='key'] {
+  width: 36px;
+  min-width: 32px;
+  height: 26px;
+  padding: 2px;
+  flex: 0 0 36px;
+}
+#controls .grPanel [data-gr='key'] + span {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  font-size: 12px;
+}
+.grPanel .grWarn {
+  color: #e9bb86;
+}
+.grPanel .grScopes {
+  padding: 9px var(--gap) 6px;
+  position: relative;
+  background: var(--bg);
+}
+#controls .grScopes .row {
+  gap: 2px;
+}
+.grScopes button.small {
+  height: 24px;
+  font-size: 11px;
+}
+.grScopes .grBadge {
+  position: absolute;
+  bottom: 12px;
+  right: 18px;
+  left: 18px;
+  height: 24px;
+  background: #202c2fe8;
+  color: var(--mint);
+  font-size: 12px;
+}
+#gradeScope {
+  width: 100%;
+  height: 78px;
+  margin: 6px 0 0;
+  display: block;
+  border-radius: 4px;
+}
+.grNav {
+  height: 36px;
+  background: var(--bg);
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1.35fr;
+  padding: 0 7px;
+  gap: 0;
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  border-bottom: 1px solid var(--line);
+}
+.grNav button {
+  border-radius: 0;
+  padding: 0 3px;
+  height: 100%;
+  font-size: 12px;
+  color: var(--muted);
+  border-bottom: 2px solid transparent;
+}
+.grNav button.active {
+  color: var(--mint);
+  border-bottom-color: var(--mint);
+}
+.grLine {
+  display: grid;
+  grid-template-columns: 42px minmax(45px, 1fr) 51px 23px;
+  gap: 6px;
+  align-items: center;
+  min-height: 26px;
+}
+.grLine label {
+  font-size: 12px;
+  color: #c7cad0;
+  user-select: none;
+}
+.grLine .grRail {
+  height: 15px;
+  width: 100%;
+  padding: 0;
+  margin: 0;
+  appearance: none;
+  background: transparent;
+  cursor: ew-resize;
+  border: none;
+}
+.grRail::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 4px;
+  background: #494e58;
+}
+.grRail::-webkit-slider-thumb {
+  appearance: none;
+  border-radius: 50%;
+  width: 11px;
+  height: 11px;
+  background: #d8dee7;
+  box-shadow: 0 0 0 1px #20242b;
+  margin-top: -3.5px;
+}
+.grRail:active::-webkit-slider-thumb,
+.grRail:hover::-webkit-slider-thumb {
+  background: var(--mint);
+}
+[data-knob='temperature'] .grRail::-webkit-slider-runnable-track {
+  background: linear-gradient(90deg, #5388d4, #696d74, #edbd60);
+}
+[data-knob='tint'] .grRail::-webkit-slider-runnable-track {
+  background: linear-gradient(90deg, #69c7a0, #696d74, #d277a8);
+}
+[data-knob='hue'] .grRail::-webkit-slider-runnable-track {
+  background: linear-gradient(90deg, #d57e78, #e0ce66, #71be74, #5ab3c9, #917eda, #db72be, #d57e78);
+}
+.grLine input[type='number'] {
+  padding: 0 5px;
+  text-align: right;
+  height: 24px;
+  width: 100%;
+  font-size: 12px;
+  background: var(--well);
+  border-color: transparent;
+  font-variant-numeric: tabular-nums;
+}
+.grLine input::-webkit-inner-spin-button {
+  appearance: none;
+}
+.grLine input:focus-visible {
+  outline: 1px solid var(--mint);
+}
+.grLine .ico.small {
+  width: 23px;
+  height: 23px;
+  padding: 0;
+}
+.grLine .ico svg {
+  width: 12px;
+  height: 12px;
+}
+.grLine .ico.on path {
+  fill: currentColor;
+}
+.grLine .grMarked {
+  color: var(--mint);
+}
+.grDivider {
+  height: 1px;
+  background: var(--line);
+  margin: 4px 0;
+}
+.grLabel {
+  font-size: 12px;
+  display: grid;
+  align-items: center;
+  grid-template-columns: 66px minmax(0, 1fr);
+  gap: 5px;
+}
+.grPanel select,
+.grLabel select {
+  width: 100%;
+  min-width: 0;
+}
+.grThumb {
+  justify-content: flex-start;
+  gap: 12px;
+  height: 76px;
+  text-align: left;
+  background: var(--well);
+  padding: 5px 9px;
+  font-size: 12px;
+}
+.grThumb img {
+  width: 54%;
+  height: 100%;
+  object-fit: contain;
+}
+.grEllipse {
+  border: 1px dashed var(--mint);
+  border-radius: 50%;
+  pointer-events: none;
+}
+.clip[data-kind='adjustment'] {
+  background: #443358;
+  border-color: #70518a;
+}
+@container (max-width:270px) {
+  .grLine {
+    grid-template-columns: 39px minmax(36px, 1fr) 46px 21px;
+    gap: 4px;
+  }
+  .grPanel section,
+  .grPanel .grScopes {
+    padding-left: 11px;
+    padding-right: 11px;
+  }
+}
+@media (max-height: 720px) {
+  #gradeScope {
+    height: 52px;
+  }
+  .grPanel section {
+    gap: 4px;
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
+}

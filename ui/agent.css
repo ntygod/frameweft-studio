@@ -1,0 +1,533 @@
+/* Dock in the inspector column. Keep canvas and timeline live throughout. */
+body.withAgent:not(.focus) #inspector {
+  display: none;
+}
+body.withAgent:not(.focus) #studio {
+  --insp: clamp(310px, 24vw, 396px);
+}
+#assistant {
+  position: relative;
+  isolation: isolate;
+}
+#assistant[hidden],
+#assistant [hidden],
+#aiSettings [hidden],
+#aPreviewTag[hidden],
+#aArea[hidden],
+#aFrameHint[hidden] {
+  display: none;
+}
+#assistant .bar b,
+.agentTop b,
+.aSteps,
+.aWaiting {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+#assistant .bar b svg,
+.agentTop > svg,
+.aSteps svg {
+  color: var(--mint);
+}
+#assistant button,
+#aiSettings button {
+  min-width: 0;
+}
+#assistant .bar .ico {
+  width: 28px;
+}
+#aFeed {
+  flex: 1;
+  padding: 14px 14px 10px;
+  min-height: 0;
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+.aIntro {
+  padding: 6px 2px;
+}
+.aIntro h3 {
+  font-size: 17px;
+  margin: 0;
+  font-weight: 600;
+}
+.aIntro p,
+#aShare p,
+#aConfigNote {
+  margin: 7px 0 15px;
+  color: #b0b5bf;
+  line-height: 1.65;
+}
+.aIntro button:not(.primary) {
+  height: auto;
+  min-height: 34px;
+  width: 100%;
+  justify-content: space-between;
+  font-size: 12px;
+  padding: 6px 0;
+  white-space: normal;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+}
+.aIntro button svg,
+.aItem svg {
+  color: var(--muted);
+  height: 14px;
+  width: 14px;
+  flex: none;
+}
+.aIntro p.aHelp {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 15px;
+}
+.aUser {
+  width: fit-content;
+  max-width: 94%;
+  margin: 0 0 13px auto;
+  background: #30343d;
+  color: #f4f5f7;
+  padding: 9px 12px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  border-radius: 12px 12px 3px 12px;
+}
+.aAnswer > div:nth-child(2) {
+  white-space: pre-line;
+}
+.aAnswer {
+  line-height: 1.65;
+  padding: 0 3px 13px;
+}
+.aAnswer details,
+.aError {
+  color: #f8be8a;
+  font-size: 12px;
+}
+
+#shareProof { display:grid; gap:7px; font-size:13px; overflow-wrap:anywhere; }
+#shareProof .note { max-height:24vh; overflow:auto; }
+#shareProof small { color:var(--muted); line-height:1.6; }
+#dialog #shareProof .aCheck { display:flex; align-items:center; gap:7px; margin-top:5px; }
+#dialog #shareProof input { margin:0; flex:none; width:15px; height:15px; }
+.aSteps,
+.aWaiting {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--mint);
+  margin-bottom: 5px;
+  line-height: 1.5;
+}
+.aWaiting button { margin-left:auto; flex-shrink:0 }
+.aWaiting i {
+  height: 13px;
+  width: 13px;
+  border: 2px solid #376055;
+  border-right-color: var(--mint);
+  border-radius: 50%;
+  animation: aTurn 1.2s linear infinite;
+}
+@keyframes aTurn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.aUsage,
+.aNotice {
+  display: block;
+  font-size: 11px;
+  color: #9ba3b1;
+  margin-top: 6px;
+}
+.aNotice {
+  text-align: center;
+  margin: 5px 0 14px;
+}
+#aEntry {
+  position: relative;
+  padding: 10px 11px 11px;
+  flex: none;
+}
+#aInput {
+  background: #101216;
+  border: 1px solid #3a3f48;
+  border-radius: 11px;
+  padding: 6px 8px;
+}
+#aInput:focus-within {
+  border-color: #589f90;
+}
+#aPrompt {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  width: 100%;
+  height: 53px;
+  border-radius: 0;
+  padding: 6px 2px 3px;
+  display: block;
+  resize: none;
+  line-height: 20px;
+  min-height: 0;
+}
+#aInput .row {
+  gap: 5px;
+  min-height: 0;
+}
+#aChips button {
+  height: 24px;
+  gap: 4px;
+  padding: 0 6px;
+  color: #bcc2cd;
+  border-radius: 5px;
+  background: #23262d;
+  font-size: 11px;
+}
+#aChips button.enabled,
+#aChips button:hover {
+  color: #9fe9d5;
+  background: #203530;
+}
+#aChips button svg,
+#aWho svg {
+  width: 14px;
+  height: 14px;
+}
+#aChips #aMark {
+  background: transparent;
+  padding: 0;
+  width: 25px;
+}
+#aMark svg {
+  height: 18px !important;
+  width: 18px !important;
+}
+#aWho {
+  display: flex;
+  max-width: 82%;
+  flex: 0 1 auto;
+  padding: 0 4px;
+  color: var(--muted);
+  font-size: 12px;
+  height: 26px;
+}
+#aWho i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex: none;
+  background: var(--muted);
+}
+#aWho i.connected {
+  background: var(--mint);
+}
+#aSend {
+  width: 27px;
+  height: 27px;
+  border-radius: 8px;
+}
+#aShare {
+  position: absolute;
+  inset: auto 10px calc(100% - 4px);
+  background: #25282f;
+  z-index: 3;
+  padding: 10px 13px 12px;
+  box-shadow: 0 6px 26px #0007;
+  border: 1px solid #404650;
+  border-radius: 11px;
+  max-height: calc(63vh - 155px);
+  overflow: auto;
+}
+#aShare label:not(.aCheck) {
+  display: grid;
+  grid-template-columns: 45px minmax(0, 1fr);
+  align-items: center;
+  margin: 8px 0;
+}
+#aShare p {
+  margin: 7px 0 0;
+  font-size: 12px;
+}
+#aReview {
+  padding: 9px 13px 0;
+  background: linear-gradient(#20292a, #191b20);
+  border-top: 1px solid #30433f;
+}
+.aCompare button {
+  padding: 0 8px;
+  height: 24px;
+  background: #13171b;
+  color: #bfc4cc;
+  font-size: 12px;
+  border-radius: 5px;
+}
+.aCompare button.sel {
+  background: #304944;
+  color: var(--mint);
+}
+.aCompare {
+  gap: 3px;
+}
+.aActions {
+  gap: 7px;
+}
+.aActions button {
+  height: 31px;
+}
+.aActions button.primary {
+  flex: 1;
+}
+.aEdits {
+  max-height: min(94px, 11vh);
+  margin: 4px 0 6px;
+}
+.aItem {
+  width: 100%;
+  justify-content: flex-start;
+  padding: 0 2px 0 3px;
+  font-size: 12px;
+  height: 29px;
+}
+.aItem small {
+  color: #b8c1c9;
+  font-size: 11px;
+}
+.aItem span {
+  max-width: 62%;
+}
+#aPreviewTag,
+#aFrameHint {
+  pointer-events: none;
+  position: absolute;
+  left: 10px;
+  top: 10px;
+  background: #12211ff0;
+  padding: 4px 9px;
+  font-size: 11px;
+  color: var(--mint);
+  border: 1px solid #355951;
+  border-radius: 6px;
+}
+#aFrameHint {
+  top: auto;
+  bottom: 10px;
+}
+body:not(.withAgent) :is(#aPreviewTag, #aFrameHint, #aArea) {
+  display: none;
+}
+#aArea {
+  position: absolute;
+  border: 2px solid var(--mint);
+  pointer-events: none;
+  outline: 1px solid #1115;
+}
+#aiSettings {
+  padding: 0;
+  width: 430px;
+  max-height: 90vh;
+  overflow: auto;
+  margin: auto;
+  border: 1px solid #373b43;
+  border-radius: 14px;
+  color: var(--white);
+  background: var(--bg);
+  box-shadow: 0 20px 68px #0007;
+}
+#aiSettings::backdrop {
+  background: #08090db0;
+}
+.agentTop,
+#aiSettings footer {
+  padding: 12px 19px;
+  gap: 9px;
+  border-bottom: 1px solid var(--line);
+  font-size: 15px;
+}
+#aiSettings footer {
+  border: 0;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+}
+.aBody {
+  padding: 16px 20px 12px;
+}
+.aBody label:not(.aCheck) {
+  display: flex;
+  gap: 5px;
+  align-items: stretch;
+  flex-direction: column;
+  margin-bottom: 12px;
+  font-size: 12px;
+  color: #ccd1d9;
+}
+.aBody :is(input:not([type='checkbox']), select) {
+  height: 34px;
+  width: 100%;
+  font-size: 13px;
+  color: var(--white);
+  padding-inline: 9px;
+}
+.aModelField {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.aModelField label:not(.aCheck) {
+  margin: 0;
+  flex: 1;
+}
+.aModelField button {
+  height: 34px;
+}
+label.aCheck {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  padding: 4px 0;
+}
+.aCheck input {
+  width: 15px;
+  height: 15px;
+  margin: 0;
+  accent-color: var(--mint);
+}
+.aCheck small {
+  color: var(--muted);
+}
+.aBody details {
+  margin: 9px 0;
+}
+.aBody summary {
+  margin-bottom: 7px;
+  color: #c1ccd3;
+  cursor: pointer;
+}
+.aBody .row {
+  gap: 21px;
+}
+#aConfigNote {
+  font-size: 12px;
+  margin-bottom: 0;
+  overflow-wrap: anywhere;
+}
+#aTest:not(:empty) {
+  color: var(--mint);
+  padding-top: 10px;
+  font-size: 12px;
+}
+@media (max-height: 770px) {
+  #assistant > .bar {
+    height: 37px;
+  }
+  #aEntry {
+    padding: 6px 9px 9px;
+  }
+  #aFeed {
+    padding: 10px 11px 6px;
+  }
+  #aPrompt {
+    height: 35px;
+    line-height: 22px;
+  }
+  .aEdits {
+    max-height: 58px;
+    margin: 2px 0;
+  }
+  #aReview {
+    padding-top: 6px;
+  }
+  .aActions button {
+    height: 27px;
+  }
+  .aIntro {
+    padding-top: 0;
+  }
+  .aIntro p {
+    margin: 5px 0 7px;
+  }
+}
+@media (max-width: 1220px) {
+  body.withAgent:not(.focus) #studio {
+    --insp: 292px;
+    --side: 184px;
+  }
+  body.withAgent #tools [data-do] svg {
+    display: none;
+  }
+  body.withAgent #tools [data-do='select'] svg,
+  body.withAgent #tools [data-do='compare'] svg {
+    display: block;
+  }
+  #delivery button {
+    padding: 0 6px;
+    gap: 4px;
+  }
+}
+@media (max-width: 1050px) {
+  #delivery [data-do='review'] svg,
+  #delivery [data-do='versions'] svg {
+    display: none;
+  }
+  body.withAgent #tools button {
+    padding-inline: 5px;
+  }
+}
+.aRegion {
+  position: absolute;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  overflow: hidden;
+  top: 5px;
+  bottom: 5px;
+  z-index: 2;
+  border-radius: 5px;
+  white-space: nowrap;
+  padding: 0 9px;
+  background: #20423fbb;
+  border: 1px dashed #72d7b7;
+  color: #9de9cf;
+  font-size: 12px;
+}
+.aRegion svg {
+  height: 15px;
+  width: 15px;
+  flex: none;
+}
+.aRegion.overClip {
+  bottom: auto;
+  top: 1px;
+  height: 3px;
+  background: var(--mint);
+  font-size: 0;
+  border: none;
+}
+#aVersion {
+  max-width: 58%;
+  height: 26px;
+  padding-inline: 6px;
+}
+.aAnswer .aModelReply {
+  color: #adb5c2;
+  font-size: 12px;
+  margin-top: 4px;
+}
+.aModelReply summary {
+  cursor: pointer;
+}
+.aModelReply summary:hover {
+  color: var(--mint);
+}
+.aReceipt,
+.aWarn {
+  overflow-wrap: anywhere;
+}
+.aWarn {
+  color: #f8be8a;
+  font-size: 12px;
+}

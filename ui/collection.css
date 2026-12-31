@@ -1,0 +1,29 @@
+dialog.handoffDialog[open] {
+  width:min(550px,92vw);
+  display:flex;
+  flex-direction:column;
+}
+.handoffDialog #form {overflow:auto;gap:13px}
+.handoffDialog footer [data-end=verify] {margin-right:auto}
+.handoffSummary, #handoffFiles li {display:flex;gap:10px;align-items:center}
+.handoffSummary strong {flex:1;min-width:0}
+.handoffDialog small, .handoffFonts {font-size:12px;color:#b1bac6}
+#handoffFiles {background:var(--well);border:1px solid #363940;border-radius:7px}
+#handoffFiles .handoffSummary {padding:8px 12px;border-bottom:1px solid var(--line)}
+#handoffFiles ul {padding:3px 12px;list-style:none;max-height:min(180px,27vh);overflow:auto;margin:0}
+#handoffFiles li {min-height:30px}
+#handoffFiles li svg {width:16px;flex:none;color:var(--mint)}
+#handoffFiles li .cut {flex:1;min-width:0}
+#handoffFiles li small:last-child {min-width:76px;text-align:right}
+#handoffOptions:empty {display:none}
+#form #handoffOptions label {display:flex;align-items:center;gap:8px;color:var(--white);font-size:13px;min-height:28px;cursor:pointer}
+#form #handoffOptions input {margin:0;accent-color:var(--mint)}
+#form #handoffOptions small {margin-left:auto}
+.handoffHint {line-height:1.65;color:#c6cdd7;font-size:12px}
+.handoffWarn {color:#ffc488}
+.handoffFonts {overflow-wrap:anywhere}
+.handoffDialog #form .note {user-select:text}
+#handoffReceipt { display:grid; gap:10px; min-width:0; font-size:13px; overflow-wrap:anywhere; }
+#handoffReceipt summary { cursor:pointer; color:var(--mint); }
+#handoffReceipt small { display:block; line-height:1.6; }
+#handoffReceipt details small { padding-top:5px; }

@@ -1,0 +1,198 @@
+{
+  "type": "object",
+  "required": ["schema", "requirements"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {"const": "frameweft.workflow/2"},
+    "requirements": {
+      "type": "object",
+      "required": ["version", "base", "intent", "scope", "source", "targets"],
+      "additionalProperties": false,
+      "properties": {
+        "version": {"minimum": 1, "type": "integer"},
+        "base": {"description": "Revision returned by project_info or locate_text.", "type": "string"},
+        "intent": {"maxLength": 480, "minLength": 1, "type": "string"},
+        "scope": {
+          "type": "array",
+          "description": "Half-open timeline frames [start, end).",
+          "items": {"minimum": 0, "type": "integer"},
+          "maxItems": 2,
+          "minItems": 2
+        },
+        "source": {"enum": ["selection", "list", "search", "inferred"]},
+        "targets": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "values"],
+            "additionalProperties": false,
+            "properties": {
+              "scope": {"default": "appearance", "enum": ["appearance", "segment"], "type": "string"},
+              "id": {"description": "Existing appearance ID.", "minLength": 1, "type": "string"},
+              "range": {
+                "type": "array",
+                "description": "Half-open timeline frames. appearance contains the whole layer. segment changes text only within a strict subrange. The task scope must contain the whole layer.",
+                "items": {"minimum": 0, "type": "integer"},
+                "maxItems": 2,
+                "minItems": 2
+              },
+              "before": {"description": "Optional saved-property preconditions.", "type": "object"},
+              "values": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "required": ["text"],
+                    "additionalProperties": false,
+                    "properties": {"text": {"type": "string"}}
+                  },
+                  {
+                    "type": "object",
+                    "required": ["replacement"],
+                    "additionalProperties": false,
+                    "properties": {
+                      "replacement": {
+                        "type": "string",
+                        "description": "Imported, content-verified still image ID. Empty restores the original mark."
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            "if": {"properties": {"scope": {"const": "segment"}}, "required": ["scope"]},
+            "then": {"properties": {"values": {"required": ["text"]}}, "required": ["range"]}
+          },
+          "maxItems": 512,
+          "minItems": 1
+        },
+        "checks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["frame"],
+            "additionalProperties": false,
+            "properties": {
+              "area": {
+                "type": "array",
+                "description": "Allow differences only in this normalized canvas [x,y,width,height].",
+                "items": {"maximum": 1, "minimum": 0, "type": "number"},
+                "maxItems": 4,
+                "minItems": 4
+              },
+              "expect": {"default": "inspect", "enum": ["changed", "same", "inspect"], "type": "string"},
+              "frame": {"minimum": 0, "type": "integer"}
+            }
+          },
+          "maxItems": 48
+        },
+        "foreground": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "range", "area"],
+            "additionalProperties": false,
+            "properties": {
+              "id": {"type": "string"},
+              "range": {
+                "type": "array",
+                "description": "Half-open timeline frames [start, end).",
+                "items": {"minimum": 0, "type": "integer"},
+                "maxItems": 2,
+                "minItems": 2
+              },
+              "area": {
+                "type": "array",
+                "description": "Allow differences only in this normalized canvas [x,y,width,height].",
+                "items": {"maximum": 1, "minimum": 0, "type": "number"},
+                "maxItems": 4,
+                "minItems": 4
+              }
+            }
+          },
+          "maxItems": 48
+        },
+        "preserve": {"items": {"minLength": 1, "type": "string"}, "type": "array", "uniqueItems": true},
+        "exclude": {"items": {"minLength": 1, "type": "string"}, "type": "array", "uniqueItems": true},
+        "uncertain": {"items": {"type": "string"}, "type": "array"},
+        "search": {
+          "type": "object",
+          "required": ["query", "analyzed"],
+          "additionalProperties": false,
+          "properties": {
+            "analyzed": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "description": "Half-open timeline frames [start, end).",
+                "items": {"minimum": 0, "type": "integer"},
+                "maxItems": 2,
+                "minItems": 2
+              }
+            },
+            "query": {"minLength": 1, "type": "string"},
+            "unread": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "description": "Half-open timeline frames [start, end).",
+                "items": {"minimum": 0, "type": "integer"},
+                "maxItems": 2,
+                "minItems": 2
+              }
+            }
+          }
+        }
+      }
+    },
+    "candidate": {
+      "type": "object",
+      "required": ["targets"],
+      "additionalProperties": false,
+      "properties": {
+        "targets": {"items": {"minLength": 1, "type": "string"}, "type": "array", "uniqueItems": true},
+        "ops": {
+          "type": "array",
+          "description": "Optional candidate. An empty list models no edits. Omit to compile targets.",
+          "items": {
+            "oneOf": [
+              {
+                "type": "object",
+                "required": ["op", "id", "values"],
+                "additionalProperties": false,
+                "properties": {
+                  "id": {"minLength": 1, "type": "string"},
+                  "values": {"minProperties": 1, "type": "object"},
+                  "key": {"type": "boolean"},
+                  "op": {"const": "set"},
+                  "t": {"minimum": 0, "type": "integer"}
+                },
+                "if": {"properties": {"key": {"const": true}}, "required": ["key"]},
+                "then": {"required": ["t"]}
+              },
+              {
+                "type": "object",
+                "required": ["op", "id", "text", "range"],
+                "additionalProperties": false,
+                "properties": {
+                  "id": {"minLength": 1, "type": "string"},
+                  "range": {
+                    "type": "array",
+                    "description": "Half-open timeline frames [start, end).",
+                    "items": {"minimum": 0, "type": "integer"},
+                    "maxItems": 2,
+                    "minItems": 2
+                  },
+                  "op": {"const": "setTextSpan"},
+                  "text": {"type": "string"}
+                }
+              }
+            ]
+          },
+          "maxItems": 512
+        }
+      }
+    },
+    "budget": {"default": 12, "maximum": 512, "minimum": 1, "type": "integer"},
+    "probes": {"items": {"minimum": 0, "type": "integer"}, "maxItems": 512, "type": "array"}
+  }
+}

@@ -1,0 +1,44 @@
+#dialog.large:has(#vrPanel) { width: min(1140px, 95vw); }
+#vrPanel { display:grid; grid-template-rows:auto minmax(0,1fr) auto; gap:12px; height: min(655px,69vh); }
+#vrBar { display:flex; gap:10px; align-items:center; }
+#vrFilter { width: 154px; }
+#vrQuery { min-width:120px; flex:1; max-width:400px; margin-right:auto; }
+#vrBody { min-height:0; display:grid; grid-template-columns: minmax(240px,31%) minmax(0,1fr); gap:18px; }
+#form #vrList { max-height: none; }
+#vrList { background:#17191e; padding:5px; border-radius:6px; }
+#vrList > button { display:grid; text-align:left; justify-content:stretch; grid-template-columns:minmax(0,1fr);
+  align-content:center; gap:4px; width:100%; height:auto; padding:9px 10px; margin-bottom:2px; background:none; }
+#vrList > button:hover { background:var(--hover); }
+#vrList > button[aria-current=true] { background:#233f39; box-shadow:inset 3px 0 var(--mint); }
+#vrList > button[aria-current=true] small:first-child, #vrBefore[aria-pressed=true] { color:var(--mint); }
+#vrList .vrWarn,#vrDetail .vrIssue time { color:#ffcb83; }
+#vrList p { color:var(--muted); padding:15px; }
+#vrPreview { min-height:0; display:grid; gap:8px; grid-template-rows:minmax(0,1fr) auto minmax(125px,31%); }
+#vrPreview .obStage { height:auto; min-height:0; border-radius:4px; overflow:hidden; }
+#vrAt { flex:1; min-width:0; }
+#vrPreview time { flex:none; font-size:12px; font-variant-numeric:tabular-nums; }
+#vrDetail { padding-right:6px; }
+.vrMeta, #vrDetail .vrIssue { display:flex; gap:9px; align-items:center; font-size:12px; }
+.vrMeta span { color:var(--muted); }
+.vrMeta b,.vrMeta span,.vrMeta small:last-child { flex-shrink:0; }
+.vrText { font-size:14px; line-height:1.55; white-space:pre-wrap; overflow-wrap:anywhere; padding-block:3px; }
+.vrText.translated { color:var(--mint); }
+#vrDetail .vrIssue { justify-content:flex-start; height:auto; width:100%; padding:5px 9px;
+  margin-top:3px; background:#2c3038; text-align:left; white-space:normal; }
+#vrDetail .vrIssue:hover { background:#363d47; }
+#vrFoot { min-height:20px; }
+#vrFoot .vrWarn { color:#ffcb83 }
+.vrImages { margin:7px 0; display:flex; align-items:center; gap:6px; font-size:13px }
+.vrImages .cut { min-width:0; max-width:35% }
+.vrImages .cut:last-child { color:var(--mint) }
+#vrFoot button, #vrFoot time { flex-shrink:0; }
+#vrFoot small { min-width:0; }
+#ldFoot #ldCheck { flex:none; }
+#ldFoot #ldCount { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+@media(max-height:710px) {
+  #dialog:has(#vrPanel) .heading, #dialog:has(#vrPanel) footer { padding-block:9px; }
+  #dialog:has(#vrPanel) #form { padding-block:10px; }
+  #vrPanel { gap:7px; height:68vh; }
+  #vrPreview { gap:5px; grid-template-rows:minmax(0,1fr) auto 107px; }
+  #vrBody { gap:12px; }
+}

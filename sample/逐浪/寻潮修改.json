@@ -1,0 +1,41 @@
+{
+  "intent": "把片名改为「寻潮」，放大游鱼并向右移动，让两句字幕更贴近画面。",
+  "ops": [
+    {
+      "op": "set",
+      "id": "title",
+      "values": {
+        "text": "寻 潮",
+        "color": "#ffcd79",
+        "size": 64,
+        "x": 133
+      }
+    },
+    {
+      "op": "set",
+      "id": "fish",
+      "values": {
+        "x": 402,
+        "y": 269,
+        "scale": 1.23,
+        "saturation": 1.3
+      }
+    },
+    {
+      "op": "set",
+      "id": "line1",
+      "values": {
+        "text": "潮水漫过礁石，照亮鱼鳞。",
+        "size": 27
+      }
+    },
+    {
+      "op": "set",
+      "id": "line2",
+      "values": {
+        "text": "它顺着潮流，游向远方。",
+        "size": 27
+      }
+    }
+  ]
+}

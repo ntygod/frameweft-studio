@@ -1,0 +1,78 @@
+#library #tabs { justify-content: space-between; gap: 1px; padding-inline: clamp(6px, 1vw, 14px); }
+#tabs [data-do="tab-objects"] { flex: none; }
+#assets:has(#objectPanel) { display: flex; padding: 0; }
+#objectPanel { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+#objectPanel .obHead, #obFoot { padding: 7px 10px 10px; }
+#objectPanel .obHead { border-bottom: 1px solid var(--line); }
+#objectPanel .row { gap: 4px; flex-wrap: wrap; }
+#objectPanel .small { padding-inline: 6px; }
+#objectPanel #obPair { margin-top:6px }
+#objectPanel #obSearch { margin: 0 0 6px; }
+.obFilters { display: flex; gap: 3px; margin-bottom: 7px; background: var(--well); padding: 2px; border-radius: 6px; }
+.obFilters button { flex: 1; min-width: 0; height: 24px; padding: 0 4px; font-size: 11px; color: var(--muted); border-radius: 4px; }
+.obFilters button[aria-pressed=true] { background: #2c313b; color: var(--white); font-weight: 550; }
+#obList { padding: 3px 5px; min-height: 90px; }
+#obList p { padding: 12px; color: var(--muted); line-height: 1.6; }
+.obRow { display: flex; align-items: center; gap: 5px; border-radius: 6px; padding: 2px 6px; margin: 2px 0; transition: background 0.1s ease; }
+.obRow[aria-current=true], .obRow[aria-current=true]:hover { background: #203a36; color: var(--mint); }
+.obRow:hover { background: var(--hover); }
+.obRow input { margin: 0; flex-shrink: 0; }
+#obList .obRow button { min-width: 0; flex: 1; display: flex; align-items: center; gap: 8px; height: auto;
+  text-align: left; padding: 6px 3px; background: none; font-size: 13px; }
+.obThumb {
+  flex: none;
+  width: 36px;
+  height: 24px;
+  border-radius: 4px;
+  display: inline-grid;
+  place-items: center;
+  background: #12151b center/cover no-repeat;
+  border: 1px solid #303540;
+  overflow: hidden;
+}
+.obThumb svg { width: 13px; height: 13px; margin: 0; color: var(--muted); }
+.obTextThumb { font: 600 12px/1 'Segoe UI', sans-serif; color: var(--tc, #e8e9ec); background: linear-gradient(135deg, #252035, #181a24); border-color: #463c63; }
+.obMeta { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; min-width: 0; flex: 1; }
+.obName { font-weight: 500; }
+.obMeta small { display: flex; align-items: center; gap: 5px; min-width: 0; }
+.obField {
+  display: inline-block;
+  padding: 0 5px;
+  border-radius: 3px;
+  background: #272c35;
+  color: #aeb7c6;
+  font: 11px/17px Consolas, monospace;
+  flex-shrink: 0;
+}
+.obRow[aria-current=true] .obField { background: #1a302d; color: #9de5cd; }
+.obRow b { font-size: 12px; color: var(--mint); flex: none; }
+#obFoot { border-top: 1px solid var(--line); display: grid; gap: 6px; }
+#obFoot b { margin-right: auto; }
+#obFoot .between { gap: 2px; }
+#obScope { width: auto; flex: 1; min-width: 90px; height: 30px; font-size: 12px; padding-left: 4px; }
+#obRisk button { color: #ffca85; }
+#obCompare[aria-pressed=true], #obBefore[aria-pressed=true] { background: #265047; color: var(--mint); }
+.obConfirm { max-height: 38vh; overflow: auto; padding: 6px 0; }
+.obConfirm > div { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 13px;
+  padding: 9px 0; border-bottom: 1px solid var(--line); }
+.obConfirm time, #obReview time { flex: none; }
+#form .obConfirm .obInclude { display:flex; align-items:center; gap:7px; min-width:0; cursor:pointer }
+.obInclude input { flex:none; margin:0 }
+.obInclude:has(input:not(:checked)) { color:var(--muted); text-decoration:line-through }
+#obExtent { color:var(--mint) }
+dialog:has(#obReview) { width: min(1040px,94vw); }
+#obReview { display: grid; gap: 10px; min-width: 0; }
+.obStage { height: min(48vh,530px); background: #090b0e; }
+.obStage canvas { display: block; width: 100%; height: 100%; object-fit: contain; }
+#obReview #obSeek { flex: 1; min-width: 80px; }
+#obStops { display: flex; gap: 6px; max-width: 100%; overflow-x: auto; padding-bottom: 3px; }
+#obStops button { display: grid; gap: 2px; padding: 6px 9px; flex: 0 0 auto; max-width: 200px; height: auto; text-align: left; }
+#obStops [data-stop]:not(.on) { background: #292e36; }
+#obStops .cut { max-width: 176px; }
+#obStops .on small { color: inherit; }
+@media(max-height:710px){
+  #objectPanel .obHead, #obFoot { padding-block: 5px; }
+  #objectPanel .small { height: 24px; }
+  #obFoot { gap: 3px; }
+  .obStage { height: 40vh; }
+}

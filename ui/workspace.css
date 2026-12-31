@@ -1,0 +1,435 @@
+/* Resizable docks. Specialised editors keep their own minima, even when
+   opened from a workspace with one or both ordinary docks collapsed. */
+#studio {
+  position: relative;
+  --left: min(var(--binSize,var(--side)),max(182px,100vw - 690px));
+  --right: min(var(--propSize,var(--insp)),max(244px,100vw - var(--left) - 419px));
+  grid-template-columns: var(--left) minmax(0,1fr) var(--right);
+}
+body.withLanguage #studio { --left:var(--side) }
+body.withAgent #studio { --right:var(--insp) }
+body.withLanguage.withAgent #studio {--left:clamp(346px,27vw,464px)}
+@media (max-width:1090px) {
+  /* Both alternatives in the left dock are display:none. Place the canvas
+     in the first available grid cell while keeping the language form alive. */
+  body.withLanguage.withAgent #studio {--left:0px;grid-template-columns:minmax(0,1fr) var(--right)}
+  body.withLanguage.withAgent #langDesk {display:none}
+}
+body.hideBin:not(.withLanguage) #studio { --left:0px }
+body.hideProps:not(.withAgent) #studio { --right:0px }
+body.hideBin #library, body.hideProps #inspector { visibility:hidden }
+.deskEdge { position:absolute; top:5px; bottom:0; width:7px; cursor:col-resize; touch-action:none; z-index:3 }
+.binEdge { left:calc(4px + var(--left)) }
+.propEdge { right:calc(4px + var(--right)) }
+.deskEdge:is(:hover,:focus-visible) { background:linear-gradient(to right,transparent 2px,#78e5c299 2px 5px,transparent 5px) }
+body:is(.focus,.withLanguage,.withAgent) .deskEdge, body.hideBin .binEdge, body.hideProps .propEdge,
+body.focus :is(#resize,#sequence,#assistant,#langDesk) { display:none }
+body.focus #studio {display:flex}
+body.focus #studio main {flex:1;min-width:0}
+body.focus #studio aside {display:none}
+body.focus #transport [data-do=focus] {background:#23463d;color:var(--mint)}
+body.focus {grid-template-rows:48px minmax(0,1fr) 0 0}
+body.blank {grid-template-rows:54px minmax(0,1fr) 0 0}
+body.blank #studio {display:flex; padding:5px}
+body.blank #studio main {flex:1; min-width:0}
+body.blank #studio aside, body.blank :is(.deskEdge,#resize,#sequence,#tools,#transport) {display:none}
+/* Start from real recent documents and the three installed example projects. */
+body.blank {grid-template-rows:0 minmax(0,1fr) 0 0}
+body.blank>header {visibility:hidden;padding:0;min-height:0}
+body.blank #studio {padding:0}
+body.blank #studio #empty.startHome {inset:0;border:0;border-radius:0;background:#101216}
+.startShell {
+  display:grid;grid-template-columns:clamp(186px,15.2vw,250px) minmax(0,1fr);
+  width:100%;height:100%;min-height:0;color:var(--white);text-align:left;
+}
+.startShell [hidden] {display:none!important}
+.startNav {
+  background:var(--bg);display:flex;flex-direction:column;padding:24px 17px 30px;
+  gap:4px;border-right:1px solid var(--line);overflow-y:auto;min-height:0;
+}
+.startNav .brand {margin:0 0 36px 4px;font-weight:635;letter-spacing:-.6px;gap:5px}
+.startNav .brand img {width:42px;height:42px}
+.startNav .brand .ico {margin-left:auto;color:var(--muted);height:30px;width:30px;padding:0;justify-content:center}
+.startNav button {height:43px;flex:none;gap:12px;padding-inline:14px;justify-content:flex-start;color:var(--secondary)}
+.startNav button svg {height:18px;width:18px}
+.startNav hr {margin:18px 10px 16px}
+.startOpen {display:grid;gap:11px;margin:0 4px 42px}
+.startOpen button {color:var(--white);border:1px solid var(--line-strong);gap:8px;padding-left:20px}
+.startOpen button:first-child {background:#272a31;border-color:transparent;font-weight:600}
+.startNav button[aria-pressed=true] {background:#292c32;color:var(--white);font-weight:580}
+.startNav button[aria-pressed=true] svg {color:var(--mint)}
+.startNav button:hover,.startNav .brand button:hover {background:#30343c;color:var(--white)}
+.startNav .copyCount {margin-left:auto;color:var(--warn);font-family:var(--mono)}
+.projectsBody {min-width:0;padding:clamp(24px,4.1vh,50px) clamp(24px,3.18vw,62px);overflow-y:auto}
+.projectsBody :is(h2,h3) {margin:0;font-weight:620}
+.projectsBody h2 {font-size:26px;letter-spacing:-.35px}
+.projectsBody h3 {font-size:18px;margin:32px 0 16px}
+.startHero {height:clamp(218px,36vh,360px);display:grid;place-items:center;align-content:center;gap:20px;border:1px dashed #424954;border-radius:12px;background:#15181e}
+.startHero>svg {height:38px;width:38px;stroke-width:1.3;color:var(--mint)}
+#empty .startHero .row button {height:40px;padding-inline:22px}
+.startRecovery {width:100%;height:auto;min-height:58px;display:flex;gap:14px;color:#ffe0a8;text-align:left;align-items:center;padding:10px 16px;margin-bottom:20px;background:#2c251d;border:1px solid #5f4727}
+.startRecovery span {display:grid;gap:2px;flex:1;min-width:0}
+.startRecovery em {font-style:normal;color:var(--warn)}
+.startRecovery:hover {background:#3c2e1f}
+.startCards,.recentGrid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:clamp(14px,1.44vw,30px);row-gap:32px}
+.startCard {flex-direction:column;height:auto;align-items:flex-start;justify-content:flex-start;text-align:left;border-radius:8px;padding:0 0 10px;gap:5px;overflow:hidden}
+.startCard img {width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;border:1px solid #ffffff10;margin-bottom:5px}
+.startCard b,.startCard small {padding-inline:3px}
+.startCard b {font-size:15px;color:var(--white)}
+.startCard small,.recentDetails small,.recentWhen {font-size:13px;color:var(--secondary)}
+.projectSearch {display:flex;align-items:center;gap:24px;margin-bottom:clamp(21px,4.1vh,46px)}
+.projectSearch h2 {flex:1}
+.projectSearch label {display:flex;position:relative;align-items:center;color:var(--secondary)}
+.projectSearch label>svg {position:absolute;left:12px;width:16px;height:16px;pointer-events:none}
+.projectSearch kbd {position:absolute;right:12px;pointer-events:none;background:#25282f;border:1px solid #383d45;border-radius:4px;font:500 11px var(--mono);padding:2px 5px}
+.projectSearch input:not(:placeholder-shown)+kbd,.projectSearch input:focus+kbd {display:none}
+#recentSearch {width:min(24vw,280px);height:38px;padding-inline:40px 12px;background:#1e2126;border-color:#2d3037;font-size:14px}
+#recentSearch::placeholder {color:var(--muted)}
+.shelfLayout {display:flex;gap:2px;padding:3px;background:#1e2126;border-radius:6px}
+.shelfLayout button {height:30px;width:37px;border-radius:4px;color:var(--muted)}
+.shelfLayout button[aria-pressed=true] {color:var(--white);background:#383b43}
+.recentHead {display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 clamp(18px,3.5vh,36px)}
+.recentHead h3 {margin:0}
+.recentHead label {display:flex;align-items:center;position:relative;color:var(--secondary)}
+.recentHead svg {position:absolute;width:16px;height:16px;left:5px;pointer-events:none}
+.recentHead svg:last-child {width:14px;height:14px;right:3px;left:auto}
+#recentOrder {background:transparent;appearance:none;border:none;padding:0 23px 0 30px;height:32px;color:var(--text-2)}
+#recentOrder:hover {background:var(--hover)}
+#recentOrder option {background:var(--bg)}
+.recentItem {position:relative;min-width:0}
+.recentOpen {display:flex;flex-direction:column;width:100%;min-width:0;text-align:left;height:auto;align-items:stretch;padding:0;gap:16px;border-radius:8px;overflow:hidden}
+.recentOpen:hover,.recentOpen:focus-visible {background:none}
+.recentCover {
+  position:relative;display:grid;place-items:center;width:100%;aspect-ratio:16/9;
+  background:#1b1f26;color:var(--muted);overflow:hidden;border-radius:8px;
+}
+.recentCover>svg {height:44px;width:44px;stroke-width:1}
+.recentCover img {display:block;position:absolute;width:100%;height:100%;object-fit:cover}
+.recentCover:after {content:'';position:absolute;inset:0;box-shadow:inset 0 0 0 1px #ffffff09;border-radius:inherit}
+.recentItem:focus-within .recentCover:after,.recentItem:hover .recentCover:after {box-shadow:inset 0 0 0 2px #ffffff3a}
+.recentCover time {position:absolute;bottom:12px;right:12px;z-index:1;background:#090b0ecc;color:var(--white);font-size:12px;line-height:26px;padding:0 12px;border-radius:4px}
+.recentDetails {display:grid;grid-template-columns:1fr auto;gap:10px 5px;align-items:baseline;min-width:0;padding-inline:2px}
+.recentDetails b {grid-column:1/-1;min-width:0;font-size:17px;color:var(--white);letter-spacing:-.4px;font-weight:605;padding-right:38px}
+.recentDetails small {font-weight:450}
+.recentWhen {display:flex;align-items:center;gap:32px;font-size:12px;font-weight:460}
+.recentItem>button.ico {position:absolute;width:32px;height:32px}
+.starRecent {left:14px;top:14px;color:var(--white);background:#0e111589}
+.starRecent[aria-pressed=true] svg {fill:var(--warn);color:var(--warn)}
+.recentMore {right:0;bottom:25px;color:var(--secondary)}
+.resumeLast {border-radius:12px;background:#161b22;margin-bottom:clamp(20px,4.4vh,48px)}
+.resumeLast .recentOpen {position:relative;padding:clamp(22px,3.1vw,50px) clamp(22px,2.7vw,50px);height:clamp(300px,39vh,520px);border-radius:12px}
+.resumeLast .recentCover {position:absolute;inset:0;aspect-ratio:auto;height:100%;border-radius:12px}
+.resumeLast .recentCover img {object-position:center 27%}
+.resumeLast .recentCover:after {background:linear-gradient(90deg,#080d13ed,#0c10169e 29%,#10141b05 66%),linear-gradient(0deg,#040608a0,transparent 45%)}
+.resumeLast .recentCover>svg {margin-left:50%;width:80px;height:80px}
+.resumeLast .recentCover time {bottom:34px;right:18px}
+.resumeLast .recentDetails {position:relative;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;max-width:68%;height:100%;padding:0;gap:0}
+.resumeLast .lastEdit,.resumeLast .recentDetails small {display:flex;align-items:center;gap:10px;font-size:14px;color:#e5edf9}
+.resumeLast .lastEdit {margin-bottom:clamp(20px,4vh,48px)}
+.resumeLast .recentDetails b {width:100%;font-size:clamp(32px,3.4vw,64px);line-height:1.15;font-weight:635;letter-spacing:-.055em;padding:0 0 16px}
+.resumeLast .recentDetails small {font-family:var(--mono);max-width:100%}
+.resumeLast .recentDetails strong {font:560 16px var(--ui);margin-right:12px;padding-right:24px;border-right:1px solid #ffffff33}
+.resumeLast .recentWhen {margin-top:auto;color:#e0e4ed;font-weight:520;font-size:14px}
+.recentWhen em {display:flex;align-items:center;justify-content:center;height:42px;gap:11px;padding-inline:24px;border-radius:6px;background:var(--mint);color:#0e2420;font-style:normal;font-weight:600;font-size:14px}
+.recentWhen em svg {width:16px;height:16px}
+.recentOpen:hover em {background:#a3f4da}
+.resumeLast>button.ico {top:24px;right:30px;left:auto;bottom:auto;color:white;background:#11161b8c}
+.resumeLast>.starRecent {right:70px!important}
+.recentItem>button.ico:hover {background:#343842}
+#emptyRecent {font-size:16px;margin-top:56px;text-align:center;color:var(--secondary)}
+.listLayout :is(.recentGrid,.startCards) {grid-template-columns:1fr;row-gap:6px}
+.listLayout :is(.recentOpen,.startCard) {flex-direction:row;gap:20px;align-items:center;padding:8px}
+.listLayout .recentOpen:hover {background:#ffffff09}
+.listLayout :is(.recentCover,.startCard img) {width:clamp(112px,11vw,175px);margin:0;flex:none}
+.listLayout .recentDetails {flex:1;padding-right:90px}
+.listLayout .recentDetails b {padding:0}
+.listLayout .starRecent,.listLayout .recentMore {top:50%;right:8px;left:auto;transform:translateY(-50%);background:none}
+.listLayout .starRecent {right:48px}
+@media(hover:hover) {
+  .recentGrid .starRecent[aria-pressed=false] {opacity:0}
+  .recentGrid .recentItem:is(:hover,:focus-within) .starRecent {opacity:1}
+}
+@media(prefers-reduced-motion:no-preference) {
+  .recentCover img {transition:scale .22s ease-out}
+  .recentOpen:is(:hover,:focus-visible) .recentCover img {scale:1.018}
+  .starRecent {transition:opacity .12s ease-out}
+}
+@media(max-width:1199px), (max-height:720px) {
+  .startNav {padding:12px}
+  .startNav .brand {margin-bottom:10px;font-size:16px}
+  .startNav .brand img {width:34px;height:34px}
+  .startNav button {height:36px}
+  .startNav hr {margin:10px}
+  .startOpen {margin-bottom:14px;gap:7px}
+  .projectsBody {padding:24px}
+  .projectsBody h2 {font-size:21px}
+  .projectsBody h3 {font-size:16px}
+  .startCards {gap:14px}
+  .projectSearch {margin-bottom:18px;gap:14px}
+  .resumeLast .recentOpen {height:clamp(195px,36vh,330px);padding:21px 24px}
+  .resumeLast .lastEdit {margin-bottom:14px}
+  .resumeLast .recentDetails b {padding-bottom:8px;font-size:32px}
+  .recentWhen em {height:34px;padding-inline:14px}
+  .recentDetails {gap:5px}
+  .recentDetails b {font-size:14px}
+  .recentGrid .recentOpen {gap:9px}
+  .recentDetails small,.recentWhen {font-size:11.5px}
+  .recentMore {bottom:13px}
+  .recentCover time {right:7px;bottom:7px;line-height:20px;font-size:11px;padding-inline:7px}
+  .resumeLast .recentCover time {bottom:26px}
+  .resumeLast .recentDetails small,.resumeLast .recentDetails strong {font-size:12px}
+  .recentHead {margin-bottom:14px}
+  .resumeLast {margin-bottom:22px}
+}
+@media(max-width:1060px) {
+  .recentGrid .recentDetails {grid-template-columns:1fr}
+  .listLayout .recentDetails {grid-template-columns:1fr auto}
+  .recentGrid .recentMore {top:auto;bottom:35px}
+  .listLayout .recentMore {top:50%;bottom:auto}
+}
+#tools { min-width:0; padding-inline:10px; gap:6px }
+
+#tools > button { flex:none; padding:0 9px; gap:5px; font-size:12.5px }
+#tools [data-do=toolMenu] {flex-direction:row-reverse}
+#tools [data-do=toolMenu] svg {width:13px}
+#tools [hidden], #form .glyph-panel [hidden], #dialog footer [hidden], #assets [hidden] {display:none}
+#menu {max-height:calc(100vh - 12px); overflow:auto}
+#menu [role=menuitem]:focus-visible {background:var(--hover);color:var(--mint)}
+:where(button,input,select,textarea,[tabindex],summary):focus-visible {outline:2px solid var(--mint);outline-offset:-2px}
+#assets .binSearch {width:100%; margin:7px 0; height:30px}
+#assets .captionOps {margin:8px 0;gap:5px}
+#layerList {overflow-anchor:none}
+#layerList .listitem {padding:4px 5px;gap:6px;height:56px}
+#layerList .listitem .layerPick {display:grid;grid-template-columns:minmax(0,1fr);min-width:0;flex:1;justify-items:start;gap:1px;padding:2px;align-content:center;height:100%}
+#layerList .listitem .layerPick .cut {max-width:100%;text-align:left}
+#layerList .listitem.selected .layerPick {color:var(--mint)}
+#layerList .listitem button.ico {width:26px;padding:0}
+#info {gap:4px;padding-inline:11px 8px}
+#info button.ico {width:29px;height:29px;flex:none;padding:0}
+#info strong {min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#inspector {container-type:inline-size}
+.selectionBar {padding:5px 12px 8px; border-bottom:1px solid var(--line)}
+.bounds,.quickTools {display:flex;align-items:center;gap:4px}
+.bounds {color:var(--muted);min-height:25px;flex-wrap:wrap}
+.bounds button.small {font-variant-numeric:tabular-nums;padding:0 3px;height:24px}
+.bounds button.review {color:#ffcc88}
+.quickTools {margin-top:5px}
+.quickTools button.small {flex:1;height:30px;gap:4px;padding-inline:5px}
+.quickTools svg {width:15px}
+#controls h3 {white-space:nowrap}
+#controls .row:has([data-do=prevKey]) {gap:4px}
+#controls .row button.ico.small {width:27px;height:27px;flex:none;padding:0}
+#controls .controlGroup {border-bottom:1px solid var(--line)}
+#controls .controlGroup summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 14px;
+  color: var(--text-2);
+  cursor: pointer;
+  font-weight: 550;
+  list-style: none;
+  transition: background 0.12s ease, color 0.12s ease;
+}
+#controls .controlGroup summary::-webkit-details-marker { display: none; }
+#controls .controlGroup summary::after {
+  content: '›';
+  font: 600 15px/1 sans-serif;
+  color: var(--muted);
+  transition: transform 0.14s ease;
+}
+#controls .controlGroup[open] > summary::after { transform: rotate(90deg); color: var(--mint); }
+#controls .controlGroup summary:hover {background:var(--hover)}
+#controls .controlGroup[open] > summary {color:var(--white)}
+#controls .controlGroup.hasAlert > summary {color:var(--warn)}
+.foldTag {
+  margin-left: auto;
+  font-style: normal;
+  font-size: 10px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: #3d2e1b;
+  color: var(--warn);
+  border: 1px solid #634926;
+}
+.foldAlert {
+  margin: 0 12px 8px;
+  padding: 7px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: #ffdba1;
+  background: #312619;
+  border: 1px solid #594326;
+}
+.subFold {
+  border-top: 1px solid var(--line);
+  padding-top: 6px;
+  margin-top: 2px;
+}
+.subFold summary {
+  cursor: pointer;
+  font-size: 12px;
+  color: var(--muted);
+  padding: 4px 0;
+}
+.subFold[open] summary { color: var(--text-2); margin-bottom: 6px; }
+#controls .controlGroup>section {display:flex;flex-direction:column;padding:4px 14px 13px;gap:9px;border-bottom:0}
+#controls .controlGroup>section>h3:first-child {display:none}
+#controls .controlGroup .row:has([data-do=matchStyle]) h3 {display:none}
+@container (max-width:310px) {
+  #controls>section, #controls .controlGroup>section, .selectionBar {padding-inline:10px}
+  #controls .quickTools button {font-size:12px;padding:0 4px}
+  #controls .quickTools:has(:nth-child(4)) svg {display:none}
+  #controls .row:has([data-do=prevKey]) {gap:2px}
+  #controls .row:has([data-do=prevKey]) h3 {font-size:13px}
+  #controls .row .field {min-width:0}
+  #controls .row {gap:5px}
+  #controls .row > button.small {padding-inline:6px}
+  #controls .row > button.small.ico {width:26px;padding:0}
+}
+@media(max-width:1160px){
+  #tools button {font-size:12px;padding-inline:6px}
+  #delivery button {padding-inline:7px}
+  #delivery button.ico {width:28px;padding:0}
+}
+@media(max-width:980px){
+  #delivery button {padding-inline:5px;gap:4px}
+  #delivery [data-do=versions] svg, #delivery [data-do=review] svg {display:none}
+  #transport {padding-inline:5px}
+  #transport button.ico {width:26px}
+  #transport #quality {width:68px}
+}
+@media(max-height:750px){
+  #controls>section {padding-block:9px;gap:6px}
+  #controls .controlGroup summary {padding-block:8px}
+}
+@media(max-height:650px){
+  :root {--seq:184px}
+}
+/* Keep every marker time, reserve a separate bottom rail. */
+#sheet .clip[data-role=mark],#sheet .clip[data-role=inset] {background:#255053;border-color:#397477}
+#sheet .clip .name {min-width:0;max-width:100%;line-height:16px;gap:4px}
+#sheet .clip:has(.motion-key,.diamond,[data-cue-time]) .name {margin-bottom:10px;font-size:12px;line-height:14px}
+#sheet .clip:has(.motion-key,.diamond,[data-cue-time]) .name svg {width:12px;height:12px}
+#sheet .clip .diamond {bottom:2px;width:6px;height:6px;transform:translateX(-50%) rotate(45deg);z-index:2}
+#sheet .clip .motion-key {bottom:2px;width:6px;height:6px;transform:translateX(-50%) rotate(45deg)}
+#sheet .clip .motion-strip {height:3px}
+#sheet .clip [data-cue-time] {bottom:1px;width:7px;height:7px}
+#sheet .clip .name .cut {min-width:0}
+#sheet .clip.chosen .name {color:#ecfffa;font-weight:600}
+
+/* A single active line is independent from an explicit multi-row selection. */
+#form .glyph-panel #reviewList button {height:auto;min-height:51px}
+.glyph-panel #reviewList small {font-size:11px; text-align:left}
+.glyph-panel #reviewList i {display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--mint);vertical-align:middle;margin-right:6px}
+
+#batchGlyph[aria-pressed=true], #glyphMore[aria-expanded=true] {color:var(--mint);background:#22433b}
+#form .glyph-panel .span-meta {grid-template-columns:minmax(72px,1fr) minmax(72px,1fr) auto auto;align-items:end;gap:10px}
+#form .span-meta label {display:flex;align-items:center;gap:6px;white-space:nowrap;min-width:0}
+#form .span-meta label input {margin:0;width:100%;min-width:0}
+#glyphScope {line-height:30px;white-space:nowrap;font-variant-numeric:tabular-nums}
+#form #glyphDetail {display:flex;align-items:center;gap:12px}
+#form #glyphDetail label {white-space:nowrap}
+#form #glyphDetail input[type=checkbox] {margin:0}
+#form #paramKey {min-width:70px;width:135px}
+#form #reviewNote {min-height:17px;margin:0}
+#form .glyph-panel input[type=range],#form .tp input[type=range] {
+  flex:1;width:auto;min-width:0;min-height:0;height:20px;padding:0;margin:0;border:0;background:linear-gradient(#474e59,#474e59) center/100% 4px no-repeat
+}
+#form .tp label:has(input[type=checkbox]), #form .tp .tp-row label:has(input[type=checkbox]) {width:auto; flex:none; justify-content:flex-start;gap:5px;cursor:pointer}
+#form .tp label input[type=checkbox] {margin:0;flex:none;min-width:15px;width:15px;height:15px}
+#form .tp .tp-row select {min-width:0;width:0;flex:1}
+#form .tp label.tp-range {gap:8px;align-items:center}
+#form .tp .tp-range output {width:43px}
+#dialog.large:has(#readProof.oneLine) {width:min(816px,92vw)}
+#readProof.oneLine {grid-template-columns:minmax(0,1fr) 205px;min-height:0;gap:18px}
+#readProof.oneLine .proofLeft {height:auto;grid-template-rows:auto minmax(86px,auto) auto auto;gap:10px}
+#readProof.oneLine .proofStage {height:clamp(98px,16vh,148px)}
+#readProof.oneLine aside {padding-left:16px;border-left:1px solid var(--line);gap:9px}
+#readProof.oneLine .between {flex-wrap:wrap;gap:6px}
+#readProof.oneLine label input {margin-top:5px}
+#readProof .proofStage img.zoom {max-width:none;justify-self:start;align-self:start}
+#form .glyph-panel #spanHint {flex:1}
+@media(max-width:1020px){
+  #glyphScope {display:none}
+  #form .glyph-panel .span-meta {grid-template-columns:1fr 1fr auto}
+  #form .glyph-panel .review-side>.between {padding:0;gap:3px;flex-wrap:wrap}
+  #form .glyph-panel .review-side button.small {padding:0 6px}
+}
+
+/* Pending work should leave both the viewport and playhead exposed. */
+header:has(#readReady,#bgProgress) #project {display:none}
+header #bgProgress {
+  position:static; transform:none; margin-inline:auto; padding:3px 4px 3px 8px;
+  max-width:calc(100vw - 690px); min-width:0; flex-shrink:1; white-space:nowrap;
+  background:#203530; box-shadow:none; gap:4px
+}
+header #bgProgress button.small {padding:0 6px;height:26px}
+header #bgProgress progress {min-width:12px; flex:1 1 48px}
+header #readReady {margin-left:12px; flex:none; color:var(--mint); background:#224339}
+header:has(#readReady):has(#bgProgress) #readReady {display:none}
+header #toast {
+  position:static; transform:none; white-space:nowrap; overflow:hidden;
+  text-overflow:ellipsis; font-size:12px; min-width:0; max-width:min(54vw,100vw - 685px);
+  color:#d1f9ed; background:#203530; border:none; padding:6px 9px;box-shadow:none
+}
+header:has(#toast:not([hidden])) #project {display:none}
+header:has(#bgProgress,#readReady) #toast {display:none}
+#controls .quickTools #cueOpen {justify-content:center}
+#controls .quickTools:has(:only-child) {margin-top:0}
+.selectionBar:has(.quickTools>:only-child) {display:flex;align-items:center;justify-content:space-between;gap:6px}
+.selectionBar:has(.quickTools>:only-child) .bounds {flex:1}
+.selectionBar .bounds:has(button.review) {flex-wrap:wrap}
+#controls .quickTools button:only-child {padding-inline:8px}
+#controls .selectionBar .quickTools {flex-wrap:wrap}
+#controls .selectionBar .quickTools button {min-width:max-content}
+.selectionBar .bounds .spacer {flex:1}
+#controls .bounds .small {font-size:12px}
+#form #glyphConflict {display:flex;align-items:center;gap:8px;color:#ffd390}
+#form #glyphConflict select {min-width:0;flex:1}
+#form #glyphConflict button {flex:none}
+#dialog #reviewList .marked .cut {color:var(--mint)}
+#form .glyph-panel.empty .review-work {visibility:visible}
+#form .glyph-panel.empty .review-work>* {display:none}
+#form .glyph-panel.empty .review-work::before {content:'没有匹配的字行，请调整搜索内容';margin:auto;color:var(--muted)}
+
+/* Recovery belongs to the document, with a permanent route via File. */
+header #openRecovery {
+  margin-left:4px;max-width:clamp(68px,100vw - 859px,145px);
+  color:#f7cd87; background:#382f25; text-overflow:ellipsis;
+  display:block; white-space:nowrap; overflow:hidden
+}
+header:has(#openRecovery) #project {max-width:clamp(82px,100vw - 840px,22vw)}
+header:has(#readReady,#bgProgress,#toast:not([hidden])) #openRecovery {display:none}
+#form #copyList {display:grid;gap:5px;max-height:35vh;overflow:auto}
+#form #copyList label {
+  display:flex;align-items:center;gap:10px;padding:10px 11px;min-width:0;
+  cursor:pointer;border:1px solid transparent;background:#171a20;border-radius:5px
+}
+#form #copyList label:has(input:checked) {background:#233834;border-color:#457d71}
+#form #copyList input {margin:0;flex:none;width:16px;height:16px}
+#copyList span {display:grid;gap:4px;overflow-wrap:anywhere}
+#copyList b {font-weight:550;color:var(--white)}
+#controls .hint kbd {color:var(--mint);white-space:nowrap;padding:0;margin:0;font-size:12px}
+#assets > .wide + .hint {margin-top:8px}
+#assets #libhead:first-child {margin-top:0}
+#controls h3.cut {min-width:0}
+#empty .row button {height:32px;padding-inline:12px}
+@media (max-height:700px) {
+  #empty {gap:8px}
+  #empty > svg {width:30px;height:30px}
+}
+
+#assets:has(#layerList) {padding-top:0}
+#assets .layerHead {position:sticky;top:0;z-index:1;padding-top:8px;background:var(--bg)}
+#assets .layerHead .binSearch {margin-top:5px}
+#assets .binSearch {min-width:0}
+#assets .layerHead button.small {padding-inline:6px}
+#form .glyph-panel .span-meta .small {flex-shrink:0}
+@media (max-width:1050px){
+  header #bgProgress {max-width:calc(100vw - 605px)}
+  #bgProgress progress {display:none}
+  #history {gap:0}
+}

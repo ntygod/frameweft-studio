@@ -1,0 +1,44 @@
+#dialog.scrDialog { width:min(1100px,94vw) }
+.scrDialog #form { padding:14px 20px 12px }
+#scrTrack { display:flex; flex-direction:column; gap:10px; min-width:0 }
+#scrName { color:#dce3ec; font-size:15px; font-weight:500 }
+#scrZoom { display:flex; gap:3px; flex:none }
+#scrZoom button { height:26px; font-size:12px }
+#scrTrack button[aria-pressed=true] { color:var(--mint); background:#233c39; box-shadow:inset 0 0 0 1px #43776d }
+.scrViews { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px }
+.scrView { background:#0e0f13; position:relative; height:min(32vh,26vw,320px); border-radius:6px; overflow:hidden }
+.scrView canvas { width:100%; height:100%; object-fit:contain; display:block }
+.scrView b { position:absolute; left:10px; top:10px; background:#11151adc; padding:2px 9px; border-radius:4px; font-size:12px; font-weight:500 }
+.scrView:last-child b { color:var(--mint) }
+.scrStatus { gap:12px }
+#scrFrame { min-width:66px; font-weight:600 }
+.scrStatus span { color:var(--mint) }
+.scrStatus .scrWeak { color:#f4c07f }
+.scrStatus .scrGap { color:#c6ccda }
+#scrBar { position:relative; height:20px; margin:-4px 0 }
+#scrStrip { display:flex; position:absolute; inset:6px 6px; border-radius:3px; overflow:hidden }
+#scrStrip i { flex:1; background:#4c9985 }
+#scrTrack i.scrGap { background:repeating-linear-gradient(120deg,#686f7c 0 4px,#424956 4px 6px) }
+#scrTrack i.scrWeak { background:#dea364 }
+#scrTrack #scrSeek { margin:0; width:100%; height:100%; position:relative; background:transparent }
+#scrSeek::-webkit-slider-thumb { background:white; box-shadow:0 0 0 1px #11171f66; border-radius:2px; width:7px; height:18px }
+.scrTools button { height:29px }
+#scrPlay { min-width:84px }
+.scrTools small { display:flex; align-items:center; gap:7px; margin-left:9px }
+.scrTools small i { width:12px; height:8px; border-radius:2px }
+#scrWindows { display:flex; flex-wrap:wrap; gap:6px; max-height:72px; overflow:auto; padding-top:4px }
+#scrWindows button { background:#30343d; font-size:12px; height:29px }
+#scrWindows button svg { color:var(--mint) }
+#scrHint, #scrTrack small, .wfScope { font-size:12px; color:#b5becb }
+.wfScope { overflow-wrap:anywhere }
+@media (max-height:720px) {
+  #dialog.scrDialog .heading, #dialog.scrDialog footer { padding-block:9px }
+  .scrDialog #form { padding-block:10px }
+  #scrTrack { gap:7px }
+  .scrView { height:30vh }
+  #scrWindows { max-height:38px }
+}
+
+.scrHistory { display:flex; gap:6px; flex-wrap:wrap }
+.scrHistory button { gap:10px; background:#30343d; padding:6px 10px; font-size:12px }
+.scrHistory button svg { width:13px; color:var(--muted) }

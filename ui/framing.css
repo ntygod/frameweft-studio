@@ -1,0 +1,206 @@
+#dialog.large:has(.camArea) {
+  width: min(1340px, 96vw);
+  max-height: 96vh;
+}
+#dialog:has(.camArea) #form {
+  padding: 12px 18px 14px;
+}
+#dialog:has(.camArea) footer [data-end='multi'] {
+  margin-right: auto;
+}
+.camArea {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 225px;
+  gap: 18px;
+  min-height: 360px;
+  height: min(66vh, 705px);
+  color: var(--white);
+}
+.camLeft {
+  display: grid;
+  grid-template-rows: 34px minmax(0, 1fr) 34px 35px;
+  gap: 9px;
+  min-width: 0;
+}
+.camTab,
+.camRuler,
+#camPins,
+.camTab [role='group'] {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.camTab [role='group'] {
+  padding: 3px;
+  background: #121418;
+  gap: 3px;
+  border-radius: 8px;
+}
+.camTab button {
+  background: none;
+  font-size: 12px;
+  padding: 0 13px;
+}
+.camTab .on {
+  background: #274239;
+  color: var(--mint);
+}
+#camTip {
+  font-size: 12px;
+  margin-left: 4px;
+  color: #b6bdc7;
+}
+.camScreens {
+  display: grid;
+  grid-template-columns: 1.56fr 1fr;
+  grid-template-rows: minmax(0, 1fr);
+  gap: 7px;
+  min-height: 0;
+}
+.camWell {
+  min-width: 0;
+  min-height: 0;
+  background: #0c0d10;
+  border: 1px solid #30343b;
+  overflow: hidden;
+  border-radius: 7px;
+  display: grid;
+  place-items: center;
+  position: relative;
+}
+.camWell canvas {
+  position: absolute;
+  display: block;
+  touch-action: none;
+}
+#camSource {
+  cursor: crosshair;
+}
+.camWell > span {
+  position: absolute;
+  top: 8px;
+  left: 9px;
+  color: #e4e9ef;
+  background: #0b0d13ba;
+  padding: 2px 7px;
+  border-radius: 5px;
+  font-size: 11px;
+  pointer-events: none;
+}
+#camAt {
+  flex: 1;
+}
+#camTime {
+  font:
+    12px Consolas,
+    monospace;
+  min-width: 54px;
+  text-align: right;
+  color: #c3cad3;
+}
+#camPins {
+  overflow: auto;
+  white-space: nowrap;
+  color: var(--muted);
+}
+#camPins button {
+  flex-shrink: 0;
+  font-size: 12px;
+}
+.camOptions {
+  padding: 1px 4px;
+  display: flex;
+  gap: 13px;
+  flex-direction: column;
+  overflow: auto;
+}
+.camOptions > * {
+  flex-shrink: 0;
+}
+.camOptions summary {
+  cursor: pointer;
+  font-size: 12px;
+  color: #d6dce5;
+}
+.camOptions details > div {
+  max-height: 110px;
+  overflow-y: auto;
+}
+#form label.camCheck {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  line-height: 1.5;
+  color: #d9dfe9;
+}
+#form label.camCheck > input {
+  margin: 0;
+  width: 15px;
+  height: 15px;
+  accent-color: var(--mint);
+  flex-shrink: 0;
+}
+#form label.camRange:not([hidden]) {
+  display: grid;
+  grid-template-columns: 54px minmax(60px, 1fr) 35px;
+  align-items: center;
+  gap: 7px;
+}
+#form label.camRange[hidden] {
+  display: none;
+}
+#form .camRange input {
+  margin-top: 0;
+  width: 100%;
+  min-width: 0;
+}
+.camRange output {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  color: #dbe5ed;
+}
+.camOptions details label,
+.camOptions details button {
+  margin-top: 9px;
+}
+.camHelp,
+.camState {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.55;
+}
+.camState {
+  color: var(--mint);
+  min-height: 1.6em;
+}
+#camTry {
+  height: 34px;
+}
+.camArea.isBusy .camOptions > :not(#camTry),
+.camArea.isBusy .camLeft {
+  pointer-events: none;
+  opacity: 0.68;
+}
+.camArea.isBusy #camTry {
+  color: #ffb995;
+}
+@media (max-height: 740px) {
+  .camOptions {
+    gap: 9px;
+  }
+  .camArea {
+    height: calc(95vh - 155px);
+  }
+}
+@media (max-width: 1024px) {
+  .camArea {
+    gap: 9px;
+    grid-template-columns: minmax(0, 1fr) 201px;
+  }
+  .camTab button {
+    padding: 0 8px;
+  }
+  #camTip {
+    font-size: 11px;
+  }
+}

@@ -1,0 +1,30 @@
+#handles .tapLine { width:100%;height:100%;display:block;position:absolute;inset:0;overflow:visible;pointer-events:none }
+.tapLine polygon { fill:#69ebbd14; stroke:var(--mint); stroke-width:1.7px; filter:drop-shadow(0 1px 1px #0009); animation:tapPoly .14s ease-out }
+.tapPin,.tapCorner { position:absolute; transform:translate(-50%,-50%); background:var(--mint); border:1px solid #0c1b19;
+  box-shadow:0 1px 3px #0006; width:10px; height:10px; border-radius:2px; transition:width .1s ease, height .1s ease, background .1s ease }
+.tapCorner { cursor:nwse-resize; animation:tapLock .14s cubic-bezier(.2,.8,.2,1) }
+.tapCorner:is([data-tap-corner="1"],[data-tap-corner="3"]) { cursor:nesw-resize }
+.tapCorner:hover { width:13px; height:13px; background:white }
+.tapPin { width:8px; height:8px; border-radius:50%; outline:1px solid white; pointer-events:none }
+.tapPin.loading { width:17px; height:17px; background:#0b0c1080; border:2px solid var(--mint); border-top-color:transparent;
+  outline:0; animation:tapTick .8s linear infinite }
+@keyframes tapTick { to { transform:translate(-50%,-50%) rotate(360deg) } }
+@keyframes tapLock { from { opacity:0; transform:translate(-50%,-50%) scale(.72) } to { opacity:1; transform:translate(-50%,-50%) scale(1) } }
+.tapLine polygon { transform-origin:center; animation:tapPoly .14s ease-out }
+@keyframes tapPoly { from { opacity:0 } to { opacity:1 } }
+@media(prefers-reduced-motion:reduce){.tapPin.loading,.tapCorner,.tapLine polygon{animation:none}}
+.tapEmpty { display:grid; text-align:center; gap:10px; padding:38px 8px; line-height:1.65 }
+.tapEmpty svg { justify-self:center; width:33px; height:33px; color:var(--mint); stroke-width:1.3 }
+.tapSource { display:flex; align-items:center; gap:8px; justify-content:space-between }
+.tapSource b { flex:none }
+.tapSource select { flex:1; min-width:0 }
+.tapHint { color:var(--mint); font-size:12px; max-height:59px; overflow:auto; overflow-wrap:anywhere }
+.tapEdits { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px }
+.tapLayer,.tapEdits button { padding:0 6px; gap:6px; font-size:12px }
+.tapLayer { justify-content:start; width:100%; background:#252931 }
+.tapLayer svg { flex:none; color:var(--mint) }
+.tapLayer small { margin-left:auto; flex:none }
+.tapTabs { display:flex; flex-wrap:wrap; gap:5px }
+.tapTabs button { font-size:12px; background:var(--hover); padding:0 9px; height:27px }
+.tapTabs button[aria-pressed=true] { background:#26443d; color:var(--mint); box-shadow:inset 0 0 0 1px #4e796e }
+.tapEdits button:focus-visible,.tapLayer:focus-visible,.tapOption:focus-visible { outline:2px solid var(--mint); outline-offset:-2px }

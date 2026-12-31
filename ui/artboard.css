@@ -1,0 +1,257 @@
+/* The shot, planar type and timeline share a single playhead. */
+#dialog.toolWorkspace.artDialog[open] {--task-seq:clamp(108px,14vh,180px);--tape-left:142px;--dock:clamp(314px,20.75vw,364px)}
+.artDesk {display:contents;line-height:1.45}
+.artLeft,.artSide {display:flex;flex-direction:column;min-width:0;min-height:0}
+.artLeft {grid-column:2;grid-row:2/4;background:#0c0d10}
+.artSide {grid-column:3;grid-row:2;border-left:1px solid #090b0e;background:var(--pane);overflow:auto}
+.artSide>* {flex:none}
+.artTools,.artTime,.artCommands,.artEdit,.artLabel,.artAlpha,.artRow,#artViews,.artTabs,.artRatio,#artMeasure {display:flex;align-items:center;gap:8px}
+.artTools {height:46px;padding:0 var(--task-pad);color:var(--text-2);background:var(--pane);flex:none}
+.artTools .ico {width:28px;height:28px}
+.artTools .ico svg {width:16px;height:16px}
+#artContext {display:flex;flex-direction:column;min-height:0;flex:3.5}
+#artContext .artTools {background:#111317;height:40px;gap:10px}
+#artContext .artTools b {font-size:14px;color:var(--white);font-weight:580;white-space:nowrap}
+#artContext .separator,#artBar .separator {margin-inline:5px;height:17px}
+#artReference {font-size:13px;color:var(--secondary);white-space:nowrap}
+.artTabs {padding:3px;background:#101216;border-radius:5px;gap:2px}
+.artTabs button {height:26px;min-width:0;flex:1;color:var(--text-2);background:none}
+.artTabs button:hover:not(:disabled) {background:var(--hover)}
+.artTabs button[aria-pressed=true] {background:#393c45;color:var(--white)}
+#artContext .artTabs button {width:67px;font-size:13px}
+#artFullShot {margin-left:12px}
+#artReturn {margin-inline:-6px -3px}
+#artShot {position:relative;min-height:0;flex:1;display:grid;place-items:center;color:var(--muted);background:#0c0d10}
+#artShot canvas,#artShot #artShotOutline {position:absolute;inset:12px;width:calc(100% - 24px);height:calc(100% - 24px);object-fit:contain}
+#artShotOutline {pointer-events:none;overflow:visible;color:var(--mint);filter:drop-shadow(0 1px 2px #05090c91)}
+#artShotOutline :is(polygon,circle) {stroke:currentColor;stroke-width:1.6px;vector-effect:non-scaling-stroke;fill:#80e6c509}
+#artShotOutline circle {fill:white;stroke:#22836d}
+#artShot canvas[hidden]+#artShotOutline,#artShotOutline[hidden] {display:none}
+#artQuad {
+  position:absolute;display:flex;align-items:center;gap:7px;top:29px;pointer-events:none;
+  color:var(--white);background:#16191edb;border:1px solid #ffffff1c;box-shadow:0 3px 8px #08090c45;
+  padding:6px 10px;font-weight:565;font-size:12px;border-radius:5px
+}
+#artQuad svg {width:15px;height:15px;color:var(--mint)}
+#artViews {gap:2px}
+#artViews button,#artBar button {font-size:13px;line-height:1.3;min-height:28px}
+#artViews button {padding-inline:8px}
+#artViews button.on {font-weight:625;color:var(--white);background:none;box-shadow:inset 0 -2px var(--mint);border-radius:0}
+#artViews button:first-child {font-size:15px}
+#artBar select {width:auto;max-width:98px;font-size:13px;border:none;color:var(--text-2);background-color:transparent;height:30px;margin:0;padding:2px 4px}
+#form #artBar .artBackdrop {display:flex;align-items:center;margin:0;gap:2px}
+.artBackdrop i {width:14px;height:14px;flex:none;border-radius:3px;background:#eee6d2}
+.artBackdrop:has([value="#72747a"]:checked) i {background:#72747a}
+.artBackdrop:has([value="#15171b"]:checked) i {background:#15171b;outline:1px solid #ffffff2b}
+.artBackdrop:has([value=transparent]:checked) i {background:repeating-conic-gradient(#aaa 0 25%,#545860 0 50%) 0 0/6px 6px}
+.artBackdrop:has(:disabled) i {opacity:.35}
+#artBar button.on {color:var(--mint);background:var(--mint-soft)}
+#artGrid svg {width:15px;height:15px}
+#artStage {flex:1;display:flex;align-items:center;justify-content:center;min-height:0;position:relative;overflow:hidden;background:#0c0d10;touch-action:none}
+#artContext:not([hidden])~#artStage {min-height:96px}
+#artStage.zoomed {overflow:auto;align-items:safe center;justify-content:safe center;padding:26px}
+#artPaper {position:relative;flex:none;box-shadow:0 1px 12px #0006}
+#artPaper[data-surface=layers] {background:var(--art-mat,#eee6d2)}
+#artStage:has(#artPaper[data-surface=layers]) #artPaper[style*="--art-mat: transparent"] {background:repeating-conic-gradient(#393d46 0 25%,#2a2d35 0 50%) 0 0/16px 16px}
+#artPaper canvas {display:block;width:100%;height:100%}
+#artRuler {position:absolute;inset:-20px 0 auto;height:16px;pointer-events:none;font:500 10px var(--mono);color:#a7b6cc}
+#artRuler:before {content:'';position:absolute;inset:auto 0 0;height:4px;background:repeating-linear-gradient(90deg,#76879b77 0 1px,transparent 1px var(--part,7px))}
+#artRuler span {position:absolute;top:0;border-left:1px solid #657186;padding-left:4px}
+#artStage:focus-visible {outline:2px solid var(--mint);outline-offset:-2px}
+#artMessage {text-align:center;font-size:13px;max-width:85%;color:var(--muted)}
+.artTime {height:var(--task-transport);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;flex:none;padding:0 var(--task-pad);background:#15171b;border-top:1px solid #17191e}
+.artTime .taskClock {gap:9px}
+#artZoom {font-size:13px;color:var(--text-2)}
+#dialog.artDialog.artFocus[open] {grid-template-columns:minmax(0,1fr);--task-seq:0px}
+#dialog.artFocus .artLeft {grid-column:1}
+#dialog.artFocus :is(.taskRail,.artSide,.taskTape,footer),#dialog.artFocus .artLeft:has(#artContext:not([hidden])) :is(#artBar,#artStage,#artZoom) {display:none}
+.artFocus #artContext {flex:1}
+#artTape {--text-track:0px;--tape-height:39px;--ticks-height:0px;background:#17191d}
+#artTape .frameTicks {visibility:hidden}
+#artTape .frameStrip {margin:4px 19px 18px 7px}
+#artTape .tapeNames {display:flex;padding:5px 0 18px;border:0}
+#artTape .tapeNames div {border:0;background:transparent;width:100%}
+#artTape .tapeHeader {gap:12px;border:0}
+#artTape .tapeHeader b {display:flex;gap:9px;align-items:center;font-size:13px}
+#artTape .tapeHeader svg {width:15px;height:15px;color:var(--muted)}
+#artTape .tapeHeader #artAnchor {margin-left:8vw}
+#artAnchor svg {color:var(--mint)!important}
+.artSide .taskSectionHead {border-bottom:1px solid var(--line);gap:7px;position:sticky;top:0;z-index:1;background:var(--pane)}
+.artSide .taskSectionHead button {height:25px;width:25px}
+.artSide .taskSectionHead button svg {width:16px;height:16px}
+#artRaise svg,#artLower svg {transform:rotate(90deg)}
+#artLayers {position:relative;max-height:clamp(118px,17vh,185px);min-height:60px;overflow:auto;padding:9px 11px;border-bottom:1px solid var(--line)}
+.artRow {height:37px;gap:4px;padding-inline:7px 4px;color:var(--secondary);border-radius:5px}
+.artRow.chosen {color:var(--white);background:#223f39}
+.artRow:not(.chosen):hover {background:var(--hover)}
+.artRow.muted [data-layer] {opacity:.53}
+.artRow button {font-size:14px;height:30px;min-width:0;background:none}
+.artRow [data-layer] {flex:1;justify-content:flex-start;color:inherit;padding-inline:5px;gap:9px}
+.artRow.chosen [data-layer] {font-weight:560}
+.artRow button span {text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+.artRow small {flex:none;color:var(--muted);font-size:11px;margin-inline:4px}
+.artRow svg {width:16px;height:16px;flex:none}
+.artRow .ico {width:28px;padding:0;color:var(--muted)}
+.artRow .ico svg {width:15px;height:15px}
+.artRow.chosen [data-layer] svg,.artRow button[aria-pressed=true].ico {color:var(--mint)}
+.artGrip,.artFixed {flex:none;width:10px;height:15px}
+.artGrip {background:radial-gradient(circle,#a9adb580 1px,transparent 1.5px) 0 0/5px 5px;cursor:grab;touch-action:none}
+.artRow:has([data-hold][aria-pressed=true]) .artGrip {cursor:default;opacity:.35}
+.artRow.orderTarget {box-shadow:0 2px 0 var(--mint)}
+.artRow .artColor {width:12px;height:12px;box-shadow:0 0 0 1px #ffffff66;border-radius:3px;flex:none}
+#artUnavailable {display:flex;align-items:center;gap:8px;justify-content:space-between;padding:9px var(--task-pad);font-size:13px;color:var(--warn);background:#352c23}
+#artUnavailable button {font-size:12px;color:var(--white);background:#514437;height:28px;padding-inline:8px}
+#artLockInfo {display:flex;align-items:center;gap:7px;padding:8px var(--task-pad);background:#343128;color:var(--warn);font-size:13px}
+#artLockInfo button {color:var(--white)}
+#artLockInfo svg {width:16px;height:16px}
+#artFields {display:flex;flex-direction:column;gap:11px;padding:14px var(--task-pad) 18px;border-bottom:1px solid var(--line)}
+#artFields[inert] {opacity:.6}
+.artLabel {font-size:14px;font-weight:590;color:var(--white);min-height:23px}
+.artLabel .ico {height:25px;width:25px;color:var(--muted)}
+.artLabel svg {width:15px;height:15px}
+.artEdit {gap:10px}
+.artEdit input {flex:1;min-width:0}
+#artFields :is(input:not([type=range],[type=color]),select) {height:34px;font-size:14px;background:var(--surface-2);border:1px solid #ffffff05;min-width:0}
+#artFields :is(input:not([type=range],[type=color]),select):focus {border-color:var(--mint);box-shadow:0 0 0 1px #85e8ca33}
+#artFields input#artText {height:44px;font-size:15px;font-weight:510}
+#artBold {height:34px;gap:8px;width:34%;background:var(--surface-2);font-size:13px;color:var(--text-2)}
+#artBold[aria-pressed=true] {color:var(--mint)}
+#artBold svg {width:15px;height:15px}
+#artFields .artInk>* {flex:1;min-width:0}
+#form #artFields .swatch {display:flex;flex-direction:row;align-items:center;margin:0;gap:6px;font-size:13px;height:34px}
+#form #artFields .swatch svg {flex:none;min-width:12px}
+#form #artFields .swatch input {width:17px;height:17px;min-height:0;margin:0;padding:0;flex:none;cursor:pointer}
+#artFields .artTabs button {height:28px}
+.artTabs .ico svg {width:16px;height:16px}
+#artFace {font-size:12px;line-height:1.4;color:var(--muted);overflow-wrap:anywhere}
+#artFields .artTransform {padding:12px var(--task-pad) 0;margin:0 calc(-1 * var(--task-pad));border-top:1px solid var(--line)}
+.artNumbers {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+#form #artFields .artValue {display:flex;align-items:center;gap:4px;height:34px;padding-inline:10px;margin:0;color:var(--muted);background:var(--surface-2);border-radius:5px;font-size:13px;border:1px solid #ffffff04}
+#form #artFields .artValue svg {width:15px;height:15px;flex:none}
+#form #artFields .artValue small {font-size:12px;color:var(--muted)}
+#form #artFields .artValue input {margin:0;min-width:0;width:0;flex:1;text-align:right;line-height:1;font:500 14px var(--mono);padding:0;border:0;outline:0;box-shadow:none;background:transparent}
+#form #artFields .artValue:focus-within {border-color:var(--mint)}
+#artFields input::-webkit-inner-spin-button {appearance:none}
+#artColor {width:37px;flex:none;padding:3px;cursor:pointer}
+#artColor::-webkit-color-swatch-wrapper {padding:0}
+#artColor::-webkit-color-swatch {border-radius:3px;border:0}
+.artAlpha {font-size:13px;color:var(--text-2)}
+.artAlpha input {flex:1;min-width:0;margin-block:10px}
+.artAlpha output {width:37px;text-align:right;font-variant-numeric:tabular-nums}
+.artCommands,.artMeasures,.artNotice {font-size:13px;padding:8px var(--task-pad);border-bottom:1px solid var(--line);color:var(--text-2)}
+.artCommands button {padding-inline:0;height:29px;font-size:13px;color:inherit}
+.artCommands #artFit:not(:disabled) {color:var(--mint)}
+#artDimensions {font:500 12px var(--mono);color:var(--muted)}
+.artMeasures summary {line-height:28px;font-size:14px;font-weight:530;cursor:pointer;color:var(--white)}
+.artRatio,#artMeasure {flex-wrap:wrap}
+.artRatio {gap:12px;padding-block:10px}
+#artMeasure input {width:82px}
+#artMeasure span {font-size:12px;color:var(--warn)}
+.artNotice {font-size:12px;color:var(--muted);border:0}
+#artClip {color:var(--warn);background:#49382a;border-color:#765538;white-space:normal;height:auto;padding:5px 9px;line-height:1.5}
+#artClip:hover {background:#594331}
+.quickTools button[data-do="artOpen"] {flex:1.3}
+#artPaintArea {position:absolute;pointer-events:none;border:1px dashed var(--warn);box-shadow:0 0 0 1px #17191d80}
+#artGuides {position:absolute;inset:0;pointer-events:none;background:
+  linear-gradient(to right,#2c343b47 1px,transparent 1px) center / 20% 100%,
+  linear-gradient(to bottom,#2c343b47 1px,transparent 1px) center / 100% 20%}
+#artBox {position:absolute;cursor:move;outline:1.5px solid var(--mint);box-shadow:0 0 1px 2.5px #11332dc9}
+#artBox i,#artBox b {position:absolute;width:9px;height:9px;background:#edfffe;box-shadow:0 0 0 1px #164739;border-radius:1px}
+#artBox i:nth-child(1) {left:-5px;top:-5px;cursor:nwse-resize}
+#artBox i:nth-child(2) {left:calc(100% - 4px);top:-5px;cursor:nesw-resize}
+#artBox i:nth-child(3) {left:-5px;top:calc(100% - 4px);cursor:nesw-resize}
+#artBox i:nth-child(4) {left:calc(100% - 4px);top:calc(100% - 4px);cursor:nwse-resize}
+#artBox b {top:-24px;left:calc(50% - 5px);border-radius:50%;width:10px;height:10px;cursor:grab}
+#artBox b::after {content:'';display:block;position:absolute;top:11px;left:4px;width:2px;height:12px;background:var(--mint);box-shadow:0 0 0 .5px #153931}
+#artBox.locked {cursor:default}
+#artBox.locked>* {display:none}
+#artPaper.drawing {cursor:crosshair}
+#artPaper #artStroke {position:absolute;inset:0;pointer-events:none}
+#artPaper #artStroke[hidden] {display:none}
+.artScreen,.artPlacement[open]>*+* {display:grid;gap:8px}
+#form .artScreen label {display:flex;align-items:center;gap:8px}
+#form .artScreen label>* {margin-top:0}
+.artScreen label>span {flex-shrink:0;color:#bec3cc}
+#form .artScreen label[hidden] {display:none}
+.artScreen select,.artScreen input {min-width:0;flex:1}
+.artScreen .artEdit>select {flex-basis:0}
+#artFocusRow {min-height:24px}
+#artFocusRow output {font-variant-numeric:tabular-nums;min-width:34px;text-align:right}
+#artFrameNote,.artPlacement summary {color:var(--muted);font-size:12px}
+.artScreen #artVisit {color:var(--mint);background:#223f39}
+.artScreen #artVisit:hover {background:#2d534b}
+.artFeed,.artVisits button {display:flex;flex-direction:column;align-items:stretch;gap:6px;height:auto;padding:12px 14px}
+.artFeed .cut {max-width:100%}
+.artFeed b {color:var(--white)}
+.artFeed span {color:var(--muted)}
+.artCompare {display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:2px 12px 14px;border-bottom:1px solid var(--line)}
+.artCompare button {background:#16181b}
+.artVisits {display:grid;gap:6px;margin:10px}
+.artVisits button {background:#2a2d32;text-align:left;padding:11px}
+.artVisits button:hover,.artCompare button:hover {background:var(--hover)}
+.artVisits button[aria-pressed=true],.artCompare button[aria-pressed=true] {color:var(--mint);background:#223f39}
+.artVisits small {color:#c2cad2;white-space:normal;font-weight:400}
+.artVisits b {font-weight:500;white-space:normal}
+.artPlacement summary {cursor:pointer;color:#bec3cc}
+.artPlacement[open]>*+* {margin-top:8px}
+.artPlacement[open]>.artAlpha {display:flex}
+
+
+@media (max-width:1250px),(max-height:780px) {
+  #dialog.toolWorkspace.artDialog[open] {--task-seq:clamp(88px,14vh,118px);--tape-left:116px;--dock:295px}
+  #artContext .artTools,.artTools {height:38px;gap:6px}
+  #artContext .artTabs button {width:49px}
+  #artContext {flex:3}
+  #artShot canvas {inset:8px;width:calc(100% - 16px);height:calc(100% - 16px)}
+  #artLayers {padding:6px 8px;min-height:45px;max-height:126px}
+  .artRow {height:33px}
+  .artRow [data-layer] {font-size:13px}
+  #artFields {gap:8px;padding-block:12px}
+  .artCommands,.artMeasures,.artNotice {padding-block:6px}
+  #artTape {--tape-height:33px}
+  #artTape .frameStrip {margin:2px 14px 10px 6px}
+  #artTape .tapeNames {padding:2px 0 10px}
+  #artQuad {font-size:11px;padding:5px 8px;top:17px}
+}
+@media (max-width:1060px),(max-height:680px) {
+  #dialog.toolWorkspace.artDialog[open] {--dock:270px;--task-seq:88px}
+  #artViews button,#artBar button,#artContext button {font-size:12px;padding-inline:4px}
+  #artBar select {font-size:12px;padding-inline:3px;max-width:85px}
+  #artBar .separator,.artBackdrop i {display:none}
+  #artBar button#artGrid {font-size:0;gap:0;width:27px}
+  #artContext .artTools,.artTools {gap:4px;padding-inline:9px;height:35px}
+  #artViews button:first-child {font-size:13px}
+  #artContext:not([hidden])~#artStage {min-height:92px}
+  #artContext .artTabs button {width:43px}
+  .artTime .taskClock {gap:6px}
+  #artTape {--tape-height:30px}
+  #artTape .tapeHeader #artAnchor {margin-left:2vw}
+  #artTape .tapeHeader span {font-size:11px}
+  #artLayers {max-height:108px}
+  .artRow {height:31px}
+  #artFields {padding-block:8px;gap:7px}
+  .artNumbers,.artEdit {gap:6px}
+  #form #artFields .artValue {padding-inline:6px;height:31px}
+  #form #artFields .artValue input {font-size:13px}
+  #form #artFields .swatch {font-size:12px;padding-inline:6px}
+  #artFields :is(input:not([type=range],[type=color]),select),#artBold {font-size:13px;height:31px}
+  #artFields input#artText {height:35px;font-size:14px}
+  #artFields .artTransform {padding-top:5px}
+  #artFace {font-size:11px}
+  .artLabel {font-size:13px}
+  #artRuler {height:13px;font-size:9px;top:-15px}
+}
+
+
+#artFaceWeight {flex:none;width:35%}
+#artFields .artOptions {margin-inline:calc(-1 * var(--task-pad));padding:0 var(--task-pad);border-top:1px solid var(--line)}
+#artFields .artOptions summary {cursor:pointer;font-size:14px;font-weight:550;line-height:37px;color:var(--white)}
+#artFields .artOptions[open] summary {color:var(--mint)}
+#artFields .artOptions summary small {float:right;font:500 12px/37px var(--mono);color:var(--muted)}
+#artFields .artOptions:last-child {margin-top:-10px;margin-bottom:-10px}
+#artFields .artOptions[open] {padding-bottom:10px}
+#form #artFields .artShadow {display:flex;align-items:center;gap:7px;margin:0;font-size:13px}
+#form #artFields .artShadow input {margin:0;width:16px;height:16px}
+#artBlend>small {font-size:12px;color:var(--muted)}
+#artFields .artValue:has(:disabled),.artShadow:has(:disabled) {opacity:.65}
+#artFields .artAlpha input[type=range] {height:18px}

@@ -1,0 +1,47 @@
+name: 缺陷报告 · Bug report
+description: 构建、交互、音频、工程或脚本缺陷 · Build, UI, audio, project or scripting issue
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        请使用可公开的样例，删去个人路径、字幕和密钥。安全问题请查看[报告方式](https://github.com/ntygod/frameweft-studio/blob/main/SECURITY.md)。
+        Please remove private data. You may answer in English.
+  - type: input
+    id: version
+    attributes:
+      label: 版本与环境 · Version and environment
+      placeholder: Commit / Windows 11 x64 / GNU or MSVC / Gyan or OpenBuild
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: 从哪里遇到问题？ · Where did it happen?
+      options:
+        - 桌面编辑器 / Desktop
+        - 预览或导出 / Preview or export
+        - 命令行 / CLI
+        - 助手、MCP 或客户端 / Assistant, MCP or client
+        - 构建或安装 / Build or setup
+        - 其他 / Other
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: 重现步骤 · Steps to reproduce
+      description: 可用海岸手记示例说明工程名、帧号和操作。命令行问题请提供最短命令。
+      placeholder: |
+        1. 打开 sample/海岸手记/headlines.fw
+        2. 停在第 14 帧，修改第一处标题
+        3. 观察第 44 帧
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: 预期与实际结果 · Expected and actual results
+      description: 如果问题只在预览或导出中出现，请注明。可以附上已脱敏的截图、报错或退出码。
+    validations:
+      required: true

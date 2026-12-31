@@ -1,0 +1,14 @@
+# Text embedded in binaries must have the same bytes in a checkout and a source kit.
+/ui/*.css text eol=lf
+/ui/*.html text eol=lf
+/ui/*.js text eol=lf
+/src/*.hlsl text eol=lf
+/src/review/*.schema.json text eol=lf
+/.github/** text eol=lf
+*.mp4 binary
+*.wav binary
+*.png binary
+*.webp binary
+*.ico binary
+*.ttf binary
+*.woff2 binary

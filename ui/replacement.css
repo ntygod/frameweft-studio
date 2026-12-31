@@ -1,0 +1,290 @@
+/* Source lettering and a draft laid over its effective interval. */
+#repBoard {display:contents}
+#repViewer {
+  grid-column:2;grid-row:2/4;min-width:0;min-height:0;overflow:hidden;
+  display:grid;grid-template-rows:var(--task-tools) minmax(0,1fr) var(--task-transport);
+  background:#0c0e11;
+}
+#repViewer .repStage {
+  position:relative;align-self:stretch;min-height:0;min-width:0;
+  background:#0c0e11;overflow:hidden;margin:1px 16px 10px
+}
+#repContour {position:absolute;pointer-events:none}
+#repContour svg:not(button svg,.sourceTag svg) {position:absolute;inset:0;width:100%;height:100%}
+#repContour polygon {fill:#7ee8c40a;stroke:var(--mint);stroke-width:1.35px}
+#repContour i {position:absolute;width:11px;height:11px;border-radius:50%;background:#f9ffff;border:2px solid #208f78;transform:translate(-50%,-50%);box-shadow:0 1px 3px #070a0c99}
+#repContour .sourceTag,#repInline {
+  display:flex;align-items:center;gap:8px;position:absolute;white-space:nowrap;
+  background:#101419d9;box-shadow:0 4px 13px #07080944;color:var(--white);border-radius:6px;
+  font:530 13px var(--ui);line-height:1;height:32px;padding-inline:13px;
+}
+#repContour .sourceTag {left:16px;top:16px}
+#repInline {pointer-events:auto;background:#24272e;border:1px solid #494d58;height:38px;border-radius:8px;box-shadow:0 6px 20px #0005}
+#repInline:hover {background:#343944}
+#repInline svg {color:var(--mint)}
+#dialog.repWorkspace.repWide #repViewer {grid-column:1/-1;grid-row:2/-1}
+#dialog.repWorkspace.repWide :is(.taskRail,#repTape,footer,#repSettings) {display:none}
+#repCanvas { width: 100%; height: 100%; object-fit: contain; display: block; }
+#repCanvas[aria-busy] { cursor: progress; }
+#repCorners {position:absolute;cursor:crosshair;touch-action:none}
+#repCorners svg {position:absolute;width:100%;height:100%;inset:0;pointer-events:none}
+#repCorners polygon {fill:#76e9cc18;stroke:var(--mint);stroke-width:2}
+#repCorners.invalid polygon {stroke:var(--danger)}
+#repCorners button {
+  position:absolute;transform:translate(-50%,-50%);padding:0;width:23px;height:23px;
+  border-radius:50%;background:#12262a;border:2px solid var(--mint);font-size:12px;
+  box-shadow:0 1px 6px #000a;color:white;cursor:move
+}
+#repCorners button:focus-visible {outline:2px solid white;outline-offset:2px}
+#repDirection {color:var(--mint);font-size:13px;margin-right:auto}
+#repOrigin:empty {display:none}
+#repBoard [hidden] {display:none}
+#repViewer .repStage:has(#repCorners:not([hidden])) {margin:17px;overflow:visible}
+#repViewer .repStage:has(#repContour) {margin-block:8px}
+#repViewer .repStage:has(#repContour:not([hidden])) {overflow:visible}
+#repCorners button::before {content:'';position:absolute;inset:-7px}
+#repCorners button:active {border-color:#fff;background:#265749}
+#repWipe {
+  position: absolute;
+  inset: 0;
+  cursor: ew-resize;
+  touch-action: none;
+}
+#repWipe .wipeLine {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  left: 50%;
+  width: 2px;
+  transform: translateX(-50%);
+  background: var(--mint);
+  box-shadow: 0 0 8px #000b;
+}
+#repWipe .wipeLine::after {
+  content: '‹ ›';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #14191e;
+  border: 1.5px solid var(--mint);
+  color: var(--mint);
+  font: 600 11px/27px sans-serif;
+  text-align: center;
+  box-shadow: 0 2px 10px #000b;
+  transition: transform 0.12s ease;
+}
+#repWipe:hover .wipeLine::after { transform: translate(-50%, -50%) scale(1.08); }
+#repWipe .wipeTag {
+  position: absolute;
+  top: 10px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  background: #0b0e12cf;
+  color: #e4e8ef;
+  border: 1px solid #353a44;
+  pointer-events: none;
+}
+#repWipe .wipeTag.l { left: 10px; }
+#repWipe .wipeTag.r { right: 10px; color: var(--mint); border-color: #2f5b50; }
+#repViewer .repBar {grid-row:1;display:flex;align-items:center;padding:0 18px;gap:11px;background:var(--band);border-bottom:1px solid #08090c}
+#repViewer .repTabs {display:flex;align-items:center;gap:3px;border-radius:6px}
+#repViewer .repTabs button {height:30px;padding-inline:10px;font-size:13px;color:var(--secondary)}
+#repViewer .repTabs .on {color:var(--white);background:#343740}
+#repViewer .repTabs button:disabled {opacity:.45}
+#repMarkBar button {font-size:13px}
+#repViewer .repScrub {
+  display:grid;grid-template-columns:1fr auto 1fr;align-items:center;background:#16181c;
+  border-top:1px solid #0a0b0e;padding-inline:20px 12px;gap:8px
+}
+#repContour>svg:first-child {width:100%;height:100%;position:absolute;inset:0}
+#repFit {padding:0 9px;font-size:13px}
+#repSettings .repMarks {display:flex;align-items:center;gap:9px}
+#repSettings .repMarks button {
+  flex:1;justify-content:space-between;gap:4px;padding-inline:10px;min-width:0;
+  border-radius:5px;height:34px;background:var(--surface-2);font-size:12px;color:var(--white);
+}
+#repSettings .repMarks button:hover {background:#363a43}
+#repSettings .repMarks button:disabled {opacity:.78}
+#repSettings .repMarks svg {width:14px;height:14px;color:var(--muted)}
+#repSettings .repMarks time {font-size:12px}
+#repNoteWrap { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+#repNote { font-size: 12px; color: #c4cbd5; line-height: 1.45; overflow-wrap: anywhere; }
+#repBgStatus { font-size: 11px; line-height: 1.4; }
+#repBgStatus[data-level='ok'] { color: var(--ok, #6be3b2); }
+#repBgStatus[data-level='warn'] { color: var(--warn, #ffca85); }
+#repBoard #repSettings {
+  grid-column:3;grid-row:2;display:flex;flex-direction:column;
+  background:var(--pane);min-height:0;min-width:0;gap:0;padding:0;
+  overflow:auto;overscroll-behavior:contain;border-left:1px solid var(--line)
+}
+#repSettings .taskSectionHead {border-bottom:1px solid var(--line)}
+#repInputs {display:flex;flex-direction:column}
+#repInputs.reviewedArt [inert] {opacity:.65}
+.repStep {display:flex;flex-direction:column;gap:8px;padding:12px var(--task-pad) 14px;border:0;border-bottom:1px solid var(--line)}
+#repInputs .repStep:first-child {gap:4px;padding-bottom:10px}
+#repInputs .repStep:has(#repTracking) {gap:5px}
+#repInputs #repHint {font-size:11px}
+#repSettings .repStep .between {height:24px;margin-bottom:0}
+#repSettings .repStep .between b {font-size:14px;font-weight:575;color:var(--white)}
+#repInputs #srcText {font-size:16px;font-weight:585;background:transparent;height:32px;padding-left:2px;border:none}
+#repInputs #srcText:focus {background:var(--well);padding-left:9px}
+#repInputs #srcText::placeholder {font-weight:430;font-size:14px}
+#repInputs #newText {font-size:15px;line-height:1.5;height:58px;resize:vertical}
+#repInputs #repOrigin {font-size:11px;color:var(--muted);margin-left:auto;max-width:58%}
+#repInputs #scope {font-size:13px;color:var(--mint);background-color:transparent;border:0;max-width:58%;font-weight:550}
+#repInputs #scope option {background:var(--pane);color:var(--white)}
+#repInputs #range label {flex:1;min-width:0}
+#repInputs #range input {width:100%}
+#repInputs #repTrackState {color:var(--secondary);font-size:12px}
+#repInputs #repTrackState.mint {color:var(--mint)}
+#repInputs #repAnchor {color:var(--text-2);gap:10px;padding:0 5px}
+#repAnchor time {font-size:12px;color:var(--white)}
+#repAnchor i {width:8px;height:8px;transform:rotate(45deg);background:var(--mint)}
+.repTrackControls {gap:9px;margin-top:3px}
+.repTrackControls button {height:34px;flex:1;font-size:13px;gap:6px}
+#repMark {background:var(--surface-2);color:var(--white)}
+#repMark:hover {background:var(--hover)}
+#repSettings details {padding:0 var(--task-pad);border-bottom:1px solid var(--line)}
+#repSettings details[open] {padding-bottom:14px}
+#repSettings details summary,#repArt {cursor:pointer;font-size:14px;font-weight:570;line-height:47px;color:var(--white);padding-block:0}
+#repSettings details summary span {float:right;font-size:12px;font-weight:450;color:var(--muted)}
+#repSettings details summary,#artFields .artOptions summary,.exportAdv summary {list-style:none}
+#repSettings details summary::before,#artFields .artOptions summary::before,.exportAdv summary::before {
+  display:inline-block;content:"›";color:var(--secondary);margin-right:10px;transition:rotate .14s
+}
+#repSettings details[open]>summary::before,#artFields .artOptions[open]>summary::before,.exportAdv[open]>summary::before {rotate:90deg}
+#repSettings details select {width:100%;max-width:100%}
+#repSettings details[open] summary {color:var(--mint)}
+#repSettings #repArt {width:100%;height:49px;justify-content:flex-start;padding-inline:var(--task-pad);border-bottom:1px solid var(--line);border-radius:0}
+#repArt small,#repArt svg {color:var(--muted);font-size:12px}
+#repSettings #repArt svg {width:16px;height:16px}
+#repSettings .repConfirmStep {padding-block:12px}
+#repSettings .repConfirmStep:has(#repProof[hidden]):has(#repBlocker[hidden]):has(#repBgStatus[hidden]) {border:0;padding-top:8px}
+#repSettings .repConfirmStep .canvasProof {display:grid;gap:8px;min-width:0;overflow-wrap:anywhere}
+#repSettings .canvasProof details {padding:0;border-bottom:0}
+#repSettings .canvasProof summary {font-size:12px;font-weight:510;line-height:1.5;white-space:normal}
+#repSettings .canvasProof button {white-space:normal;height:auto;min-height:30px;line-height:1.5}
+#repSettings #repTry {margin:6px var(--task-pad) 16px;min-height:34px}
+#repSettings .repConfirmStep #repNote {color:var(--muted)}
+#repSettings.hasResult .repConfirmStep #repNote {color:var(--text-2)}
+#repRevert {display:grid;gap:10px;color:var(--warn);font-size:13px}
+#repDrop {color:var(--danger)}
+#repSettings .reviewBlock {min-height:30px}
+.repBlocker {
+  height: auto;
+  padding: 4px 10px;
+  font-size: 12px;
+  color: var(--warn, #ffca85);
+  background: #352b1d;
+  border: 1px solid #594425;
+  border-radius: 6px;
+  white-space: normal;
+  text-align: left;
+  cursor: default;
+}
+.repBlocker.actionable { cursor: pointer; }
+.repBlocker.actionable:hover { background: #463723; color: #ffe0ad; }
+.canvasProof.pulseWarn { animation: proofPulse 0.6s ease; }
+@keyframes proofPulse {
+  0%, 100% { box-shadow: 0 0 0 0 transparent; }
+  40% { box-shadow: 0 0 0 3px #ffca8588; }
+}
+#repSettings .between { margin-bottom: 3px; }
+#repGuesses:not([hidden]) {
+  display: flex;
+  align-items: center;
+  margin-top: 5px;
+  gap: 7px;
+  min-height: 27px;
+  color: var(--muted);
+  font-size: 12px;
+  white-space: nowrap;
+}
+#repWord {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  background: #213b39;
+  color: var(--mint);
+}
+#repWord:hover { background: #2c514c; }
+#repAlternates { width: 76px; flex: none; height: 27px; font-size: 12px; padding: 0 5px; }
+#repSettings .between button { color: var(--mint); }
+#form #repSettings > div > label, #form #repSettings > label, #form #repSettings .between label {
+  font-size: 13px;
+  color: #d6dae1;
+}
+#form #repSettings .repChecks { display: grid; gap: 5px; }
+#form #repSettings .repChecks label { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+#form #repSettings .repChecks input { margin: 0; }
+#form #repSettings .repChecks label:has(input:disabled) { color: var(--muted); cursor: default; }
+#repSettings textarea { resize: vertical; min-height: 54px; display: block; width: 100%; }
+#form #repSettings .repKeep { display: flex; align-items: center; gap: 6px; cursor: pointer; font-size: 12px; }
+#form #repSettings .repKeep input { margin: 0; }
+#form #repSettings .repKeep:has(:checked) { color: var(--mint); }
+#repKeepNote { padding: 8px 10px; background: var(--bg); border-radius: 5px; color: var(--muted); line-height: 1.55; font-size: 12px; }
+#repSettings > * { flex-shrink: 0; }
+#repHint { font-size: 12px; line-height: 1.5; color: var(--muted); }
+#repHint.warn { color: #ffca85; }
+#repSource { color: var(--mint); font-size: 12px; line-height: 1.6; }
+#repSource.pending { color: var(--muted); }
+#repChoose { margin-right: auto; }
+dialog:has(#repBoard) button:focus-visible { outline: 2px solid var(--mint); outline-offset: 1px; }
+@media (max-height: 760px) {
+  #repSettings { gap: 9px; padding: 10px 16px; }
+  #repSettings:has(#repReuse) { gap: 7px; }
+  #repViewer .repBar { padding: 8px 11px; }
+  #repBoard { height: calc(94vh - 106px); }
+  dialog:has(#repBoard) .heading, dialog:has(#repBoard) footer { padding-block: 10px; }
+}
+
+#repMore { border-block: 1px solid var(--line); padding-block: 8px; }
+#repMore summary, .canvasProof summary { cursor: pointer; font-size: 13px; padding-block: 3px; }
+#repMore[open] .repChecks { margin-block: 10px; }
+#repMore select { margin-top: 4px; }
+.canvasProof { font-size: 12px; line-height: 1.6; color: var(--muted); }
+.canvasProof[data-state=ready] summary { color: var(--mint); }
+.canvasProof .row { flex-wrap: wrap; gap: 3px; margin-block: 6px; }
+.canvasProof .canvasRisk { display: block; white-space: normal; height: auto; text-align: left; padding: 4px 0;
+  font-size: 12px; background: transparent; color: #ffca85; }
+.canvasRisk svg { width: 12px; height: 12px; vertical-align: middle; }
+#form .canvasProof label { display: flex; align-items: center; gap: 6px; cursor: pointer; font-size: 12px; padding-top: 3px; }
+#form .canvasProof input { margin: 0; }
+
+@media(max-width:1250px),(max-height:780px) {
+  #repViewer .repBar {padding-inline:12px;gap:7px}
+  #repViewer .repTabs button {padding-inline:8px;font-size:12px;height:29px}
+  #repViewer .repScrub {padding-inline:12px 8px}
+  #repViewer .repStage {margin:2px 9px 7px}
+  #repSettings .repStep {gap:8px;padding-block:11px 13px}
+  #repSettings details summary {font-size:13px;line-height:42px}
+  #repSettings #repArt {height:44px;font-size:13px}
+  #repMarkBar button {font-size:12px;padding-inline:8px}
+  #repMarkBar #repDirection {font-size:12px}
+  #repInline {height:32px;font-size:12px}
+}
+@media(max-width:1060px),(max-height:680px) {
+  #repViewer .repStage {margin:0 6px 4px}
+  #repViewer .repBar {padding-inline:10px;gap:5px}
+  #repViewer .repTabs {gap:2px}
+  #repViewer .repTabs button {padding-inline:7px}
+  #repViewer .taskClock {flex-direction:column;align-items:flex-start;gap:0;line-height:1.4}
+  #repViewer .taskClock small {display:none}
+  #repInputs #srcText {font-size:15px;height:30px}
+  #repInputs #newText {font-size:14px;height:48px;min-height:44px}
+  #repSettings .repStep {gap:6px;padding-block:9px 10px}
+  #repSettings .repMarks time {font-size:11px}
+  #repSettings .repMarks button {height:29px}
+  #repSettings .repTrackControls button {height:31px;font-size:12px}
+  #repSettings .repStep .between {height:23px}
+  #repSettings .repMarks {gap:5px}
+  #repContour .sourceTag {left:9px;top:9px;font-size:12px;height:26px;padding-inline:8px}
+  #repInline {padding-inline:9px}
+  #repContour i {height:9px;width:9px}
+}

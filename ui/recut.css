@@ -1,0 +1,98 @@
+/* The same scale and dark work surface as the canvas and template browser. */
+dialog.rcDialog[open] {
+  display:grid; grid-template-rows:auto minmax(0,1fr) auto;
+  width:min(1300px,96vw); height:min(840px,94vh); max-height:96vh; overflow:hidden;
+}
+.rcDialog #form { padding:0; gap:0; min-height:0; }
+.rcDialog .heading, .rcDialog footer { padding:10px 16px; }
+#rcDesk {
+  display:grid; grid-template-columns:clamp(188px,19%,250px) minmax(0,1fr) clamp(224px,22%,288px);
+  min-height:0; flex:1; overflow:hidden;
+}
+#rcDesk aside { min-width:0; min-height:0; overflow:auto; }
+#rcNav { border-right:1px solid var(--line); }
+#rcSuggest { margin:0 10px 8px 14px; width:calc(100% - 24px) }
+#rcLinked { overflow-wrap:anywhere; color:var(--mint) }
+#rcNav > .row, #rcSide strong, #rcExtra strong { display:flex; align-items:center; min-height:32px; }
+#rcNav > .row { margin:8px 10px 8px 14px; }
+#rcItems button {
+  display:grid; grid-template-columns:minmax(0,1fr) auto; gap:2px 8px;
+  padding:10px 12px; text-align:left; height:auto; width:100%; border-radius:0;
+  border-left:2px solid transparent;
+}
+#rcItems button[aria-current=true] { background:#213534; border-left-color:var(--mint); }
+#rcItems b { font-weight:550; overflow:hidden; text-overflow:ellipsis; }
+#rcItems small { grid-column:1; color:var(--muted); }
+#rcItems em { grid-area:1/2/3; font:12px 'Microsoft YaHei UI',sans-serif; color:var(--muted); }
+#rcItems em span { display:block; margin-top:3px; text-align:right; color:var(--muted); font-size:11px; }
+#rcItems :is(.review,.retry,.deleted,.conflict) em { color:#ffc37e; }
+#rcItems :is(.inherit,.keep,.inherited,.kept) em { color:var(--mint); }
+#rcItems p { padding:0 14px; color:var(--muted); }
+#rcExtra:not(:empty) { margin-top:10px; border-top:1px solid var(--line); padding:8px 14px; }
+#rcExtra button { display:flex; justify-content:start; width:100%; font-size:12px; color:var(--muted); padding:0; }
+#rcMovie { background:var(--well); display:flex; flex-direction:column; min-width:0; min-height:0; }
+#rcMovie > .row { padding:9px 14px; flex:none; }
+#rcTabs select { width:96px; min-width:72px; height:28px; }
+#rcTabs button { color:var(--muted); height:28px; }
+#rcTabs button[aria-pressed=true] { color:var(--mint); background:#253d38; }
+#rcBoard { flex:1; min-width:0; min-height:0; display:grid; place-items:center; background:#090a0c; position:relative; container-type:size; }
+#rcBoard > div { position:relative; line-height:0; }
+#rcBoard canvas { max-width:100cqw; max-height:100cqh; touch-action:none; }
+#rcBoard.boxing canvas { cursor:crosshair; }
+#rcBoard.detail > div, #rcBoard.detail canvas { width:100%; height:100%; object-fit:contain; min-height:0; min-width:0; }
+#rcZoom, #rcFront { flex:none; min-width:70px; }
+#rcBoard i { position:absolute; outline:2px solid var(--mint); box-shadow:0 0 0 3px #16202180; pointer-events:none; }
+#rcBoard span { position:absolute; pointer-events:none; color:#ffce96; font-size:12px; max-width:95%; }
+#rcSeek output { min-width:54px; text-align:right; }
+#rcSeek input { flex:1; min-width:40px; }
+#rcStats, #rcEvidence:not(:empty) { border-top:1px solid var(--line); padding:9px 15px; }
+#rcEvidence { max-height:17vh; overflow:auto; color:#d6dce2; font-size:12px; }
+#rcEvidence small { display:block; color:#ffc78e; }
+#rcEvidence .match { color:#c2d4d4; }
+#rcEvidence b:not(.match) { color:#ffc78e; font-weight:500; }
+#rcStats > span { font-size:12px; }
+#rcEvidence button { color:var(--mint); padding:0 6px; }
+#rcSide { border-left:1px solid var(--line); }
+#rcDetails, #rcLanguage { display:grid; gap:9px; padding:12px 15px; grid-template-columns:minmax(0,1fr); }
+#rcDetails strong { flex-wrap:wrap; gap:3px 9px; overflow-wrap:anywhere; line-height:1.35; }
+#rcDetails strong small { color:var(--muted); font-size:11px; font-weight:400; }
+#rcDetails p { font-size:12px; color:#e4be94; margin:0; }
+#rcDesk #rcDetails label { margin:0; min-width:0; }
+#rcDetails :is(input,select,textarea) { width:100%; min-width:0; }
+#rcDetails input[aria-invalid=true] { border-color:#ffc37e; }
+#rcDetails textarea { min-height:36px; max-height:100px; field-sizing:content; resize:vertical; line-height:1.4; }
+#rcDesign { display:grid; gap:7px; padding:9px 10px; border:1px solid var(--line); border-radius:6px; }
+#rcDesign > b { font-weight:550; }
+#rcDesign dl { display:grid; grid-template-columns:auto minmax(0,1fr); gap:4px 10px; margin:0; font-size:12px; }
+#rcDesign dt { color:var(--muted); }
+#rcDesign dd { margin:0; overflow-wrap:anywhere; }
+#rcDesign dd small, #rcDesign > small { display:block; color:var(--muted); font-size:11px; line-height:1.4; }
+#rcDetails #rcDesign p.match { color:#c2d4d4; }
+#rcLinks summary { font-size:12px; cursor:pointer; color:var(--muted); }
+#rcLinks button { display:block; color:var(--mint); }
+#rcReviewNext { flex:none; }
+#rcContexts { display:grid; gap:4px; }
+#rcContexts div { display:flex; gap:4px; align-items:center; }
+#rcContexts b { flex:1; font:12px var(--mono); }
+#rcContexts button { min-width:27px; padding-inline:5px; }
+#rcDetails .pair button { align-self:end; }
+#rcLanguage { border-top:1px solid var(--line); gap:5px; }
+#rcDesk :is(#rcLanguage,#rcStats) label { display:flex; gap:7px; align-items:center; margin:0; }
+#rcDesk :is(#rcLanguage,#rcStats) input { margin:0; }
+#rcBar { padding:8px 15px; border-top:1px solid var(--line); min-height:38px; background:#181a1e; }
+#rcStatus { overflow-wrap:anywhere; max-height:64px; overflow:auto; font-size:12px; color:#c7ced5; }
+#rcBar progress { width:125px; }
+@media(max-width:1020px) {
+  #rcDesk { grid-template-columns:166px minmax(0,1fr) 206px; }
+  #rcDetails, #rcLanguage { padding:8px 10px; }
+  #rcTabs { gap:3px; flex-wrap:wrap; }
+  #rcTabs select { width:84px; }
+  #rcTabs button { font-size:12px; padding-inline:5px; }
+  #rcItems button { padding-inline:8px; }
+}
+@media(max-height:730px) {
+  .rcDialog .heading, .rcDialog footer { padding-block:7px; }
+  #rcDetails { gap:5px; }
+  #rcEvidence { max-height:min(17vh,104px); }
+  #rcMovie > .row, #rcStats, #rcEvidence:not(:empty) { padding-block:6px; }
+}

@@ -1,0 +1,46 @@
+# Build output, downloaded source archives and local experiments
+.ai-work/
+target/
+/sources/
+/dist/
+/out/
+*.exe
+*.dll
+*.pdb
+*.zip
+*.7z
+*.onnx
+*.safetensors
+node_modules/
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Local settings, API credentials and signing material
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+*.local.json
+*.log
+*.dmp
+
+# Editor recovery files and local projects
+*.partial*
+*.autosave
+*.bak
+*.fw
+*.fwp
+*.fwsteps
+!sample/**/*.fw
+!sample/**/*.fwp
+!sample/**/*.fwsteps
+!examples/**/*.fw
+!examples/**/*.fwp
+!examples/**/*.fwsteps
+.DS_Store
+Thumbs.db

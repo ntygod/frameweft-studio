@@ -1,0 +1,85 @@
+{
+  "schema": "frameweft.workflow/2",
+  "requirements": {
+    "version": 1,
+    "base": "663a74bf2f62f7",
+    "intent": "只改第一张的标题和图形。将晨光改成晨雾，用《流光》提取的透明图形换掉原图，保留其余镜头。",
+    "scope": [
+      0,
+      120
+    ],
+    "source": "list",
+    "targets": [
+      {
+        "id": "6639b071b2c1f3",
+        "range": [
+          0,
+          30
+        ],
+        "before": {
+          "text": "晨 光"
+        },
+        "values": {
+          "text": "晨 雾"
+        },
+        "scope": "appearance"
+      },
+      {
+        "id": "6639b07026c821",
+        "range": [
+          0,
+          30
+        ],
+        "before": {
+          "replacement": "6639a2c24a42a1"
+        },
+        "values": {
+          "replacement": "663a6e5b18d1d7"
+        },
+        "scope": "appearance"
+      }
+    ],
+    "preserve": [
+      "6639b071fda365c",
+      "6639b0725a974b5",
+      "6639b072b190c10e"
+    ],
+    "exclude": [
+      "6639b07026cb42"
+    ],
+    "uncertain": [],
+    "checks": [
+      {
+        "frame": 14,
+        "expect": "changed",
+        "area": [
+          0.08,
+          0.18,
+          0.24,
+          0.5
+        ]
+      },
+      {
+        "frame": 30,
+        "expect": "same"
+      },
+      {
+        "frame": 47,
+        "expect": "same"
+      },
+      {
+        "frame": 74,
+        "expect": "same"
+      },
+      {
+        "frame": 90,
+        "expect": "same"
+      },
+      {
+        "frame": 105,
+        "expect": "same"
+      }
+    ],
+    "foreground": []
+  }
+}

@@ -1,0 +1,100 @@
+[
+  {
+    "file": "dav1d-1.6.0.tar.xz",
+    "sha256": "bf6e056c1260cd0de03bacc41a49c738809750c7c3544ec2629070dc512562b7",
+    "url": "https://download.videolan.org/pub/videolan/dav1d/1.6.0/dav1d-1.6.0.tar.xz",
+    "src": "dav1d-1.6.0",
+    "notices": [
+      "COPYING"
+    ]
+  },
+  {
+    "file": "ffmpeg-74e4393595.tar.gz",
+    "sha256": "5afdabf98fc1d7cbd7ce04ce4daa682aab837c51634b545eafc656af49039b7b",
+    "url": "https://codeload.github.com/FFmpeg/FFmpeg/tar.gz/74e4393595",
+    "src": "FFmpeg-74e4393595",
+    "notices": [
+      "COPYING.GPLv2",
+      "COPYING.GPLv3",
+      "COPYING.LGPLv2.1",
+      "COPYING.LGPLv3",
+      "LICENSE.md"
+    ]
+  },
+  {
+    "file": "make-4.4.1-3-x86_64.pkg.tar.zst",
+    "sha256": "af0bdba17f06fe037f0194069adaa31a8fe45f1a11381501896aea1fae37bd5d",
+    "url": "https://repo.msys2.org/msys/x86_64/make-4.4.1-3-x86_64.pkg.tar.zst",
+    "extractTool": "usr/bin/make.exe"
+  },
+  {
+    "file": "meson-1.9.2.tar.gz",
+    "sha256": "3499b59bb23982496e01e57b4103ac2f826f9c3a3f59e507a0a832487fe55e3d",
+    "url": "https://files.pythonhosted.org/packages/source/m/meson/meson-1.9.2.tar.gz",
+    "src": "meson-1.9.2"
+  },
+  {
+    "file": "mingw-w64-x86_64-nasm-3.02-1-any.pkg.tar.zst",
+    "sha256": "63493c3f1ee2ea71727acfc338c53a6f5a18d1c2c21cdb5d39dea227756e2fe4",
+    "url": "https://repo.msys2.org/mingw/mingw64/mingw-w64-x86_64-nasm-3.02-1-any.pkg.tar.zst",
+    "extractTool": "mingw64/bin/nasm.exe"
+  },
+  {
+    "file": "nv-codec-headers-n13.0.19.0.tar.gz",
+    "sha256": "86d15d1a7c0ac73a0eafdfc57bebfeba7da8264595bf531cf4d8db1c22940116",
+    "url": "https://codeload.github.com/FFmpeg/nv-codec-headers/tar.gz/refs/tags/n13.0.19.0",
+    "src": "nv-codec-headers-n13.0.19.0",
+    "notices": [
+      "README",
+      "include/ffnvcodec/*.h"
+    ]
+  },
+  {
+    "file": "rubberband-4.0.0.tar.bz2",
+    "sha256": "af050313ee63bc18b35b2e064e5dce05b276aaf6d1aa2b8a82ced1fe2f8028e9",
+    "url": "https://breakfastquay.com/files/releases/rubberband-4.0.0.tar.bz2",
+    "src": "rubberband-4.0.0",
+    "notices": [
+      "COPYING",
+      "README.md"
+    ]
+  },
+  {
+    "file": "x264_0.165.3223+git20250910.0480cb0.orig.tar.xz",
+    "sha256": "de68ca43d0c6e09baeb86a38ed5cde86b0a84a21d6babcc569804201dc9df133",
+    "url": "https://deb.debian.org/debian/pool/main/x/x264/x264_0.165.3223+git20250910.0480cb0.orig.tar.xz",
+    "src": "x264-0.165.3223+git20250910.0480cb0",
+    "notices": [
+      "AUTHORS",
+      "COPYING"
+    ]
+  },
+  {
+    "file": "x265_4.2.tar.gz",
+    "sha256": "40b1ea0453e0309f0eba934e0ddf533f8f6295966679e8894e8f1c1c8d5e1210",
+    "url": "https://download.videolan.org/pub/videolan/x265/x265_4.2.tar.gz",
+    "src": "x265_4.2",
+    "notices": [
+      "COPYING",
+      "x265Version.txt"
+    ]
+  },
+  {
+    "file": "zimg-3.0.6.tar.gz",
+    "sha256": "be89390f13a5c9b2388ce0f44a5e89364a20c1c57ce46d382b1fcc3967057577",
+    "url": "https://codeload.github.com/sekrit-twc/zimg/tar.gz/refs/tags/release-3.0.6",
+    "src": "zimg-release-3.0.6",
+    "notices": [
+      "COPYING"
+    ]
+  },
+  {
+    "file": "zlib-1.4.tar.gz",
+    "sha256": "02dd159783677a749c04adbdd02b55b8a2bcc7e054f51b76b549199a916ad584",
+    "url": "https://zlib.net/zlib-1.4.tar.gz",
+    "src": "zlib-1.4",
+    "notices": [
+      "LICENSE"
+    ]
+  }
+]

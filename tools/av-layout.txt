@@ -1,0 +1,45 @@
+AVFormatContext.streams=48
+AVFormatContext.start_time=96
+AVFormatContext.nb_streams=44
+AVStream.time_base=32
+AVStream.codecpar=16
+AVStream.start_time=40
+AVStream.duration=48
+AVStream.avg_frame_rate=88
+AVStream.nb_frames=56
+AVCodecParameters.codec_id=4
+AVCodecParameters.format=44
+AVCodecParameters.width=72
+AVCodecParameters.height=76
+AVPacket.pts=8
+AVPacket.dts=16
+AVPacket.stream_index=36
+AVPacket.flags=40
+AVPacket.duration=64
+AVPacket.pos=72
+AVFrame.data=0
+AVFrame.linesize=64
+AVFrame.width=104
+AVFrame.height=108
+AVFrame.format=116
+AVFrame.pts=136
+AVFrame.best_effort_timestamp=304
+AVFrame.duration=408
+AVFrame.color_range=280
+AVFrame.colorspace=292
+AVCodecContext.thread_count=656
+AVCodecContext.pkt_timebase=92
+AVCodecContext.skip_frame=704
+rgba=26 yuv420=0 nv12=23 bic=4 codec=27 172 delay=8 err=-11 -541478725
+AVCodecContext.hw_device_ctx=560
+AVCodecContext.get_format=192
+AVCodecContext.extra_hw_frames=572
+AVStream.disposition=64
+cuda=117 device=2
+AVFrame.nb_samples=112
+AVFrame.sample_rate=180
+AVFrame.ch_layout=384
+AVFrame.extended_data=96
+AVFrame.buf=184
+AVChannelLayout.nb_channels=4
+audio=1 float=3 layout=24

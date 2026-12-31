@@ -1,0 +1,158 @@
+#dialog .glyph-panel.review-layout {
+  height: min(calc(92vh - 164px), 685px);
+  grid-template-columns: minmax(222px, 26%) minmax(0, 1fr);
+}
+.glyph-panel .review-side {
+  gap: 8px;
+}
+.glyph-panel .review-work {
+  min-height: 0;
+  gap: 8px;
+}
+.glyph-panel .review-work .mask-stage {
+  flex: 1;
+  min-height: 100px;
+  height: auto;
+}
+.glyph-panel .mask-stage canvas {
+  cursor: text;
+}
+#liveType {
+  position: absolute;
+  line-height: 1.1;
+  padding: 2px 5px;
+  text-align: center;
+  color: #fff;
+  background: #10171df2;
+  border: 1px solid var(--mint);
+  box-shadow: 0 0 0 3px #94ffd225;
+}
+#textFind {
+  width: 100%;
+}
+#reviewList .glyph-empty {
+  display: block;
+  margin: 22px 8px;
+  text-align: center;
+}
+#reviewList strong {
+  white-space: pre;
+}
+.glyph-transport #glyphTime {
+  flex: 1;
+  min-width: 74px;
+  cursor: pointer;
+}
+.glyph-transport #glyphFrame {
+  min-width: 52px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.glyph-transport .small {
+  font-size: 13px;
+  min-width: 28px;
+}
+#form .glyph-opts > div,
+#form .glyph-opts label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+#form .glyph-opts > div {
+  gap: 14px;
+}
+#form .glyph-opts label input {
+  margin: 0;
+}
+#form .glyph-opts #reviewNote {
+  margin: 0;
+  line-height: 1.3;
+}
+.glyph-panel #spanHint {
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+  min-width: 0;
+}
+@media (max-height: 730px) {
+  #dialog .glyph-panel.review-layout {
+    height: calc(92vh - 144px);
+  }
+  #dialog .glyph-panel .review-work {
+    gap: 4px;
+  }
+  #dialog .glyph-panel .review-work .mask-stage {
+    height: auto;
+  }
+  #dialog .glyph-panel .review-work label input {
+    margin-top: 1px;
+  }
+}
+/* Scope and contact sheet are shown before an external request. */
+#dialog.large:has(#readProof,#readManual) {
+  width: min(1190px, 94vw);
+}
+#readProof, #readManual {
+  display:grid;
+  grid-template-columns: minmax(0,1fr) 258px;
+  gap:22px;
+  max-height:calc(90vh - 158px);
+  min-height:340px;
+}
+#readProof .proofLeft {
+  min-width:0;
+  display:grid;
+  grid-template-rows: 30px minmax(0,1fr) auto;
+  gap:12px;
+  height:min(568px,calc(90vh - 162px));
+}
+#readProof .proofStage {
+  min-height:0;
+  overflow:auto;
+  background:#0d1015;
+  border-radius:6px;
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  grid-template-rows:minmax(0,1fr);
+}
+#readProof [hidden],#readManual [hidden],#form [hidden].useLegacy {
+  display:none;
+}
+.proofStage img, #readManual img {
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  min-height:0;
+  cursor:zoom-in;
+}
+.proofStage img.zoom { width:auto; height:auto; max-width:none; cursor:zoom-out }
+#readWait {margin:auto; color:var(--muted); padding:24px}
+#readFrames {overflow-wrap:anywhere; font-variant-numeric:tabular-nums}
+#readProof aside, #readManual > div {
+  display:flex;
+  flex-flow:column;
+  gap:12px;
+  overflow:auto;
+  padding:1px 3px;
+}
+.proofModel {display:grid; gap:2px;overflow-wrap:anywhere}
+.proofModel strong {color:var(--mint);font-weight:500}
+.proofOptions {display:grid; gap:12px; border-top:1px solid var(--line); padding-top:14px}
+#readProof .proofOptions label, #readManual label {
+  display:flex;
+  gap:8px;
+  align-items:center;
+  color:var(--white);
+}
+#readManual label {justify-content:space-between}
+#readProof .proofOptions select {flex:1}
+.proofStatus {color:#ffcc92;font-size:12px}
+.glyph-batch {display:flex;gap:6px}
+.glyph-batch input {min-width:0;flex:1}
+.glyph-batch button {white-space:nowrap}
+#readIndex {font-variant-numeric:tabular-nums}
+#readProof #readNext,#readProof #readPrev {font-size:19px;line-height:22px}
+@media(max-height:740px){
+  #readProof aside,.proofOptions {gap:8px}
+  #dialog.large:has(#readProof) #form{padding-block:12px}
+}

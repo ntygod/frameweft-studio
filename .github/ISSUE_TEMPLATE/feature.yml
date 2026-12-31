@@ -1,0 +1,27 @@
+name: 功能建议 · Feature request
+description: 描述一次需要帮助的操作 · An edit, review or handoff that needs a better workflow
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        可以先看 [开发路线图](https://github.com/ntygod/frameweft-studio/blob/main/docs/Roadmap.md)。请用虚构场景代替未经授权的素材。
+        You may answer in English. Please use examples that are safe to share.
+  - type: textarea
+    id: task
+    attributes:
+      label: 你想完成什么？ · What are you trying to do?
+      description: 你现在怎么做，在哪一步遇到了困难？
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: 如何判断功能有效？ · What would success look like?
+      placeholder: 例如，替换第一、三镜中的同一张标牌，保持第二镜的相似图案不变。撤销后能恢复原片。
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: 已尝试的方法或相关示例 · Workarounds or examples

@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "jobs": [
+    {
+      "name": "海图改字",
+      "input": "海图·原片.mp4",
+      "fps": 24,
+      "patches": [
+        {
+          "t": 48,
+          "start": 11,
+          "end": 107,
+          "rect": [
+            0.26,
+            0.365,
+            0.447,
+            0.213
+          ],
+          "text": "深度记录",
+          "original": "TIDAL ATLAS",
+          "repair": "detail",
+          "fitLine": true,
+          "track": "lettering",
+          "plate": 3,
+          "style": {
+            "size": 54,
+            "width": 336,
+            "color": "#ffe4a1",
+            "halo": 4.2,
+            "shadow": true
+          }
+        }
+      ]
+    }
+  ]
+}

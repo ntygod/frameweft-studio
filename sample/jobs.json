@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "jobs": [
+    {
+      "input": "岬角·原片.mp4",
+      "name": "岬角英文",
+      "patches": [
+        {"t": 6, "find": "夏日来信", "text": "Seaward", "param": "title"}
+      ]
+    },
+    {
+      "input": "海边车站.mp4",
+      "name": "车站英文",
+      "subtitles": "station.srt",
+      "values": {"sub_001": "Next stop, the sea."}
+    }
+  ]
+}

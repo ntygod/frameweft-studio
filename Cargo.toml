@@ -1,0 +1,56 @@
+[workspace]
+members = ["crates/frameweft-core"]
+resolver = "3"
+
+[package]
+name = "frameweft"
+version = "0.1.0"
+edition = "2024"
+license = "GPL-3.0-or-later"
+description = "Windows video editor for recovering editable layers from flattened footage"
+repository = "https://github.com/ntygod/frameweft-studio"
+default-run = "Frameweft"
+
+[[bin]]
+name = "Frameweft"
+path = "src/desktop.rs"
+
+[[bin]]
+name = "fw"
+path = "src/cli.rs"
+
+[[bin]]
+name = "fw-mask"
+path = "src/segment.rs"
+
+[dependencies]
+frameweft-core = { path = "crates/frameweft-core" }
+webview2-com = "0.38.2"
+windows-core = "0.61.2"
+unicode-segmentation = "1.14.0"
+libloading = "0.8.9"
+ort = {version="=2.0.0-rc.10", default-features=false, features=["load-dynamic","std"]}
+url = "2"
+anyhow = "1"
+serde = { version = "1", features = ["derive","rc"] }
+serde_json = {version="1",features=["float_roundtrip"]}
+csv = "1"
+miniz_oxide = "0.9.1"
+image = { version = "0.25", default-features = false, features = ["png","jpeg","webp","bmp","gif"] }
+rayon = "1"
+wry = "0.53"
+tao = "0.34"
+rfd = "0.15"
+windows = {version = "0.61", features=["Foundation","Foundation_Collections","Globalization","Graphics_Imaging","Media_Ocr","Media_SpeechSynthesis","Media_Core","Storage_Streams","Win32_Graphics_Gdi","Win32_Graphics_DirectWrite","Win32_Graphics_Direct3D11","Win32_Graphics_Direct3D_Fxc","Win32_Graphics_Dxgi_Common","Win32_System_WinRT","Win32_System_SystemInformation","Win32_UI_WindowsAndMessaging","Win32_UI_Shell","Win32_Networking_WinHttp","Win32_Foundation","Win32_Security_Cryptography","Win32_System_Com","Win32_Storage_FileSystem"]}
+[build-dependencies]
+windows = {version="0.61", features=["Win32_Graphics_Direct3D_Fxc"]}
+anyhow="1"
+winresource = "0.1"
+
+[profile.release]
+strip = true
+codegen-units = 8
+
+# Full debug info can push the Windows GNU test executable past 4 GiB.
+[profile.test.package.frameweft]
+debug = 0

@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 私密安全报告 · Report a vulnerability privately
+    url: https://github.com/ntygod/frameweft-studio/blob/main/SECURITY.md
+    about: 请勿公开漏洞细节 · Keep sensitive reports out of public issues.
+  - name: 构建和测试 · Build and test
+    url: https://github.com/ntygod/frameweft-studio/blob/main/docs/Build.md
+    about: 检查工具链和媒体运行库 · Windows setup and media checks.

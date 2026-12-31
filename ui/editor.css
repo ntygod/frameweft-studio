@@ -1,0 +1,267 @@
+/* Same inspector, one read-only state for a selection outside the picture. */
+#info .scopeFlag, #scopePanel strong {display:flex;align-items:center;gap:7px}
+#info .scopeFlag, #info .scopeFlag svg, #scopePanel strong svg {color:var(--warn)}
+#info .scopeFlag {font-size:13px;font-weight:550}
+#scopePanel {display:flex;flex-direction:column;gap:12px;padding:16px;font-size:14px}
+#scopePanel b {font-size:16px;line-height:1.4}
+#scopePanel .between {gap:10px}
+#scopePanel small {flex:none;color:var(--muted);font-size:13px}
+.scopeThumb {
+  display:grid;place-items:center;aspect-ratio:16/9;overflow:hidden;
+  background:var(--well);border-radius:6px;color:var(--muted);font-size:12px;
+}
+.scopeThumb canvas {width:100%;height:100%;object-fit:contain;min-height:0}
+.scopeRange {display:flex;align-items:baseline;justify-content:space-between;gap:14px;font-variant-numeric:tabular-nums}
+#scopePanel strong {border-top:1px solid var(--line);padding-block:16px 4px;font-size:14px;font-weight:600}
+#scopePanel button {min-height:38px;flex:none}
+#scopeReturn span {font-weight:500;font-size:12px}
+#scopeCurrent, .scopeChoice {border:1px solid var(--line-strong);color:var(--white)}
+#tapLayers {display:grid;gap:8px}
+#controls .scopeChoice {display:grid;height:auto;padding:8px 12px;gap:3px;text-align:left;justify-content:stretch}
+#scopePanel button:focus-visible, #controls .selectionBar:focus-visible {outline:2px solid var(--mint);outline-offset:2px}
+#scopeReturn:focus-visible {box-shadow:inset 0 0 0 2px var(--well)}
+@media (max-width:1200px), (max-height:720px) {
+  #scopePanel {padding:10px;gap:8px}
+  #scopePanel b {font-size:14px}
+  #scopePanel strong {padding-block:9px 1px;font-size:13px}
+  #scopePanel button {min-height:34px;font-size:13px}
+  .scopeThumb {height:clamp(74px,18vh,122px);aspect-ratio:auto}
+}
+
+#controls .scopeChoice:has(canvas) {grid-template-columns:60px minmax(0,1fr);column-gap:10px}
+.scopeChoice canvas {grid-row:1/3;width:60px;align-self:center;border-radius:4px}
+.scopeChoice small {white-space:normal;line-height:1.4}
+.scopeChoice:hover {border-color:var(--mint)}
+@media (max-height:720px) {
+  #scopePanel:has(>button:nth-of-type(3)) .scopeThumb {height:clamp(65px,14vh,100px)}
+}
+#sheet .clip.textDraft {outline:2px dashed var(--mint);outline-offset:-3px}
+#sheet .clip.textDraft .name::before, #project.hasTextDraft::after {
+  content:'草稿';
+  background:#203c36;
+  color:var(--mint);
+  border-radius:4px;
+  padding:1px 6px;
+  font-size:12px;
+  font-weight:550;
+}
+.typesetting #tyBar {min-height:43px;padding:4px 12px}
+#tyBar #tyStatus {color:var(--muted);font-size:13px}
+#tySide .tyBounds {display:flex;justify-content:space-between;color:var(--muted);margin:2px 0 9px}
+#tySide .tyBounds span {color:var(--white);font-size:13px}
+#tySide #tyCopy {font-size:15px;min-height:60px;line-height:1.5;resize:vertical}
+#tySide header b {font-size:15px}
+#tyActions {display:grid;grid-template-columns:1fr 1.4fr;gap:8px;padding:12px 14px;border-top:1px solid var(--line)}
+#tyActions button {height:38px;font-size:14px}
+#tyCancel {border:1px solid var(--line-strong)}
+#tySave:focus-visible {outline-color:var(--well);outline-offset:-4px}
+#toast [data-do] {height:26px;margin-left:8px;padding-inline:6px;color:var(--mint)}
+@media(max-height:720px) {
+  #tyActions {padding:8px 10px}
+  #tyActions button {height:34px}
+  #tySide {padding-inline:10px}
+}
+
+/* Editing surface. Dock sizes saved by the user still take precedence. */
+:root {
+  --rail:60px;
+  --insp:clamp(320px,21vw,336px);
+  --seq:clamp(170px,25vh - 12px,238px);
+  --gutter:146px;
+  --bg:#191b21;
+  --pane:#1d2027;
+  --well:#111318;
+  --line:#2c3038;
+  --mint:#80e5c9;
+  --muted:#a5afbe;
+  --surface-2:#262932;
+  --playhead:#ff836d;
+  font-family:'Segoe UI Variable Text','Segoe UI','Microsoft YaHei UI',sans-serif;
+}
+body>header {background:#17191e;padding-inline:12px 18px;gap:5px;border-bottom-color:#090a0d}
+body>header .brand {margin-right:6px;letter-spacing:-.45px;font-weight:630}
+#project {gap:8px;font-weight:600;max-width:32%}
+#project .diskState {color:var(--muted);font-size:13px;font-weight:400;border-left:1px solid var(--line-strong);padding-left:12px;margin-left:4px;flex:none}
+#project.hasTextDraft .diskState {display:none}
+#delivery {gap:6px}
+#delivery button:not(.primary), #history button, #file button {color:var(--text-2)}
+#delivery button.on {color:var(--mint)}
+#delivery .primary {padding-inline:17px;min-height:34px}
+#studio {gap:0;padding:0 0 0 var(--rail)}
+#studio>aside, #studio>main, #sequence {border-radius:0}
+#inspector, #assistant {border-left:1px solid var(--line)}
+#library {border-right:1px solid var(--line)}
+.binEdge {left:calc(var(--left) + var(--rail) - 3px)}
+.propEdge {right:calc(var(--right) - 3px)}
+#rail {
+  position:absolute;inset:0 auto 0 0;width:var(--rail);background:#15171c;
+  display:flex;align-items:center;flex-direction:column;
+  gap:4px;padding-block:12px 8px;border-right:1px solid #0c0d10;overflow:auto;
+  scrollbar-width:none;
+}
+#rail .separator {width:26px;height:1px;margin:8px 0;background:#343740;flex:none}
+#rail button {width:40px;height:40px;flex:none;color:#b4bcc9;border-radius:7px}
+#rail button svg {width:20px;height:20px;stroke-width:1.6}
+#rail button:hover {color:var(--white)}
+#rail button.on {background:#223e38;color:var(--mint)}
+body:is(.blank,.focus) #rail {display:none}
+body.focus #studio {padding:0}
+body.typesetting #studio {--right:var(--propSize,var(--insp))}
+body.typesetting #studio #inspector {visibility:visible;display:flex}
+body.typesetting #studio #assistant {display:none}
+body.typesetting #studio .propEdge {display:none}
+body.typesetting #rail {opacity:.56}
+#studio main {container-type:inline-size;background:#0b0d11}
+#tools, #tyBar {height:40px;background:#111318;border:0;gap:10px;padding-inline:12px}
+#tools .mediaLabel {min-width:0;max-width:43%;font-size:14px;font-weight:550;color:var(--white);flex:0 1 auto}
+#tools .mediaLabel svg:last-child {width:12px;color:var(--muted)}
+#tools .sourceFormat {color:var(--muted);font-size:12px;border-left:1px solid var(--line-strong);padding-left:18px;white-space:nowrap}
+#tools [data-do=toolMenu] {width:32px;padding:0}
+#tools [data-do=toolMenu] svg, #nearby [data-do=textMenu] svg {width:20px;height:20px;stroke-width:3}
+#tools [data-do=compare] {font-size:13px;gap:6px}
+#tools kbd {padding:1px 4px;font-size:11px;color:var(--text-2);background:#191c21;border:1px solid var(--line-strong)}
+#nearby:not([hidden]) {
+  position:absolute;display:flex;align-items:center;gap:2px;z-index:2;
+  height:40px;padding:3px 5px;white-space:nowrap;background:#24272ef7;
+  box-shadow:0 3px 12px #05060966,0 1px 4px #0004;
+  border:1px solid #ffffff30;border-radius:9px;
+}
+#nearby button {font-size:13px;font-weight:550;height:32px;padding-inline:9px;color:#f6f8fc}
+#nearby button.ico {width:32px;padding:0;color:var(--text-2)}
+#nearby button:hover {background:#393e48}
+#nearby .separator {margin:0 2px;height:16px;background:#ffffff26}
+#wordHover {position:absolute;pointer-events:none;border:1px dashed var(--mint);box-shadow:0 0 0 1px #05060966}
+#wordHover.planar {box-shadow:none;border:0}
+#wordHover polygon {stroke-dasharray:5 4}
+#handles .box:not(.region) {outline-color:var(--mint);outline-width:1px}
+#handles .box:not(.region) .knob {background:#dcfff5;border:1px solid #73e4c4;border-radius:1px}
+#transport {background:#14161a;border-top:1px solid #1d2024;padding-inline:16px}
+#transport .middle {gap:8px}
+#transport .middle button {height:34px;min-width:34px}
+#transport .middle [data-do=play] {background:#282b32;color:var(--white);border-radius:6px}
+#transport .middle [data-do=play]:hover {background:#373c45}
+#transport #now {color:var(--white);font-weight:600}
+#info {height:51px;gap:8px;padding-inline:17px 12px}
+#info strong {font-weight:600;font-size:15px}
+#info button.ico {width:32px;height:32px}
+#info>svg {color:var(--muted)}
+#controls > section {padding-inline:18px}
+#controls h3, #controls summary {font-weight:600}
+#controls #content {font-size:15px;line-height:1.48;padding:9px 11px;height:62px;min-height:54px}
+#controls .selectionBar {padding:8px 16px 6px}
+#controls .bounds {gap:6px}
+#controls .bounds button {font-size:13px;height:30px}
+#controls .quickTools button {min-height:32px}
+#controls > section:not(.selectionBar) :is(.field, input:not([type=checkbox]):not([type=range]), select) {min-height:32px}
+#controls .controlGroup summary {padding:12px 18px}
+#sequence {margin:0;border-top:1px solid var(--line)}
+#resize {height:100%;background:#14161a}
+#edits {height:44px;gap:4px}
+#edits [data-do=trackMenu] {min-width:calc(var(--gutter) - 30px);justify-content:space-between;font-weight:600;color:var(--white)}
+#edits [data-do=trackMenu] svg {width:12px;color:var(--muted)}
+#ruler > span {font-size:12px;color:#acb5c5}
+#playhead, #playhead::before {background:var(--playhead)}
+#sheet .clip.chosen {outline-color:var(--mint)}
+#sheet .clip[data-kind=text] {background:#453f62;border-color:#776d9a}
+#sheet .clip[data-kind=patch] {background:#3f4569;border-color:#686d9c}
+#sheet .clip .strip {opacity:.9}
+#sheet .clip .name {font-weight:500}
+#studio :is(button,input,textarea,select,summary):focus-visible, body>header button:focus-visible, #sequence :focus-visible {
+  outline:2px solid var(--mint);outline-offset:-2px;box-shadow:inset 0 0 0 3px #10151a;
+}
+#studio button.primary:focus-visible, body>header button.primary:focus-visible, #studio input:focus-visible {outline-color:#bbfce9;outline-offset:1px;box-shadow:0 0 0 1px #0e1417}
+#studio #tyInput:focus-visible {outline:none;box-shadow:none}
+#studio #tySave:focus-visible {outline:2px solid #0b3227;outline-offset:-4px}
+@container (max-width:710px) {
+  #tools .sourceFormat {display:none}
+  #transport #total, #transport .divider {display:none}
+}
+@container (max-width:540px) {
+  #transport {padding-inline:5px}
+  #transport .middle {gap:1px}
+  #transport #quality {width:24px;padding:0;color:transparent}
+  #transport #quality option {color:var(--white)}
+  #tools {gap:2px;padding-inline:5px}
+  #tools kbd {display:none}
+}
+@media(max-width:1320px) {
+  #project {max-width:26%}
+  #edits .tmRare {display:none}
+}
+@media(max-width:1199px), (max-height:719px) {
+  :root {--rail:46px;--insp:264px;--seq:clamp(136px,22vh,174px);--gutter:108px;--ruler:25px}
+  #rail {gap:3px;padding-block:7px}
+  #rail button {width:34px;height:34px}
+  #rail button svg {width:18px;height:18px}
+  #rail .separator {margin-block:6px}
+  #info {height:44px;padding-inline:12px 8px;gap:5px}
+  #info strong {font-size:14px}
+  #tools, #tyBar {height:40px;min-height:40px}
+  #tools .mediaLabel {font-size:13px}
+  #transport {height:43px;padding-inline:8px}
+  #controls > section {padding:10px 12px;gap:8px}
+  #controls .controlGroup summary {padding:9px 12px}
+  #controls .selectionBar {padding:5px 10px}
+  #controls #content {font-size:14px}
+  #edits {height:35px;gap:3px;padding-inline:8px}
+  #edits button {font-size:12px}
+  #edits .separator {margin-inline:3px}
+  #edits [data-do=trackMenu] {padding-inline:6px}
+}
+@media(max-width:1199px) {
+  body>header {padding-inline:9px 10px;gap:2px}
+  body>header .brand span {display:none}
+  #project {max-width:33%}
+  #delivery {gap:4px}
+  #delivery button:not(.primary):not([data-do=review]) {font-size:0;gap:0;width:32px;height:32px;padding:0}
+  #delivery button:not(.primary) svg {display:inline;width:16px;height:16px}
+  #delivery .primary {padding-inline:12px;min-height:32px}
+  #file .ico, #history .ico {width:32px}
+  #studio:not(:has(#langDesk:not([hidden]))) #library #tabs {gap:9px}
+}
+@media(prefers-reduced-motion:no-preference) {
+  #studio button,#sequence button,body>header button {transition:background-color 100ms,color 100ms,box-shadow 100ms}
+  #studio button:active,#sequence button:active,body>header button:active {transition:none}
+  #nearby:not([hidden]) {animation:nearIn 120ms ease-out}
+  @keyframes nearIn {from {opacity:0;transform:translateY(2px)} to {opacity:1;transform:none}}
+}
+
+.editRange {display:flex;justify-content:space-between;margin-bottom:8px;color:var(--muted);font-size:13px}
+.editRecords {max-height:min(46vh,376px);overflow:auto;padding:0;margin:0;list-style:none;border-block:1px solid var(--line)}
+.editRecords li {display:grid;grid-template-columns:26px minmax(0,1fr) auto;align-items:center;gap:6px;padding:10px 8px}
+.editRecords li+li {border-top:1px solid var(--line)}
+.editRecords li>span {display:grid;place-items:center;color:var(--muted)}
+.editRecords li svg {width:16px;height:16px}
+.editRecords b {font-size:14px;font-weight:550}
+.editRecords .cut {font-size:13px;color:var(--text-2);margin-top:3px}
+.editRecords .undone,.editRecords .undone .cut {color:var(--muted)}
+.editRecords [aria-current] {background:color-mix(in srgb,var(--mint) 7%,transparent)}
+.editRecords [aria-current] :is(span,small) {color:var(--mint)}
+
+#tyCompare {display:flex;gap:2px;padding:2px;border-radius:7px;background:#0b0c0f;flex:none}
+#tyCompare button {height:30px;font-size:13px;padding-inline:14px;color:var(--text-2)}
+#tyCompare [aria-pressed=true] {background:#32353e;color:var(--white)}
+#tyLayer[hidden] {display:none}
+#tySide[inert] {opacity:.7}
+#tyFonts {color:var(--muted);font-size:12px;margin:6px 0 0;overflow-wrap:anywhere}
+#tyFonts:empty {display:none}
+#tyFonts.missing {color:var(--warn)}
+#tySide .tyRestore {display:grid;gap:6px;margin-top:12px}
+#tyImpact {margin-top:7px}
+#tySamples {display:block;line-height:1.6;margin-top:4px;color:var(--mint)}
+.tyCells {display:flex;gap:4px;flex-wrap:wrap;margin-bottom:4px;max-height:106px;overflow:auto}
+.tyCells button {min-width:32px;height:32px;background:#262a30;color:var(--text-2);font-weight:550;font-size:15px;border:1px solid transparent}
+.tyCells .redraw {border-color:var(--mint);background:#1c3c36;color:var(--mint)}
+.tyCells .prior {border:1px dashed #aebed4;color:#e2ecfc}
+#tyLayer polygon.tyOutline {fill:none;stroke:#91f8d7;stroke-width:1.4px;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 1px #000)}
+#tyLayer polygon.tyOutline.prior {stroke:#c4d7ed;stroke-dasharray:4 2}
+#tyAlert:empty {display:none}
+@container (max-width:720px) {
+  #tyBar {gap:4px;padding-inline:6px}
+  #tyCompare button {padding-inline:9px}
+  #tyBar #tyStatus {font-size:12px}
+}
+@container (max-width:520px) {
+  #tyBar>b {display:none}
+  #tyCompare button {padding-inline:6px}
+}

@@ -1,0 +1,369 @@
+.mxPanel {
+  container-type: inline-size;
+  font-size: 12px;
+  padding-bottom: 12px;
+}
+.mxPanel section {
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border-bottom: 1px solid var(--line);
+}
+.mxPanel .cut {
+  min-width: 30px;
+}
+.mxPanel h3 {
+  font-size: 12px;
+  margin: 0;
+  font-weight: 550;
+  white-space: nowrap;
+}
+.mxPanel small {
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.mxPanel button,
+.mxPanel input,
+.mxPanel select {
+  font: inherit;
+  height: 26px;
+  min-width: 0;
+}
+.mxPanel button {
+  padding: 0 8px;
+  gap: 4px;
+  flex-shrink: 0;
+}
+.mxPanel button.ico {
+  width: 24px;
+  padding: 0;
+}
+.mxPanel button.ico svg {
+  width: 14px;
+  height: 14px;
+}
+.mxPanel .row {
+  gap: 5px;
+  min-height: 24px;
+}
+.mxPanel .row > select {
+  flex: 1;
+  margin: 0;
+  max-width: 100%;
+}
+.mxPanel .mxScope {
+  display: flex;
+  padding: 3px;
+  gap: 2px;
+  border-radius: 6px;
+  background: var(--well);
+}
+.mxScope button {
+  flex: 1 1 0;
+  font-size: 12px;
+  height: 26px;
+  padding: 0;
+  justify-content: center;
+}
+.mxScope .on {
+  color: var(--mint);
+  background: #253c37;
+}
+.mxOut {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin: 2px 0 4px;
+  padding: 6px 8px;
+  background: #121418;
+  border-radius: 5px;
+}
+.mxOut > small {
+  font-size: 10px;
+  line-height: 1.45;
+}
+#mxMeter {
+  flex: auto;
+  min-width: 0;
+}
+#mxMeter > div {
+  display: grid;
+  grid-template-columns: 10px 1fr 30px;
+  align-items: center;
+  gap: 5px;
+  line-height: 17px;
+}
+#mxMeter i {
+  height: 6px;
+  position: relative;
+  background: #30363b;
+  border-radius: 1px;
+  overflow: hidden;
+}
+#mxMeter b {
+  display: block;
+  height: 100%;
+  width: 0%;
+  background: var(--mint);
+}
+#mxMeter i:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(90deg, transparent 0 calc(10% - 1px), #14191c 0 10%);
+}
+#mxMeter output {
+  font:
+    11px Consolas,
+    monospace;
+  text-align: right;
+  color: #cdd5d5;
+}
+#mxMeter .hot b {
+  background: #ff8669;
+}
+#mxMeter .hot output {
+  color: #ff8669;
+}
+.mxPanel .mxKnob {
+  display: grid;
+  grid-template-columns: 60px minmax(30px, 1fr) 51px;
+  align-items: center;
+  gap: 9px;
+}
+.mxKnob label {
+  display: block;
+  white-space: nowrap;
+  color: #c6cad3;
+  line-height: 24px;
+  cursor: pointer;
+}
+.mxPanel input[type='number'] {
+  padding: 0 4px;
+  background: var(--well);
+  text-align: right;
+  line-height: 24px;
+  width: 100%;
+  height: 24px;
+  font-variant-numeric: tabular-nums;
+}
+.mxPanel input[type='range'] {
+  margin: 0;
+  width: 100%;
+  background: transparent;
+  padding: 0;
+  cursor: ew-resize;
+}
+.mxPanel input[type='range']::-webkit-slider-runnable-track {
+  background: linear-gradient(to right, #62c7a9 var(--v), #494d56 var(--v));
+  height: 4px;
+  border-radius: 3px;
+}
+.mxPanel input[type='range']::-webkit-slider-thumb {
+  background: #dce2e9;
+  width: 11px;
+  height: 11px;
+  margin-top: -3.5px;
+}
+.mxPanel input[type='range']#mx_pan::-webkit-slider-runnable-track,
+.mxPanel input[type='range']#mx_voice::-webkit-slider-runnable-track {
+  background: linear-gradient(to right, #495159 49%, var(--mint) 49% 51%, #495159 51%);
+}
+.mxPanel .mxNav {
+  height: 40px;
+  display: flex;
+  align-items: stretch;
+  padding: 0 9px;
+  border-bottom: 1px solid var(--line);
+  gap: 6px;
+}
+.mxNav button {
+  padding: 0;
+  justify-content: center;
+  flex: 1;
+  height: auto;
+  border-radius: 0;
+  color: var(--muted);
+  border-bottom: 2px solid transparent;
+}
+.mxNav button.on {
+  background: none;
+  color: var(--mint);
+  border-bottom-color: var(--mint);
+}
+.mxNav button:hover {
+  background: var(--hover);
+}
+.mxPanel .mxFoot {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  border: 0;
+}
+.mxFoot button {
+  color: var(--muted);
+}
+.mxFoot button.on {
+  color: var(--mint);
+}
+.mxResult {
+  font:
+    12px Consolas,
+    monospace;
+  color: var(--mint);
+}
+.mxPanel .mxWarn {
+  color: #ffbb7e;
+}
+.mxCompare {
+  position: relative;
+}
+#mxDual {
+  display: block;
+  width: 100%;
+  height: 86px;
+  cursor: ew-resize;
+  border-radius: 5px;
+  background: #0e1115;
+  touch-action: none;
+}
+.mxCompare small {
+  display: block;
+  position: absolute;
+  top: 2px;
+  left: 4px;
+  font-size: 10px;
+  color: var(--mint);
+  pointer-events: none;
+  padding: 0 3px;
+  background: #0e1115b0;
+}
+.mxCompare small + small {
+  color: #ffc889;
+  top: 45px;
+}
+.mxPanel .mxSample button {
+  flex-shrink: 0;
+}
+.mxSample label {
+  display: flex;
+  flex: 1;
+  gap: 4px;
+  align-items: center;
+  white-space: nowrap;
+}
+.mxSample input {
+  max-width: 105px;
+}
+.mxAuto {
+  height: 84px;
+  border: 1px solid var(--line);
+  background: #10151b;
+  border-radius: 5px;
+  position: relative;
+  overflow: hidden;
+}
+.mxAuto canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+}
+.mxAuto i {
+  pointer-events: none;
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: #f4867d;
+  opacity: 0.78;
+}
+.mxPanel #mxRead {
+  margin-top: -5px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.mxDelay {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr auto;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+}
+.mxDelay input {
+  color: var(--white);
+}
+.mxSupport {
+  gap: 0;
+}
+.mxSupport #mxPpm {
+  color: var(--mint);
+  font-variant-numeric: tabular-nums;
+}
+.mxAligning .mxTop :is(.mxOut, .mxKnob) {
+  display: none;
+}
+.mxAligning section {
+  padding-block: 9px;
+  gap: 6px;
+}
+.mxAligning .mxSample label {
+  min-width: 0;
+}
+.mxAligning .mxSample input {
+  min-width: 0;
+  width: 100%;
+}
+#sheet .clip canvas.mxWave {
+  top: auto;
+  bottom: 2px;
+  right: auto;
+  height: 63%;
+  opacity: 0.85;
+}
+#sheet .clip canvas.mxVideo {
+  height: 32%;
+  background: #0b191dcc;
+}
+#sheet .clip .mxKey {
+  bottom: 4px;
+  color: #edc387;
+}
+#info button.mxEnter {
+  width: 26px;
+  height: 26px;
+  flex-shrink: 0;
+}
+#sheet .lane .trackhead .mxTag {
+  color: var(--mint);
+  margin-left: auto;
+  font-size: 10px;
+}
+@container (max-width:280px) {
+  .mxPanel section {
+    padding: 10px 10px;
+    gap: 7px;
+  }
+  .mxPanel .mxKnob {
+    gap: 5px;
+    grid-template-columns: 57px minmax(28px, 1fr) 48px;
+  }
+  .mxPanel button {
+    padding: 0 6px;
+  }
+  .mxPanel button.ico {
+    padding: 0;
+  }
+  .mxPanel .row {
+    gap: 4px;
+  }
+  .mxPanel small {
+    font-size: 10.5px;
+  }
+  .mxSample input {
+    max-width: 86px;
+  }
+}

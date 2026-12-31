@@ -1,0 +1,78 @@
+{
+  "schema": "frameweft.workflow/2",
+  "requirements": {
+    "version": 1,
+    "base": "6639b072fa9a8167",
+    "intent": "把第一张标题改为晨雾，第三张改为潮声，保留相邻画面",
+    "scope": [
+      0,
+      120
+    ],
+    "source": "list",
+    "targets": [
+      {
+        "id": "6639b071b2c1f3",
+        "range": [
+          0,
+          30
+        ],
+        "before": {
+          "text": "晨 光"
+        },
+        "values": {
+          "text": "晨 雾"
+        },
+        "scope": "appearance"
+      },
+      {
+        "id": "6639b0725a974b5",
+        "range": [
+          60,
+          90
+        ],
+        "before": {
+          "text": "暗 流"
+        },
+        "values": {
+          "text": "潮 声"
+        },
+        "scope": "appearance"
+      }
+    ],
+    "preserve": [
+      "6639b071fda365c",
+      "6639b072b190c10e"
+    ],
+    "exclude": [],
+    "uncertain": [],
+    "checks": [
+      {
+        "frame": 14,
+        "expect": "changed",
+        "area": [
+          0.04,
+          0.32,
+          0.36,
+          0.45
+        ]
+      },
+      {
+        "frame": 30,
+        "expect": "same"
+      },
+      {
+        "frame": 47,
+        "expect": "same"
+      },
+      {
+        "frame": 74,
+        "expect": "changed"
+      },
+      {
+        "frame": 90,
+        "expect": "same"
+      }
+    ],
+    "foreground": []
+  }
+}
